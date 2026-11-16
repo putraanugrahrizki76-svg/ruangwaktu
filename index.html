@@ -2110,29 +2110,44 @@
             gap: .35rem;
         }
         .qris-type-filter {
-            display: flex;
+            display: inline-flex;
+            align-items: center;
             gap: .2rem;
-            background: rgba(0, 0, 0, .2);
-            padding: .12rem;
-            border-radius: 26px;
-            border: 1px solid var(--border);
+            background: linear-gradient(180deg, rgba(24, 24, 40, .95), rgba(12, 12, 22, .98));
+            padding: .28rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, .14);
+            box-shadow: 0 8px 20px -14px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.04);
         }
         .filter-chip {
             background: transparent;
             border: none;
-            padding: .22rem .55rem;
-            border-radius: 22px;
-            font-size: .58rem;
-            font-weight: 500;
-            color: var(--fg-muted);
+            padding: .4rem .95rem;
+            border-radius: 999px;
+            font-size: .68rem;
+            font-weight: 700;
+            color: #94a3b8;
             cursor: pointer;
-            transition: all .25s;
+            transition: all .2s ease;
             font-family: var(--font-body);
+            letter-spacing: .02em;
+            min-width: 84px;
+            text-align: center;
+        }
+        .filter-chip:hover {
+            color: #e2e8f0;
         }
         .filter-chip.active {
-            background: var(--qris-primary);
-            color: #08080c;
-            font-weight: 600;
+            background: linear-gradient(135deg, rgba(71, 85, 105, .95), rgba(51, 65, 85, .98));
+            color: #f8fafc;
+            font-weight: 700;
+            box-shadow: 0 4px 12px -6px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
+        }
+        /* khusus profile: aksen orange lembut */
+        body.filter-profile .filter-chip.active {
+            background: linear-gradient(135deg, rgba(251, 146, 60, .28), rgba(249, 115, 22, .2));
+            color: #fdba74;
+            border: 1px solid rgba(251,146,60,.25);
         }
         .event-filter-bar {
             display: flex;
@@ -2254,7 +2269,7 @@
             box-shadow: 0 0 10px -2px rgba(52, 211, 153, .3);
         }
         .j-badge-abss.passed {
-            color: #f9a8d4;
+            color: #6ee7b7;
             background: rgba(236, 72, 153, .1);
             border-color: rgba(244, 114, 182, .35);
         }
@@ -4086,9 +4101,9 @@
             font-weight: 800;
             letter-spacing: .03em;
             text-transform: uppercase;
-            color: #f9a8d4;
+            color: #6ee7b7;
             line-height: 1.15;
-            text-shadow: 0 0 12px rgba(244,114,182,.25);
+            text-shadow: 0 0 12px rgba(52,211,153,.25);
         }
         #contentArea .cards-grid.compact-green-grid:not(.gallery-grid) .card-content {
             flex: 1;
@@ -4526,7 +4541,7 @@
         }
         #contentArea .cards-grid.compact-pink-grid:not(.gallery-grid) .accent-strip {
             height: 3px;
-            background: linear-gradient(90deg, #db2777, #ec4899, #f9a8d4, transparent) !important;
+            background: linear-gradient(90deg, #db2777, #ec4899, #6ee7b7, transparent) !important;
             flex-shrink: 0;
         }
         #contentArea .cards-grid.compact-pink-grid:not(.gallery-grid) .card-inner {
@@ -4608,7 +4623,7 @@
             border-radius: 8px;
             background: rgba(219, 39, 119, .18);
             border: 1px solid rgba(244, 114, 182, .4);
-            color: #fbcfe8;
+            color: #a7f3d0;
             font-size: .58rem;
             font-weight: 600;
             display: inline-flex;
@@ -6365,6 +6380,402 @@
 
 
 
+    
+        .sidebar-item[data-filter="gidPrediksi"] .label { color: #f472b6; }
+        .sidebar-item[data-filter="gidPrediksi"] .icon-wrap { color: #f472b6; background: rgba(244,114,182,.12); }
+        .module-card.mod-prediksi .module-card-icon { color: #f472b6; background: rgba(244,114,182,.12); }
+        #contentArea .cards-grid.compact-prediksi-grid:not(.gallery-grid) {
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+            gap: 1rem;
+        }
+        #contentArea .cards-grid.compact-prediksi-grid .card {
+            height: auto; min-height: 180px;
+            border: 1px solid rgba(244,114,182,.32);
+            border-radius: 14px;
+            background: linear-gradient(165deg, rgba(24,12,22,.95), rgba(10,8,16,.98));
+            position: relative; overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            box-sizing: border-box;
+        }
+        #contentArea .cards-grid.compact-prediksi-grid .accent-strip {
+            height: 3px; background: linear-gradient(90deg,#f472b6,rgba(244,114,182,.25));
+            flex-shrink: 0;
+        }
+        #contentArea .cards-grid.compact-prediksi-grid .card-body {
+            text-align: left;
+            padding: .75rem .85rem .8rem;
+            box-sizing: border-box;
+            width: 100%;
+        }
+        #contentArea .cards-grid.compact-prediksi-grid .card-title {
+            color: #f9a8d4;
+            font-size: .7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .03em;
+            text-align: left;
+            width: 100%;
+            margin-bottom: .45rem;
+            padding: 0 .1rem;
+            box-sizing: border-box;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+        #contentArea .cards-grid.compact-prediksi-grid .card-content {
+            max-height: 280px;
+            overflow: auto;
+            white-space: pre-wrap;
+            font-size: .64rem;
+            line-height: 1.7;
+            color: #e2e8f0;
+            scrollbar-width: none;
+            font-family: var(--font-mono), ui-monospace, monospace;
+            letter-spacing: 0;
+            text-align: left;
+            padding: .15rem .1rem .25rem;
+            margin: 0;
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 100%;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+        #contentArea .cards-grid.compact-prediksi-grid .card-content::-webkit-scrollbar { display:none; width:0; }
+        #contentArea .cards-grid.compact-prediksi-grid .card-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: .55rem;
+            padding: 0 .1rem;
+        }
+        #contentArea .cards-grid.compact-prediksi-grid .card-content::-webkit-scrollbar { display:none; width:0; }
+
+    
+        /* PREDIKSI toolbar modern */
+        .prediksi-toolbar {
+            display: flex; flex-wrap: wrap; align-items: center; gap: .65rem;
+            margin: 0 0 1rem; padding: .75rem 1rem;
+            border-radius: 16px;
+            border: 1px solid rgba(244,114,182,.22);
+            background:
+              radial-gradient(ellipse 80% 120% at 0% 0%, rgba(244,114,182,.14), transparent 55%),
+              radial-gradient(ellipse 70% 100% at 100% 100%, rgba(236,72,153,.1), transparent 50%),
+              linear-gradient(135deg, rgba(15,23,42,.92), rgba(16,10,18,.95));
+            box-shadow: 0 10px 28px -18px rgba(244,114,182,.3), inset 0 1px 0 rgba(255,255,255,.04);
+        }
+        .prediksi-toolbar .pt-left {
+            display: flex; align-items: center; gap: .55rem; flex-wrap: wrap;
+        }
+        .prediksi-toolbar .pt-icon {
+            width: 36px; height: 36px; border-radius: 11px;
+            display: inline-flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, rgba(16,185,129,.25), rgba(168,85,247,.2));
+            color: #6ee7b7; font-size: .9rem;
+            border: 1px solid rgba(52,211,153,.25);
+        }
+        .prediksi-toolbar .pt-label {
+            font-size: .6rem; font-weight: 800; letter-spacing: .08em;
+            text-transform: uppercase; color: #6ee7b7; display: block;
+        }
+        .prediksi-toolbar .pt-sub {
+            font-size: .58rem; color: #94a3b8; margin-top: 1px;
+        }
+        .prediksi-toolbar input[type="date"] {
+            border: 1px solid rgba(244,114,182,.35);
+            background: rgba(8,12,20,.95);
+            color: #f8fafc;
+            border-radius: 10px;
+            padding: .45rem .65rem;
+            font-size: .74rem;
+            font-family: var(--font-body);
+            min-width: 145px;
+        }
+        .prediksi-toolbar input[type="date"]:focus {
+            outline: none;
+            border-color: rgba(244,114,182,.7);
+            box-shadow: 0 0 0 3px rgba(244,114,182,.15);
+        }
+        .prediksi-toolbar .pt-count {
+            font-size: .62rem; font-weight: 700;
+            color: #fbcfe8;
+            background: rgba(244,114,182,.12);
+            border: 1px solid rgba(244,114,182,.22);
+            border-radius: 999px;
+            padding: .28rem .65rem;
+        }
+        .prediksi-toolbar .pt-actions {
+            margin-left: auto; display: flex; gap: .45rem; flex-wrap: wrap;
+        }
+        .prediksi-toolbar button {
+            border: 1px solid rgba(148,163,184,.25);
+            background: rgba(15,23,42,.85);
+            color: #e2e8f0;
+            border-radius: 10px;
+            padding: .45rem .85rem;
+            font-size: .64rem; font-weight: 700;
+            cursor: pointer;
+            display: inline-flex; align-items: center; gap: .4rem;
+            transition: transform .15s ease, background .15s ease, border-color .15s ease;
+        }
+        .prediksi-toolbar button:hover {
+            transform: translateY(-1px);
+            background: rgba(30,41,59,.95);
+            border-color: rgba(52,211,153,.45);
+        }
+        .prediksi-toolbar button.pt-primary {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 8px 18px -10px rgba(16,185,129,.55);
+        }
+        .prediksi-toolbar button.pt-primary:hover { filter: brightness(1.06); }
+
+    
+        .mod-prediksi::before {
+            background: linear-gradient(90deg, #f472b6, transparent);
+        }
+        .mod-prediksi .module-card-icon {
+            background: rgba(244,114,182,.12);
+            color: #f472b6;
+        }
+        .mod-prediksi .module-card-status {
+            color: #f472b6;
+            background: rgba(244,114,182,.1);
+        }
+        .mod-prediksi .module-card-status .status-dot { background: #f472b6; }
+        .mod-prediksi .module-card-name { color: #f9a8d4; }
+        .mod-prediksi .module-card-access {
+            color: #f9a8d4;
+            border-color: rgba(244,114,182,.4);
+        }
+
+    
+        /* ===== PREDIKSI TOGEL UI (tescatter-style) ===== */
+        .prediksi-hero {
+            text-align: center;
+            margin: 0 0 1rem;
+            padding: 1rem 1.1rem 1.15rem;
+            border-radius: 18px;
+            border: 1px solid rgba(56,189,248,.18);
+            background:
+              radial-gradient(ellipse 70% 120% at 50% 0%, rgba(56,189,248,.12), transparent 60%),
+              linear-gradient(180deg, rgba(15,23,42,.95), rgba(8,12,20,.98));
+            box-shadow: 0 16px 40px -28px rgba(56,189,248,.4);
+        }
+        .prediksi-hero .ph-eyebrow {
+            font-size: .58rem; letter-spacing: .16em; font-weight: 800;
+            color: #7dd3fc; text-transform: uppercase; margin-bottom: .35rem;
+        }
+        .prediksi-hero h2 {
+            font-family: var(--font-display);
+            font-size: 1.25rem; font-weight: 800; color: #f8fafc;
+            letter-spacing: .02em; margin: 0 0 .3rem;
+        }
+        .prediksi-hero h2 span { color: #38bdf8; }
+        .prediksi-hero .ph-sub {
+            font-size: .62rem; color: #94a3b8; letter-spacing: .04em;
+        }
+        .prediksi-toolbar {
+            display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
+            margin: 0 0 .9rem; padding: .7rem .8rem;
+            border-radius: 14px;
+            border: 1px solid rgba(148,163,184,.12);
+            background: rgba(15,23,42,.75);
+        }
+        .prediksi-toolbar input[type="date"],
+        .prediksi-toolbar input[type="search"] {
+            border: 1px solid rgba(148,163,184,.22);
+            background: rgba(8,12,20,.95);
+            color: #f8fafc;
+            border-radius: 10px;
+            padding: .42rem .6rem;
+            font-size: .72rem;
+            font-family: var(--font-body);
+        }
+        .prediksi-toolbar input[type="search"] { min-width: 150px; flex: 1; }
+        .prediksi-toolbar .pt-count {
+            font-size: .6rem; font-weight: 700; color: #7dd3fc;
+            background: rgba(56,189,248,.1);
+            border: 1px solid rgba(56,189,248,.2);
+            border-radius: 999px; padding: .28rem .65rem;
+        }
+        .prediksi-toolbar .pt-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-left: auto; }
+        .prediksi-toolbar button {
+            border: 1px solid rgba(148,163,184,.2);
+            background: rgba(30,41,59,.9);
+            color: #e2e8f0;
+            border-radius: 10px;
+            padding: .42rem .7rem;
+            font-size: .62rem; font-weight: 700;
+            cursor: pointer;
+            display: inline-flex; align-items: center; gap: .35rem;
+        }
+        .prediksi-toolbar button.pt-acak {
+            background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+            border-color: transparent; color: #0f172a;
+        }
+        .prediksi-toolbar button.pt-copy {
+            background: linear-gradient(135deg, #06b6d4, #22d3ee);
+            border-color: transparent; color: #0f172a;
+        }
+        .prediksi-toolbar button.pt-reset {
+            background: linear-gradient(135deg, #ef4444, #f97316);
+            border-color: transparent; color: #fff;
+        }
+        .prediksi-toolbar button:hover { filter: brightness(1.06); }
+        .prediksi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+            gap: .85rem;
+        }
+        .prediksi-card {
+            border-radius: 16px;
+            border: 1px solid rgba(148,163,184,.14);
+            background: linear-gradient(180deg, rgba(15,23,42,.96), rgba(8,12,20,.98));
+            padding: .8rem .85rem .75rem;
+            position: relative;
+            box-shadow: 0 12px 28px -22px rgba(0,0,0,.8);
+        }
+        .prediksi-card.off { opacity: .45; filter: grayscale(.35); }
+        .prediksi-card .pc-head {
+            display: flex; align-items: center; gap: .5rem; margin-bottom: .55rem;
+        }
+        .prediksi-card .pc-num {
+            width: 28px; height: 28px; border-radius: 9px;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: .62rem; font-weight: 800; color: #0f172a;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+        }
+        .prediksi-card .pc-meta { flex: 1; min-width: 0; }
+        .prediksi-card .pc-kicker {
+            font-size: .52rem; font-weight: 800; letter-spacing: .1em;
+            color: #64748b; text-transform: uppercase;
+        }
+        .prediksi-card .pc-title {
+            font-size: .78rem; font-weight: 800; color: #f8fafc;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .prediksi-card .pc-on {
+            font-size: .55rem; font-weight: 800;
+            padding: .18rem .45rem; border-radius: 999px;
+            border: 1px solid rgba(52,211,153,.35);
+            color: #6ee7b7; background: rgba(52,211,153,.1);
+            cursor: pointer;
+        }
+        .prediksi-card .pc-on.is-off {
+            color: #fca5a5; border-color: rgba(248,113,113,.35);
+            background: rgba(248,113,113,.1);
+        }
+        .prediksi-card .pc-date {
+            font-size: .6rem; color: #94a3b8; margin-bottom: .55rem;
+            display: flex; align-items: center; gap: .35rem;
+        }
+        .prediksi-card .pc-row {
+            display: flex; align-items: flex-start; gap: .45rem;
+            margin-bottom: .38rem;
+        }
+        .prediksi-card .pc-label {
+            width: 78px; flex-shrink: 0;
+            font-size: .55rem; font-weight: 800; letter-spacing: .04em;
+            color: #64748b; text-transform: uppercase; padding-top: .2rem;
+        }
+        .prediksi-card .pc-vals {
+            display: flex; flex-wrap: wrap; gap: .28rem; flex: 1;
+        }
+        .prediksi-ball {
+            width: 22px; height: 22px; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: .58rem; font-weight: 800; color: #0f172a;
+            box-shadow: 0 2px 6px rgba(0,0,0,.25);
+        }
+        .prediksi-chip {
+            font-size: .58rem; font-weight: 700;
+            padding: .18rem .4rem; border-radius: 7px;
+            background: rgba(30,41,59,.9); color: #e2e8f0;
+            border: 1px solid rgba(148,163,184,.15);
+        }
+        .prediksi-chip.shio {
+            border-radius: 999px; font-size: .55rem; font-weight: 800;
+        }
+        .prediksi-card .pc-actions {
+            display: flex; gap: .4rem; margin-top: .65rem;
+        }
+        .prediksi-card .pc-actions button {
+            flex: 1;
+            border: 1px solid rgba(148,163,184,.18);
+            background: rgba(30,41,59,.85);
+            color: #e2e8f0;
+            border-radius: 10px;
+            padding: .4rem .5rem;
+            font-size: .6rem; font-weight: 700;
+            cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; gap: .3rem;
+        }
+        .prediksi-card .pc-actions button.pc-copy {
+            background: rgba(14,165,233,.15);
+            border-color: rgba(56,189,248,.3);
+            color: #7dd3fc;
+        }
+
+    
+        .prediksi-section-title {
+            display: flex; align-items: center; gap: .5rem;
+            margin: .4rem 0 .75rem;
+            font-size: .72rem; font-weight: 800; letter-spacing: .06em;
+            text-transform: uppercase; color: #e2e8f0;
+        }
+        .prediksi-section-title .ps-badge {
+            width: 22px; height: 22px; border-radius: 7px;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: .62rem; font-weight: 800; color: #0f172a;
+            background: linear-gradient(135deg, #f472b6, #fb7185);
+        }
+
+    
+        .prediksi-view-tabs {
+            display: inline-flex;
+            align-items: center;
+            gap: .25rem;
+            margin: 0 0 .85rem;
+            padding: .28rem;
+            border-radius: 999px;
+            border: 1px solid rgba(244,114,182,.22);
+            background: linear-gradient(180deg, rgba(24,16,28,.95), rgba(12,10,18,.98));
+            box-shadow: 0 8px 20px -14px rgba(244,114,182,.35);
+        }
+        .prediksi-view-tabs button {
+            border: none;
+            background: transparent;
+            color: #94a3b8;
+            border-radius: 999px;
+            padding: .42rem .9rem;
+            font-size: .62rem;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: .03em;
+            transition: all .2s ease;
+        }
+        .prediksi-view-tabs button:hover { color: #f8fafc; }
+        .prediksi-view-tabs button.active {
+            background: linear-gradient(135deg, rgba(244,114,182,.28), rgba(236,72,153,.2));
+            color: #f9a8d4;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+        }
+
+    
+        .prediksi-toolbar input[type="date"] {
+            min-width: 160px;
+            color-scheme: dark;
+            position: relative;
+        }
+        .prediksi-toolbar input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            opacity: 1;
+            filter: invert(0.85);
+        }
+
     </style>
 </head>
 <body>
@@ -6456,7 +6867,7 @@
 })();
 </script>
 
-<div class="app-layout" id="appLayout"><aside class="sidebar"><div class="sidebar-header"><div class="sidebar-brand"><div class="sidebar-brand-icon"><i class="fa-solid fa-clock-rotate-left"></i></div><div><div>Ruang Waktu</div><div class="sidebar-brand-sub">Data Center</div></div></div></div><nav class="sidebar-nav"><div class="sidebar-section-label" id="dataSheetToggle" title="Buka / tutup menu"><span>Data Sheet</span><i class="fa-solid fa-chevron-up section-toggle-icon"></i></div><div class="sidebar-section-items" id="dataSheetItems"><div class="sidebar-item" data-filter="gid0"><div class="icon-wrap"><i class="fa-solid fa-layer-group"></i></div><div class="label">ALL PK</div></div><div class="sidebar-item" data-filter="gid5"><div class="icon-wrap"><i class="fa-solid fa-database"></i></div><div class="label">JADWAL PASARAN</div></div><div class="sidebar-item" data-filter="gid473"><div class="icon-wrap"><i class="fa-solid fa-trophy"></i></div><div class="label">HADIAH TOGEL</div></div><div class="sidebar-item" data-filter="gidBonus"><div class="icon-wrap"><i class="fa-solid fa-gift"></i></div><div class="label">BONUS LINETOGEL</div></div><div class="sidebar-item" data-filter="gidBetting"><div class="icon-wrap"><i class="fa-solid fa-book-open"></i></div><div class="label">CARA BETTING TOGEL</div></div><div class="sidebar-item" data-filter="gidEvent"><div class="icon-wrap"><i class="fa-solid fa-bolt"></i></div><div class="label">EVENT LINETOGEL</div></div><div class="sidebar-item" data-filter="gidQris"><div class="icon-wrap"><i class="fa-solid fa-qrcode"></i></div><div class="label">QRIS PAYMENT</div></div><div class="sidebar-item" data-filter="gidProfile"><div class="icon-wrap"><i class="fa-solid fa-building-columns"></i></div><div class="label">PROFILE BANK & E-WALLET</div></div><div class="sidebar-item" data-filter="gidPassword"><div class="icon-wrap"><i class="fa-solid fa-key"></i></div><div class="label">GENERATOR PASSWORD</div></div></div></nav><div class="sidebar-notif-section"><div class="sidebar-notif-row"><button class="notif-toggle-btn" id="notifToggleBtn"><i class="fa-solid fa-bell bell-ring"></i> <span id="notifToggleText">ON</span></button><button class="notif-test-btn" id="notifTestBtn" title="Test Alarm"><i class="fa-solid fa-volume-high"></i></button></div><div class="notif-next-info" id="notifNextInfo">Memuat jadwal...</div></div><div class="sidebar-footer"><div class="timer-bar-track"><div class="timer-bar-fill" id="timerBarFill" style="width:100%"></div></div><div id="timerLastUpdate" style="font-size:.5rem;margin-top:.3rem;color:var(--fg-dim)"><i class="fa-regular fa-clock"></i> Auto-refresh aktif</div></div></aside><main class="main-content"><div class="dashboard-container"><div class="dashboard-view" id="dashboardView"><div class="dashboard-header"><div></div><button class="logout-dash-btn" id="logoutDashBtn">LOGOUT <i class="fa-solid fa-arrow-right-from-bracket"></i></button></div><div class="premium-hero"><div class="premium-hero-title">RUANG WAKTU</div><div class="premium-hero-sub">Premium Interface</div><div class="premium-hero-ver"><span class="blink-dot"></span> SYSTEM UPDATE V2.5</div></div><div class="module-grid"><div class="module-card mod-pk" data-filter="gid0"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-layer-group"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">ALL PK</div><div class="module-card-desc">Database lengkap prediksi dan kombinasi angka dari semua pasaran.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-jadwal" data-filter="gid5"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-database"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">JADWAL PASARAN</div><div class="module-card-desc">Jadwal lengkap pasaran togel hari ini dengan waktu result real-time.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-hadiah" data-filter="gid473"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-trophy"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">HADIAH TOGEL</div><div class="module-card-desc">Daftar hadiah 2D, 3D, 4D dan bonus prize lengkap terbaru.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-bonus" data-filter="gidBonus"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-gift"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">BONUS LINETOGEL</div><div class="module-card-desc">Informasi bonus, promosi, dan cashback eksklusif member.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-betting" data-filter="gidBetting"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-book-open"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">CARA BETTING TOGEL</div><div class="module-card-desc">Panduan lengkap cara memasang taruhan dan format betting.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-event" data-filter="gidEvent"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-bolt"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">EVENT LINETOGEL</div><div class="module-card-desc">Info event seru, turnamen, dan hadiah spesial dari Linetogel.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-qris" data-filter="gidQris"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-qrcode"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">QRIS PAYMENT</div><div class="module-card-desc">Kode QR pembayaran instan via Bank dan E-Wallet.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-profile" data-filter="gidProfile"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-building-columns"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">PROFILE BANK & E-WALLET</div><div class="module-card-desc">Nomor rekening dan informasi akun bank serta e-wallet resmi.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-password" data-filter="gidPassword"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-key"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">GENERATOR PASSWORD</div><div class="module-card-desc">Buat password kuat & aman dengan berbagai opsi karakter. (Filter kata kasar aktif)</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div></div></div><div class="data-view" id="dataView"><header class="page-header"><div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap"><button class="back-btn" id="backBtn"><i class="fa-solid fa-arrow-left"></i> BACK</button><h1 class="page-title" id="pageTitle"></h1><div class="jadwal-live-clock" id="jadwalClock"><span class="clk-dot"></span> <span id="clockTime">00:00:00</span></div></div><div class="header-actions"><div class="view-toggle" id="viewToggle" title="Mode tampilan" style="display:none">
+<div class="app-layout" id="appLayout"><aside class="sidebar"><div class="sidebar-header"><div class="sidebar-brand"><div class="sidebar-brand-icon"><i class="fa-solid fa-clock-rotate-left"></i></div><div><div>Ruang Waktu</div><div class="sidebar-brand-sub">Data Center</div></div></div></div><nav class="sidebar-nav"><div class="sidebar-section-label" id="dataSheetToggle" title="Buka / tutup menu"><span>Data Sheet</span><i class="fa-solid fa-chevron-up section-toggle-icon"></i></div><div class="sidebar-section-items" id="dataSheetItems"><div class="sidebar-item" data-filter="gid0"><div class="icon-wrap"><i class="fa-solid fa-layer-group"></i></div><div class="label">ALL PK</div></div><div class="sidebar-item" data-filter="gidPrediksi"><div class="icon-wrap"><i class="fa-solid fa-bullseye"></i></div><div class="label">PREDIKSI</div></div><div class="sidebar-item" data-filter="gid5"><div class="icon-wrap"><i class="fa-solid fa-database"></i></div><div class="label">JADWAL PASARAN</div></div><div class="sidebar-item" data-filter="gid473"><div class="icon-wrap"><i class="fa-solid fa-trophy"></i></div><div class="label">HADIAH TOGEL</div></div><div class="sidebar-item" data-filter="gidBonus"><div class="icon-wrap"><i class="fa-solid fa-gift"></i></div><div class="label">BONUS LINETOGEL</div></div><div class="sidebar-item" data-filter="gidBetting"><div class="icon-wrap"><i class="fa-solid fa-book-open"></i></div><div class="label">CARA BETTING TOGEL</div></div><div class="sidebar-item" data-filter="gidEvent"><div class="icon-wrap"><i class="fa-solid fa-bolt"></i></div><div class="label">EVENT LINETOGEL</div></div><div class="sidebar-item" data-filter="gidQris"><div class="icon-wrap"><i class="fa-solid fa-qrcode"></i></div><div class="label">QRIS PAYMENT</div></div><div class="sidebar-item" data-filter="gidProfile"><div class="icon-wrap"><i class="fa-solid fa-building-columns"></i></div><div class="label">PROFILE BANK & E-WALLET</div></div><div class="sidebar-item" data-filter="gidPassword"><div class="icon-wrap"><i class="fa-solid fa-key"></i></div><div class="label">GENERATOR PASSWORD</div></div></div></nav><div class="sidebar-notif-section"><div class="sidebar-notif-row"><button class="notif-toggle-btn" id="notifToggleBtn"><i class="fa-solid fa-bell bell-ring"></i> <span id="notifToggleText">ON</span></button><button class="notif-test-btn" id="notifTestBtn" title="Test Alarm"><i class="fa-solid fa-volume-high"></i></button></div><div class="notif-next-info" id="notifNextInfo">Memuat jadwal...</div></div><div class="sidebar-footer"><div class="timer-bar-track"><div class="timer-bar-fill" id="timerBarFill" style="width:100%"></div></div><div id="timerLastUpdate" style="font-size:.5rem;margin-top:.3rem;color:var(--fg-dim)"><i class="fa-regular fa-clock"></i> Auto-refresh aktif</div></div></aside><main class="main-content"><div class="dashboard-container"><div class="dashboard-view" id="dashboardView"><div class="dashboard-header"><div></div><button class="logout-dash-btn" id="logoutDashBtn">LOGOUT <i class="fa-solid fa-arrow-right-from-bracket"></i></button></div><div class="premium-hero"><div class="premium-hero-title">RUANG WAKTU</div><div class="premium-hero-sub">Premium Interface</div><div class="premium-hero-ver"><span class="blink-dot"></span> SYSTEM UPDATE V2.5</div></div><div class="module-grid"><div class="module-card mod-pk" data-filter="gid0"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-layer-group"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">ALL PK</div><div class="module-card-desc">Database lengkap prediksi dan kombinasi angka dari semua pasaran.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-prediksi" data-filter="gidPrediksi"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-bullseye"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">PREDIKSI</div><div class="module-card-desc">Prediksi togel harian dari sumber Prediksi & Hitung.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-jadwal" data-filter="gid5"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-database"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">JADWAL PASARAN</div><div class="module-card-desc">Jadwal lengkap pasaran togel hari ini dengan waktu result real-time.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-hadiah" data-filter="gid473"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-trophy"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">HADIAH TOGEL</div><div class="module-card-desc">Daftar hadiah 2D, 3D, 4D dan bonus prize lengkap terbaru.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-bonus" data-filter="gidBonus"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-gift"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">BONUS LINETOGEL</div><div class="module-card-desc">Informasi bonus, promosi, dan cashback eksklusif member.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-betting" data-filter="gidBetting"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-book-open"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">CARA BETTING TOGEL</div><div class="module-card-desc">Panduan lengkap cara memasang taruhan dan format betting.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-event" data-filter="gidEvent"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-bolt"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">EVENT LINETOGEL</div><div class="module-card-desc">Info event seru, turnamen, dan hadiah spesial dari Linetogel.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-qris" data-filter="gidQris"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-qrcode"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">QRIS PAYMENT</div><div class="module-card-desc">Kode QR pembayaran instan via Bank dan E-Wallet.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-profile" data-filter="gidProfile"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-building-columns"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">PROFILE BANK & E-WALLET</div><div class="module-card-desc">Nomor rekening dan informasi akun bank serta e-wallet resmi.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-password" data-filter="gidPassword"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-key"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">GENERATOR PASSWORD</div><div class="module-card-desc">Buat password kuat & aman dengan berbagai opsi karakter. (Filter kata kasar aktif)</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div></div></div><div class="data-view" id="dataView"><header class="page-header"><div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap"><button class="back-btn" id="backBtn"><i class="fa-solid fa-arrow-left"></i> BACK</button><h1 class="page-title" id="pageTitle"></h1><div class="jadwal-live-clock" id="jadwalClock"><span class="clk-dot"></span> <span id="clockTime">00:00:00</span></div></div><div class="header-actions"><div class="view-toggle" id="viewToggle" title="Mode tampilan" style="display:none">
 <button type="button" data-view="grid" class="active" title="Grid"><i class="fa-solid fa-table-cells-large"></i></button>
 <button type="button" data-view="list" title="List"><i class="fa-solid fa-list"></i></button>
 </div><div class="status-badge"><span class="live-dot" id="liveDot"></span><span>Live</span></div><button class="refresh-btn" id="refreshBtn"><i class="fa-solid fa-rotate-right"></i></button><button id="logoutHeaderBtn" class="logout-header-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i></button></div></header><div class="next-pasaran-badge" id="nextPasaranBadge"><div class="npb-icon"><i class="fa-solid fa-bell"></i></div><div class="npb-text" id="npbText">Memuat...</div><div class="npb-countdown" id="npbCountdown">--:--</div></div><div class="sticky-top" id="stickyTop"><div class="search-bar"><i class="fa-solid fa-magnifying-glass" style="position:absolute;left:.65rem;top:50%;transform:translateY(-50%);color:var(--fg-dim);font-size:.68rem"></i><input type="text" class="search-input" id="searchInput" placeholder="Cari..."><button class="search-clear" id="searchClear"><i class="fa-solid fa-xmark"></i></button><div class="search-result-count" id="searchResultCount"></div></div><div class="toolbar"><div class="qris-type-filter" id="qrisTypeFilterWrapper"><button class="filter-chip active" data-type="all">Semua</button><button class="filter-chip" data-type="bank">Bank</button><button class="filter-chip" data-type="ewallet">E-Wallet</button></div></div></div><section id="contentArea"><div class="loading-state"><div class="loader-ring"></div><span>Memuat data...</span></div></section></div><footer style="margin-top:1.2rem;text-align:center;font-size:.55rem;color:var(--fg-dim);padding-top:.7rem;border-top:1px solid var(--border)">Ruang Waktu Data Center</footer></div></main></div>
@@ -6498,6 +6909,8 @@
         };
         var BASE = "https://docs.google.com/spreadsheets/d/" + SPREADSHEET_ID + "/gviz/tq?tqx=out:json";
         var URLS = {
+            gidPrediksi: "https://docs.google.com/spreadsheets/d/1z5FYVvB0E9BeE3cRbl4id1YWi6lRB_2qzMhIvgz4Xx0/export?format=csv&gid=1065490622",
+            prediksiScript: "https://script.google.com/macros/s/AKfycbya8o-PPA76I8CsTlEVmcANKVuxapOGU5WhhienU7NNQ6HO-igG4Ly8yZPujUZE6DFRlw/exec",
             gid0: BASE,
             gid5: BASE + "&gid=" + GID_TAMBAHAN,
             gid473: BASE + "&gid=" + GID_HADIAH,
@@ -6511,6 +6924,9 @@
         };
 
         var gid0Data = [],
+            gidPrediksiData = [],
+            prediksiDateFilter = "",
+            prediksiViewMode = "kartu",
             gid5Data = [],
             gid473Data = [],
             gidQrisData = [],
@@ -6936,6 +7352,519 @@
                 return [];
             });
         }
+        
+        function parseCSVPrediksi(text) {
+            var rows = [], i = 0, cur = [], field = "", q = false;
+            text = String(text || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+            while (i < text.length) {
+                var ch = text[i];
+                if (q) {
+                    if (ch === '"') {
+                        if (text[i+1] === '"') { field += '"'; i += 2; continue; }
+                        q = false; i++; continue;
+                    }
+                    field += ch; i++; continue;
+                }
+                if (ch === '"') { q = true; i++; continue; }
+                if (ch === ',') { cur.push(field); field = ""; i++; continue; }
+                if (ch === '\n') { cur.push(field); rows.push(cur); cur = []; field = ""; i++; continue; }
+                field += ch; i++;
+            }
+            if (field.length || cur.length) { cur.push(field); rows.push(cur); }
+            return rows;
+        }
+        function formatPrediksiBody(text) {
+            var body = String(text || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim();
+            // Paksa format seperti tescatter (1 field 1 baris)
+            body = body
+                .replace(/\s*(Prediksi\s+)/i, "Prediksi ")
+                .replace(/\s+(Hari\s+)/i, "\nHari ")
+                .replace(/\s+(BBFS\s*:)/ig, "\nBBFS : ")
+                .replace(/\s*(BBFS\s*:\s*)/ig, "\nBBFS : ")
+                .replace(/\s+(AM\/AI\/CK\s*:)/ig, "\nAM/AI/CK : ")
+                .replace(/\s*(AM\/AI\/CK\s*:\s*)/ig, "\nAM/AI/CK : ")
+                .replace(/\s+(4D\s*:)/ig, "\n4D : ")
+                .replace(/\s*(4D\s*:\s*)/ig, "\n4D : ")
+                .replace(/\s+(3D\s*:)/ig, "\n3D : ")
+                .replace(/\s*(3D\s*:\s*)/ig, "\n3D : ")
+                .replace(/\s+(2D\s*\(BB\)\s*:)/ig, "\n2D (BB) : ")
+                .replace(/\s*(2D\s*\(BB\)\s*:\s*)/ig, "\n2D (BB) : ")
+                .replace(/\s+(COLOK BEBAS 2D\s*:)/ig, "\nCOLOK BEBAS 2D : ")
+                .replace(/\s*(COLOK BEBAS 2D\s*:\s*)/ig, "\nCOLOK BEBAS 2D : ")
+                .replace(/\s+(COLOK BEBAS\s*:)/ig, "\nCOLOK BEBAS : ")
+                .replace(/\s*(COLOK BEBAS\s*:\s*)(?!2D)/ig, "\nCOLOK BEBAS : ")
+                .replace(/\s+(TWIN\s*:)/ig, "\nTWIN : ")
+                .replace(/\s*(TWIN\s*:\s*)/ig, "\nTWIN : ")
+                .replace(/\s+(SHIO\s*:)/ig, "\nSHIO : ")
+                .replace(/\s*(SHIO\s*:\s*)/ig, "\nSHIO : ")
+                .replace(/\s+(Selalu Utamakan)/ig, "\nSelalu Utamakan");
+            // rapikan spasi di dalam baris angka
+            body = body.split("\n").map(function(line){
+                line = line.replace(/\s+/g, " ").trim();
+                // normalisasi label
+                line = line.replace(/^BBFS\s*:\s*/i, "BBFS : ");
+                line = line.replace(/^AM\/AI\/CK\s*:\s*/i, "AM/AI/CK : ");
+                line = line.replace(/^4D\s*:\s*/i, "4D : ");
+                line = line.replace(/^3D\s*:\s*/i, "3D : ");
+                line = line.replace(/^2D\s*\(BB\)\s*:\s*/i, "2D (BB) : ");
+                line = line.replace(/^COLOK BEBAS 2D\s*:\s*/i, "COLOK BEBAS 2D : ");
+                line = line.replace(/^COLOK BEBAS\s*:\s*/i, "COLOK BEBAS : ");
+                line = line.replace(/^TWIN\s*:\s*/i, "TWIN : ");
+                line = line.replace(/^SHIO\s*:\s*/i, "SHIO : ");
+                return line;
+            }).filter(Boolean).join("\n");
+            // pastikan penutup ada
+            if (!/Selalu Utamakan Prediksi Sendiri/i.test(body)) {
+                body = body.replace(/\n?Selalu Utamakan.*$/i, "");
+                body += "\nSelalu Utamakan Prediksi Sendiri";
+            }
+            return body.trim();
+        }
+        function parsePrediksiRows(rows) {
+            var out = [], seen = {};
+            // Samakan tescatter tepat: for (i = 2; i <= 84; i++) kolom 1
+            var start = 2;
+            var end = Math.min(rows.length - 1, 84);
+            for (var r = start; r <= end; r++) {
+                var row = rows[r] || [];
+                var content = String(row[1] || "").trim();
+                if (!content) continue;
+                if (!/^prediksi\b/i.test(content)) continue;
+                var body = formatPrediksiBody(content);
+                var firstLine = body.split("\n")[0].trim();
+                var title = firstLine.replace(/^prediksi\s+/i, "").trim() || firstLine;
+                if (!title || title.toLowerCase() === "prediksi") {
+                    var m = body.match(/^\s*prediksi\s+(.+)$/im);
+                    if (m) title = String(m[1] || "").trim();
+                }
+                title = prediksiRenameMarket(title);
+                body = prediksiApplyRenameToContent(body);
+                // judul tampilan: nama pasaran
+                if (title.length > 56) title = title.slice(0, 56) + "…";
+                var key = title.toLowerCase().replace(/\s+/g, " ").trim();
+                if (!key || seen[key]) continue; // unik per pasaran (hindari duplikat baris)
+                seen[key] = 1;
+                var dateIso = prediksiExtractDateISO(body) || prediksiExtractDateISO(String(row[0]||"")) || prediksiExtractDateISO(String(row[2]||""));
+                out.push({ title: title, content: body, imageUrl: "", dateIso: dateIso });
+            }
+            // Jika kurang dari sumber (target ~53), scan ekstra sampai baris 100
+            if (out.length < 40) {
+                for (var r2 = 2; r2 < Math.min(rows.length, 100); r2++) {
+                    var row2 = rows[r2] || [];
+                    var content2 = String(row2[1] || "").trim();
+                    if (!content2 || !/^prediksi\b/i.test(content2)) continue;
+                    var body2 = formatPrediksiBody(content2);
+                    var fl = body2.split("\n")[0].trim();
+                    var title2 = prediksiRenameMarket(fl.replace(/^prediksi\s+/i, "").trim() || fl);
+                    body2 = prediksiApplyRenameToContent(body2);
+                    var key2 = title2.toLowerCase().replace(/\s+/g, " ").trim();
+                    if (!key2 || seen[key2]) continue;
+                    seen[key2] = 1;
+                    out.push({ title: title2, content: body2, imageUrl: "", dateIso: prediksiExtractDateISO(body2) });
+                }
+            }
+            return out;
+        }
+        
+        
+        var prediksiOffMap = {};
+        var prediksiSearchQ = "";
+        function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+        
+        function prediksiRenameMarket(name) {
+            var n = String(name || "").replace(/\s+/g, " ").trim();
+            var map = {
+                "TOTOMALI SORE": "TOTO MALI 1530",
+                "TOTO MALI SORE": "TOTO MALI 1530",
+                "TOTOMALI MALAM I": "TOTO MALI 2030",
+                "TOTO MALI MALAM I": "TOTO MALI 2030",
+                "TOTOMALI MALAM II": "TOTO MALI 2330",
+                "TOTO MALI MALAM II": "TOTO MALI 2330",
+                "JAKARTA SIANG": "JAKARTA 1400",
+                "JAKARTA MALAM": "JAKARTA 2330"
+            };
+            var up = n.toUpperCase();
+            if (map[up]) return map[up];
+            // partial contains
+            for (var k in map) {
+                if (up.indexOf(k) !== -1) return map[k];
+            }
+            return n;
+        }
+        function prediksiApplyRenameToContent(content) {
+            var body = String(content || "");
+            // rename only on title line "Prediksi XXX"
+            body = body.replace(/^(Prediksi\s+)(.+)$/im, function(_, pfx, name){
+                return pfx + prediksiRenameMarket(name);
+            });
+            return body;
+        }
+
+        function prediksiParseFields(content) {
+            var t = String(content || "");
+            function grab(re) {
+                var m = t.match(re);
+                return m ? String(m[1] || "").trim() : "";
+            }
+            return {
+                titleLine: grab(/^Prediksi\s+(.+)$/im) || grab(/^(.+)$/m),
+                hari: grab(/^(Hari\s+.+)$/im),
+                bbfs: grab(/BBFS\s*:\s*([0-9]+)/i),
+                am: grab(/AM\/AI\/CK\s*:\s*([0-9]+)/i),
+                d4: grab(/4D\s*:\s*([0-9\s]+)/i).split(/\s+/).filter(Boolean),
+                d3: grab(/3D\s*:\s*([0-9\s]+)/i).split(/\s+/).filter(Boolean),
+                d2: grab(/2D\s*\(BB\)\s*:\s*([0-9\s]+)/i).split(/\s+/).filter(Boolean),
+                colok: grab(/COLOK BEBAS\s*:\s*([0-9\s\/]+)/i).replace(/\s+/g,"").split("/").filter(Boolean),
+                colok2d: grab(/COLOK BEBAS 2D\s*:\s*([0-9\s\/]+)/i).replace(/\s+/g,"").split("/").filter(Boolean),
+                twin: grab(/TWIN\s*:\s*([0-9\s\/]+)/i).replace(/\s+/g,"").split("/").filter(Boolean),
+                shio: grab(/SHIO\s*:\s*([^\n]+)/i).split("/").map(function(s){return s.trim();}).filter(Boolean)
+            };
+        }
+        function prediksiBallColors() {
+            return ["#f87171","#fb923c","#fbbf24","#a3e635","#34d399","#22d3ee","#60a5fa","#a78bfa","#f472b6","#e879f9"];
+        }
+        function prediksiRenderBalls(strOrArr) {
+            var colors = prediksiBallColors();
+            var digits = [];
+            if (Array.isArray(strOrArr)) {
+                // if array of multi-digit tokens, expand each token to digits for BBFS style OR show chips
+                strOrArr.forEach(function(tok){
+                    String(tok).split("").forEach(function(ch){ if (/\d/.test(ch)) digits.push(ch); });
+                });
+            } else {
+                String(strOrArr || "").split("").forEach(function(ch){ if (/\d/.test(ch)) digits.push(ch); });
+            }
+            return digits.map(function(d, i){
+                var bg = colors[parseInt(d,10) % colors.length];
+                return '<span class="prediksi-ball" style="background:'+bg+'">'+d+'</span>';
+            }).join("");
+        }
+        function prediksiRenderChips(arr, cls) {
+            var colors = ["#38bdf8","#34d399","#fbbf24","#f472b6","#a78bfa","#fb923c"];
+            return (arr || []).map(function(v, i){
+                if (cls === "shio") {
+                    var bg = colors[i % colors.length];
+                    return '<span class="prediksi-chip shio" style="background:'+bg+'22;border-color:'+bg+'55;color:'+bg+'">'+esc(v)+'</span>';
+                }
+                return '<span class="prediksi-chip">'+esc(v)+'</span>';
+            }).join("");
+        }
+        function prediksiRenderNumberTokens(arr) {
+            return (arr || []).map(function(v){ return '<span class="prediksi-chip">'+esc(v)+'</span>'; }).join("");
+        }
+        function buildPrediksiTextFromFields(f, marketName) {
+            return [
+                "Prediksi " + (marketName || f.titleLine || ""),
+                f.hari || "",
+                "BBFS : " + (f.bbfs || ""),
+                "AM/AI/CK : " + (f.am || ""),
+                "4D : " + (f.d4 || []).join(" "),
+                "3D : " + (f.d3 || []).join(" "),
+                "2D (BB) : " + (f.d2 || []).join(" "),
+                "COLOK BEBAS : " + (f.colok || []).join(" / "),
+                "COLOK BEBAS 2D : " + (f.colok2d || []).join(" / "),
+                "TWIN : " + (f.twin || []).join(" / "),
+                "SHIO : " + (f.shio || []).join(" / "),
+                "Selalu Utamakan Prediksi Sendiri"
+            ].filter(function(line, idx){ return idx === 0 || idx === 11 || String(line).trim(); }).join("\n");
+        }
+        function renderPrediksiDashboard(list) {
+            var items = list || [];
+            var q = (prediksiSearchQ || "").toLowerCase().trim();
+            if (q) items = items.filter(function(it){ return String(it.title||"").toLowerCase().indexOf(q) !== -1 || String(it.content||"").toLowerCase().indexOf(q) !== -1; });
+            var active = items.filter(function(it){ return !prediksiOffMap[String(it.title||"").toLowerCase()]; }).length;
+            var dateVal = prediksiDateFilter || prediksiTodayISO();
+            var mode = prediksiViewMode || "kartu";
+            var html = "";
+            html += '<div class="prediksi-hero">';
+            html += '<div class="ph-eyebrow">+ Generator Acak Angka +</div>';
+            html += '<h2>SEMUA PREDIKSI <span>TOGEL</span> HARI INI</h2>';
+            html += '<div class="ph-sub">BBFS · AM/AI/CK · 4D · 3D · 2D (BB) · COLOK BEBAS · TWIN · SHIO</div>';
+            html += '</div>';
+            html += '<div class="prediksi-toolbar">';
+            html += '<input type="date" id="prediksiDateInput" value="'+esc(dateVal)+'" />';
+            html += '<span class="pt-count" id="prediksiCountLabel">'+items.length+' PASARAN · '+active+' AKTIF</span>';
+            html += '<input type="search" id="prediksiSearchInput" placeholder="Cari pasaran..." value="'+esc(prediksiSearchQ||"")+'" />';
+            html += '<div class="pt-actions">';
+            html += '<button type="button" class="pt-acak" id="prediksiAcakBtn"><i class="fa-solid fa-shuffle"></i> ACAK SEMUA</button>';
+            html += '<button type="button" class="pt-copy" id="prediksiCopyAllBtn"><i class="fa-regular fa-copy"></i> COPY SEMUA</button>';
+            html += '<button type="button" class="pt-reset" id="prediksiRefreshBtn"><i class="fa-solid fa-rotate"></i> UPDATE</button>';
+            html += '</div></div>';
+
+            // Tabs pilihan tampilan
+            html += '<div class="prediksi-view-tabs" id="prediksiViewTabs">';
+            html += '<button type="button" data-pred-view="kartu" class="'+(mode==="kartu"?"active":"")+'">1. TAMPILAN KARTU PREDIKSI</button>';
+            html += '<button type="button" data-pred-view="teks" class="'+(mode==="teks"?"active":"")+'">2. DATA TEKS PREDIKSI</button>';
+            html += '</div>';
+
+            if (!items.length) {
+                html += '<div class="empty-state" style="padding:1.2rem;text-align:center;color:#94a3b8">Tidak ada data prediksi</div>';
+                return html;
+            }
+
+            if (mode === "teks") {
+                // BAGIAN 2: data teks
+                html += '<div class="prediksi-section-title"><span class="ps-badge">2</span> DATA TEKS PREDIKSI (SALIN)</div>';
+                html += '<div class="cards-grid compact-prediksi-grid">';
+                items.forEach(function(it, idx){
+                    var raw = formatPrediksiBody(it.content || "");
+                    // rapikan tiap baris (spasi ganda, trim)
+                    var neat = raw.split("\n").map(function(line){
+                        return String(line || "").replace(/\s+/g, " ").trim();
+                    }).filter(Boolean).join("\n");
+                    var body = neat.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+                    html += '<div class="card">';
+                    html += '<div class="accent-strip"></div>';
+                    html += '<div class="card-body" style="text-align:left;padding:.75rem .85rem .8rem;box-sizing:border-box">';
+                    html += '<div class="card-title" style="text-align:left;margin-bottom:.4rem">'+esc(it.title || ("Prediksi "+(idx+1)))+'</div>';
+                    html += '<div class="card-content" style="white-space:pre-line;text-align:left;line-height:1.7;font-size:.64rem;max-width:100%;overflow-wrap:anywhere;word-break:break-word;box-sizing:border-box">'+body+'</div>';
+                    html += '<div class="card-actions" style="margin-top:.55rem;display:flex;justify-content:center">';
+                    html += '<button type="button" class="btn-action" data-pred-copy="1" data-pred-title="'+esc(it.title||'')+'"><i class="fa-regular fa-copy"></i> Salin teks</button>';
+                    html += '</div></div></div>';
+                });
+                html += '</div>';
+            } else {
+                // BAGIAN 1: kartu modern
+                html += '<div class="prediksi-section-title"><span class="ps-badge">1</span> TAMPILAN KARTU PREDIKSI</div>';
+                html += '<div class="prediksi-grid">';
+                items.forEach(function(it, idx){
+                    var key = String(it.title||"").toLowerCase();
+                    var off = !!prediksiOffMap[key];
+                    var f = prediksiParseFields(it.content || "");
+                    var no = String(idx+1).padStart(2,"0");
+                    html += '<div class="prediksi-card'+(off?' off':'')+'" data-pred-key="'+esc(key)+'">';
+                    html += '<div class="pc-head">';
+                    html += '<div class="pc-num">'+no+'</div>';
+                    html += '<div class="pc-meta"><div class="pc-kicker">Prediksi</div><div class="pc-title">'+esc(it.title||f.titleLine||"-")+'</div></div>';
+                    html += '<button type="button" class="pc-on'+(off?' is-off':'')+'" data-pred-toggle="'+esc(key)+'">'+(off?'OFF':'ON')+'</button>';
+                    html += '</div>';
+                    html += '<div class="pc-date"><i class="fa-regular fa-calendar"></i> '+(esc(f.hari||dateVal))+'</div>';
+                    html += '<div class="pc-row"><div class="pc-label">BBFS</div><div class="pc-vals">'+prediksiRenderBalls(f.bbfs)+'</div></div>';
+                    html += '<div class="pc-row"><div class="pc-label">AM/AI/CK</div><div class="pc-vals">'+prediksiRenderBalls(f.am)+'</div></div>';
+                    html += '<div class="pc-row"><div class="pc-label">4D</div><div class="pc-vals">'+prediksiRenderNumberTokens(f.d4)+'</div></div>';
+                    html += '<div class="pc-row"><div class="pc-label">3D</div><div class="pc-vals">'+prediksiRenderNumberTokens(f.d3)+'</div></div>';
+                    html += '<div class="pc-row"><div class="pc-label">2D (BB)</div><div class="pc-vals">'+prediksiRenderNumberTokens(f.d2)+'</div></div>';
+                    html += '<div class="pc-row"><div class="pc-label">Colok Bebas</div><div class="pc-vals">'+prediksiRenderBalls((f.colok||[]).join(""))+'</div></div>';
+                    html += '<div class="pc-row"><div class="pc-label">Colok 2D</div><div class="pc-vals">'+prediksiRenderNumberTokens(f.colok2d)+'</div></div>';
+                    html += '<div class="pc-row"><div class="pc-label">Twin</div><div class="pc-vals">'+prediksiRenderNumberTokens(f.twin)+'</div></div>';
+                    html += '<div class="pc-row"><div class="pc-label">Shio</div><div class="pc-vals">'+prediksiRenderChips(f.shio, "shio")+'</div></div>';
+                    html += '<div class="pc-actions">';
+                    html += '<button type="button" data-pred-acak="'+idx+'"><i class="fa-solid fa-shuffle"></i> ACAK</button>';
+                    html += '<button type="button" class="pc-copy" data-pred-copy="1" data-pred-title="'+esc(it.title||'')+'"><i class="fa-regular fa-copy"></i> COPY</button>';
+                    html += '</div></div>';
+                });
+                html += '</div>';
+            }
+            return html;
+        }
+
+        function prediksiExtractDateISO(text) {
+            var t = String(text || "");
+            var iso = t.match(/(20\d{2})-(\d{2})-(\d{2})/);
+            if (iso) return iso[1] + "-" + iso[2] + "-" + iso[3];
+            var us = t.match(/\b(\d{1,2})\/(\d{1,2})\/(20\d{2})\b/);
+            if (us) return us[3] + "-" + String(us[1]).padStart(2,"0") + "-" + String(us[2]).padStart(2,"0");
+            var months = {januari:"01",february:"02",februari:"02",maret:"03",march:"03",april:"04",mei:"05",may:"05",juni:"06",june:"06",juli:"07",july:"07",agustus:"08",august:"08",september:"09",oktober:"10",october:"10",november:"11",desember:"12",december:"12"};
+            // "Hari Senin , 16 November 2026" atau "16 November 2026"
+            var id = t.match(/(\d{1,2})\s*,?\s*([A-Za-z]+)\s+(20\d{2})/);
+            if (id) {
+                var mon = months[String(id[2]).toLowerCase()];
+                if (mon) return id[3] + "-" + mon + "-" + String(id[1]).padStart(2,"0");
+            }
+            var id2 = t.match(/(\d{1,2})\s+([A-Za-z]+)\s+(20\d{2})/);
+            if (id2) {
+                var mon2 = months[String(id2[2]).toLowerCase()];
+                if (mon2) return id2[3] + "-" + mon2 + "-" + String(id2[1]).padStart(2,"0");
+            }
+            return "";
+        }
+        function prediksiTodayISO() {
+            try { if (typeof getWibTodayISO === "function") return getWibTodayISO(); } catch(e) {}
+            try {
+                var now = new Date();
+                var utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+                var w = new Date(utc + 7*60*60000);
+                return w.getFullYear() + "-" + String(w.getMonth()+1).padStart(2,"0") + "-" + String(w.getDate()).padStart(2,"0");
+            } catch(e2) {
+                var n = new Date();
+                return n.getFullYear() + "-" + String(n.getMonth()+1).padStart(2,"0") + "-" + String(n.getDate()).padStart(2,"0");
+            }
+        }
+        function getPrediksiForDate(iso, strict) {
+            var all = gidPrediksiData || [];
+            if (!all.length) return [];
+            if (!iso) return all.slice();
+            var filtered = all.filter(function(it){ return it.dateIso === iso; });
+            if (filtered.length) return filtered;
+            // Setelah updateTanggal, sheet biasanya berisi 1 hari aktif.
+            // Jika parsing tanggal gagal/bedar format, tetap tampilkan data sumber agar tidak kosong.
+            if (!strict) return all.slice();
+            var anyDated = all.some(function(it){ return !!it.dateIso; });
+            if (!anyDated) return all.slice();
+            // strict + tidak match → kembalikan all dengan catatan (data sumber hari aktif)
+            return all.slice();
+        }
+        
+        function copyTextRobust(text, okMsg) {
+            text = String(text || "");
+            if (!text.trim()) { showToast("Tidak ada teks"); return Promise.resolve(false); }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                return navigator.clipboard.writeText(text).then(function(){
+                    showToast(okMsg || "Disalin");
+                    return true;
+                }).catch(function(){ return copyTextFallback(text, okMsg); });
+            }
+            return Promise.resolve(copyTextFallback(text, okMsg));
+        }
+        function copyTextFallback(text, okMsg) {
+            try {
+                var ta = document.createElement("textarea");
+                ta.value = text;
+                ta.setAttribute("readonly", "");
+                ta.style.position = "fixed";
+                ta.style.left = "-9999px";
+                ta.style.top = "0";
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                ta.setSelectionRange(0, ta.value.length);
+                var ok = document.execCommand("copy");
+                document.body.removeChild(ta);
+                showToast(ok ? (okMsg || "Disalin") : "Gagal salin");
+                return ok;
+            } catch (e) {
+                showToast("Gagal salin teks");
+                return false;
+            }
+        }
+
+        function copyAllPrediksi() {
+            var items = getPrediksiForDate(prediksiDateFilter || prediksiTodayISO(), true);
+            if (!items.length) { showToast("Tidak ada prediksi untuk disalin"); return; }
+            var text = items.map(function(it){ return String(it.content || "").trim(); }).filter(Boolean).join("\n\n----------------\n\n");
+            copyTextRobust(text, "Semua prediksi disalin (" + items.length + ")");
+        }
+        function prediksiFormatMDY(iso) {
+            // 2026-11-17 -> 11/17/2026 (format tescatter)
+            var p = String(iso || "").split("-");
+            if (p.length !== 3) return "";
+            return p[1] + "/" + p[2] + "/" + p[0];
+        }
+        function updatePrediksiTanggal(isoDate) {
+            var script = (URLS && URLS.prediksiScript) ? URLS.prediksiScript : "";
+            if (!script) return Promise.resolve(false);
+            var fmt = prediksiFormatMDY(isoDate);
+            if (!fmt) return Promise.resolve(false);
+            var q = script + (script.indexOf("?") >= 0 ? "&" : "?") + "action=updateTanggal&value=" + encodeURIComponent(fmt);
+            return fetch(q, { method: "GET", mode: "cors", cache: "no-store" })
+                .then(function(r){ return r.text(); })
+                .then(function(t){
+                    var ok = String(t || "").toUpperCase().indexOf("SUCCESS") !== -1;
+                    return ok;
+                })
+                .catch(function(e){
+                    console.warn("updatePrediksiTanggal error", e);
+                    // CORS/opaque: anggap lanjut fetch saja
+                    return true;
+                });
+        }
+        function fetchPrediksiData() {
+            var url = (URLS && URLS.gidPrediksi) ? URLS.gidPrediksi : "";
+            if (!url) return Promise.resolve([]);
+            var sep = url.indexOf("?") >= 0 ? "&" : "?";
+            return fetch(url + sep + "t=" + Date.now(), { cache: "no-store" })
+                .then(function(r){ return r.text(); })
+                .then(function(t){ return parsePrediksiRows(parseCSVPrediksi(t)); })
+                .catch(function(e){ console.warn("Prediksi fetch error", e); return []; });
+        }
+        
+        function prediksiRandDigits(n) {
+            var s = "";
+            for (var i = 0; i < n; i++) s += Math.floor(Math.random() * 10);
+            return s;
+        }
+        function prediksiUniqueSet(count, width, used) {
+            var out = [], guard = 0;
+            while (out.length < count && guard < 5000) {
+                guard++;
+                var v = prediksiRandDigits(width);
+                if (used[v]) continue;
+                used[v] = 1;
+                out.push(v);
+            }
+            while (out.length < count) out.push(prediksiRandDigits(width));
+            return out;
+        }
+        function acakSatuPrediksi(content, usedGlobal) {
+            var body = String(content || "");
+            usedGlobal = usedGlobal || { d4:{}, d3:{}, d2:{}, bbfs:{}, twin:{} };
+            // BBFS 7 digit unik
+            var bbfs = prediksiUniqueSet(1, 7, usedGlobal.bbfs)[0];
+            body = body.replace(/(BBFS\s*:\s*)\d{5,8}/i, "$1" + bbfs);
+            // AM/AI/CK 5 digit
+            var am = prediksiRandDigits(5);
+            body = body.replace(/(AM\/AI\/CK\s*:\s*)\d{3,6}/i, "$1" + am);
+            // 4D : empat angka 4 digit unik
+            var d4 = prediksiUniqueSet(4, 4, usedGlobal.d4);
+            body = body.replace(/(4D\s*:\s*)[\d\s]+/i, "$1" + d4.join(" "));
+            // 3D : empat angka 3 digit
+            var d3 = prediksiUniqueSet(4, 3, usedGlobal.d3);
+            body = body.replace(/(3D\s*:\s*)[\d\s]+/i, "$1" + d3.join(" "));
+            // 2D (BB) : 10 angka 2 digit
+            var d2 = prediksiUniqueSet(10, 2, usedGlobal.d2);
+            body = body.replace(/(2D\s*\(BB\)\s*:\s*)[\d\s]+/i, "$1" + d2.join(" "));
+            // COLOK BEBAS : 2 angka 1 digit
+            body = body.replace(/(COLOK BEBAS\s*:\s*)\d\s*\/\s*\d/i, "$1" + prediksiRandDigits(1) + " / " + prediksiRandDigits(1));
+            // COLOK BEBAS 2D : 3 angka 2 digit
+            var cb2 = prediksiUniqueSet(3, 2, usedGlobal.d2);
+            body = body.replace(/(COLOK BEBAS 2D\s*:\s*)[\d\s\/]+/i, "$1" + cb2.join(" / "));
+            // TWIN : 3 angka 2 digit kembar
+            var twins = [];
+            for (var t = 0; t < 3; t++) {
+                var d = Math.floor(Math.random()*10);
+                var tw = "" + d + d;
+                if (usedGlobal.twin[tw]) { d = (d+1)%10; tw = "" + d + d; }
+                usedGlobal.twin[tw] = 1;
+                twins.push(tw);
+            }
+            body = body.replace(/(TWIN\s*:\s*)[\d\s\/]+/i, "$1" + twins.join(" / "));
+            return formatPrediksiBody(body);
+        }
+        function acakSemuaPrediksi(items) {
+            var used = { d4:{}, d3:{}, d2:{}, bbfs:{}, twin:{} };
+            return (items || []).map(function(it){
+                var copy = {
+                    title: it.title,
+                    content: acakSatuPrediksi(it.content, used),
+                    imageUrl: it.imageUrl || "",
+                    dateIso: it.dateIso || ""
+                };
+                return copy;
+            });
+        }
+
+        function updateAndLoadPrediksi(isoDate) {
+            var iso = isoDate || prediksiTodayISO();
+            prediksiDateFilter = iso;
+            // Alur sama tescatter: updateTanggal di sheet → ambil CSV apa adanya (angka + SHIO resmi)
+            return updatePrediksiTanggal(iso).then(function(){
+                return new Promise(function(resolve){ setTimeout(resolve, 1500); });
+            }).then(function(){
+                return fetchPrediksiData();
+            }).then(function(rows){
+                // JANGAN diacak lokal — pakai data sumber (angka & SHIO pasti dari tescatter)
+                var list = (rows || []).map(function(it){
+                    var body = prediksiApplyRenameToContent(formatPrediksiBody(it.content || ""));
+                    var dateIso = prediksiExtractDateISO(body) || iso || it.dateIso || "";
+                    var firstLine = body.split("\n")[0].trim();
+                    var title = prediksiRenameMarket(firstLine.replace(/^prediksi\s+/i, "").trim() || it.title || firstLine);
+                    return { title: title, content: body, imageUrl: "", dateIso: dateIso };
+                });
+                gidPrediksiData = list;
+                return gidPrediksiData;
+            });
+        }
+
         function fetchSimple(url) { return fetch(url).then(function(res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.text(); }).then(function(t) { var table = parseGviz(t); return (table.rows || []).map(function(r) { return { title: r.c[0] && r.c[0].v != null ? String(r.c[0].v).trim() : "", content: r.c[1] && r.c[1].v != null ? String(r.c[1].v).trim() : "", imageUrl: "", raw: (r.c || []).map(function(c) { return c && c.v != null ? String(c.v).trim() : ""; }) }; }); }); }
 
         function fetchRich(url) { return fetch(url).then(function(res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.text(); }).then(function(t) { var table = parseGviz(t); var rows = table.rows || []; var items = []; for (var ri = 0; ri < rows.length; ri++) { var row = rows[ri],
@@ -6994,7 +7923,8 @@
             return Promise.allSettled([
                 fetchSimple(URLS.gid0), fetchSimple(URLS.gid5), fetchSimple(URLS.gid473),
                 fetchRich(URLS.gidQris), fetchRich(URLS.gidProfile), fetchSimple(URLS.gidBonus),
-                fetchRich(URLS.gidBetting), fetchRich(URLS.gidEvent), fetchGallery(URLS.gidGambarLain), fetchResultData()
+                fetchRich(URLS.gidBetting), fetchRich(URLS.gidEvent), fetchGallery(URLS.gidGambarLain), fetchResultData(),
+                fetchPrediksiData()
             ]).then(function(results) {
                 var upd = false;
                 if (results[0].status === "fulfilled") { if (hasDataChanged(gid0Data, results[0].value)) upd = true;
@@ -7020,6 +7950,26 @@
                     gidResultData = results[9].value || [];
                     rebuildResultMap();
                 }
+                if (results[10] && results[10].status === "fulfilled") {
+                    var predRows = results[10].value || [];
+                    if (hasDataChanged(gidPrediksiData, predRows)) upd = true;
+                    gidPrediksiData = predRows;
+                    // default tanggal = tanggal data terbanyak / hari ini
+                    if (!prediksiDateFilter) {
+                        var today = prediksiTodayISO();
+                        var hasToday = predRows.some(function(it){ return it.dateIso === today; });
+                        if (hasToday) prediksiDateFilter = today;
+                        else {
+                            var freq = {}, best = today, bestN = 0;
+                            predRows.forEach(function(it){
+                                if (!it.dateIso) return;
+                                freq[it.dateIso] = (freq[it.dateIso]||0)+1;
+                                if (freq[it.dateIso] > bestN) { bestN = freq[it.dateIso]; best = it.dateIso; }
+                            });
+                            prediksiDateFilter = best || today;
+                        }
+                    }
+                }
                 if (isAutoRefresh && upd) { renderContent();
                     showToast("Data diperbarui otomatis"); }
                 updateNextPasaranInfo();
@@ -7034,6 +7984,8 @@
 
         function getActiveData() {
             switch (currentFilter) {
+                case "gidPrediksi":
+                    return (typeof getPrediksiForDate === "function") ? getPrediksiForDate((typeof prediksiDateFilter !== "undefined" && prediksiDateFilter) || (typeof prediksiTodayISO === "function" ? prediksiTodayISO() : ""), true) : (gidPrediksiData || []);
                 case "gid0":
                     return gid0Data;
                 case "gid5":
@@ -7073,10 +8025,11 @@
 
         function getConfigKey() { if (currentFilter === "gidProfile") return "gidProfile"; if (currentFilter === "gidQris") return "qrisCombined"; if (currentFilter === "gidBonus") return "gidBonus"; if (currentFilter === "gidBetting") return "gidBetting"; if (currentFilter === "gidEvent") return "gidEvent"; if (currentFilter === "gidPassword") return "gidPassword"; return currentFilter; }
         var PAGE_CONFIGS = {
-            gid0: { titleHTML: '<span style="color:#6ee7b7">ALL</span> PK', stripGradient: "linear-gradient(90deg,#34d399,rgba(52,211,153,.25))", emptyIcon: "fa-layer-group", emptyTitle: "Tidak ada data PK", searchPlaceholder: "Cari data PK..." },
+            gidPrediksi: { titleHTML: '<span style="color:#f472b6">PREDIKSI</span>', stripGradient: "linear-gradient(90deg,#f472b6,rgba(244,114,182,.25))", emptyIcon: "fa-bullseye", emptyTitle: "Tidak ada data prediksi", searchPlaceholder: "Cari prediksi pasaran..." },
+            gid0: { titleHTML: '<span style="color:#6ee7b7">ALL</span> PK', stripGradient: "linear-gradient(90deg,#f472b6,rgba(244,114,182,.25))", emptyIcon: "fa-layer-group", emptyTitle: "Tidak ada data PK", searchPlaceholder: "Cari data PK..." },
             gid5: { titleHTML: 'Jadwal <span class="accent-word">PASARAN</span>', stripGradient: "linear-gradient(90deg,#0ea5e9,rgba(56,189,248,.25))", emptyIcon: "fa-database", emptyTitle: "Tidak ada jadwal pasaran", searchPlaceholder: "Cari pasaran..." },
             gid473: { titleHTML: 'Hadiah <span class="accent-word">TOGEL</span>', stripGradient: "linear-gradient(90deg,#a78bfa,rgba(167,139,250,.2))", emptyIcon: "fa-trophy", emptyTitle: "Tidak ada hadiah", searchPlaceholder: "Cari hadiah..." },
-            qrisCombined: { titleHTML: '<span style="color:#f472b6">QRIS Payment</span>', stripGradient: "linear-gradient(90deg,#ec4899,rgba(236,72,153,.25))", emptyIcon: "fa-qrcode", emptyTitle: "Tidak ada data QRIS", searchPlaceholder: "Cari QRIS..." },
+            qrisCombined: { titleHTML: '<span style="color:#f472b6">QRIS Payment</span>', stripGradient: "linear-gradient(90deg,#ec4899,rgba(16,185,129,.25))", emptyIcon: "fa-qrcode", emptyTitle: "Tidak ada data QRIS", searchPlaceholder: "Cari QRIS..." },
             gidProfile: { titleHTML: '<span style=\"color:#fb923c\">PROFILE</span> Bank & E-Wallet', stripGradient: "linear-gradient(90deg,#f97316,rgba(249,115,22,.25))", emptyIcon: "fa-building-columns", emptyTitle: "Belum ada data profile", searchPlaceholder: "Cari profile..." },
             gidBonus: { titleHTML: '<span style="color:#60a5fa">BONUS</span> LINETOGEL', stripGradient: "linear-gradient(90deg,#3b82f6,rgba(59,130,246,.25))", emptyIcon: "fa-gift", emptyTitle: "Belum ada data bonus", searchPlaceholder: "Cari bonus..." },
             gidBetting: { titleHTML: '<span style="color:#facc15">CARA BETTING</span> TOGEL', stripGradient: "linear-gradient(90deg,#eab308,rgba(234,179,8,.25))", emptyIcon: "fa-book-open", emptyTitle: "Belum ada panduan betting", searchPlaceholder: "Cari cara betting..." },
@@ -7093,7 +8046,11 @@
                 if (currentFilter === "gid0") { vt.classList.add("show"); vt.style.display = "inline-flex"; }
                 else { vt.classList.remove("show"); vt.style.display = "none"; }
             }
- $("qrisTypeFilterWrapper").style.display = (currentFilter === "gidQris" || currentFilter === "gidProfile") ? "flex" : "none"; var np = $("nextPasaranBadge"); if (currentFilter === "gid5") { jadwalClockEl.classList.add("visible"); if (!clockInterval) { updateClock();
+ $("qrisTypeFilterWrapper").style.display = (currentFilter === "gidQris" || currentFilter === "gidProfile") ? "inline-flex" : "none";
+            try {
+                document.body.classList.toggle("filter-profile", currentFilter === "gidProfile");
+                document.body.classList.toggle("filter-qris", currentFilter === "gidQris");
+            } catch(e) {} var np = $("nextPasaranBadge"); if (currentFilter === "gid5") { jadwalClockEl.classList.add("visible"); if (!clockInterval) { updateClock();
                     clockInterval = setInterval(updateClock, 1000); } np.classList.add("visible"); } else { jadwalClockEl.classList.remove("visible"); if (clockInterval) { clearInterval(clockInterval);
                     clockInterval = null; } np.classList.remove("visible"); } if (currentFilter === "gidPassword" || currentFilter === "gid473" || currentFilter === "gidBonus" || (currentFilter === "gid5" && jadwalStatusFilter === "ada_hasil")) { stickyTop.classList.add("hidden-sticky"); } else { stickyTop.classList.remove("hidden-sticky"); } }
 
@@ -7187,6 +8144,7 @@
             // Modul ini: hanya salin ISI teks (tanpa judul)
             // ALL PK, HADIAH TOGEL, BONUS, QRIS, PROFILE, GAMBAR LAIN-LAIN
             var contentOnlyFilters = {
+                gidPrediksi: 1,
                 gid0: 1,
                 gid473: 1,
                 gidBonus: 1,
@@ -8237,6 +9195,7 @@ function applyResultSourceForDate(isoDate) {
             var cfg = getCfg(),
                 q = searchQuery.trim(),
                 compactGreen = currentFilter === "gid0",
+                compactPrediksi = currentFilter === "gidPrediksi",
                 compactBlue = currentFilter === "gidBonus",
                 compactYellow = currentFilter === "gidBetting",
                 compactPink = currentFilter === "gidQris",
@@ -8245,10 +9204,104 @@ function applyResultSourceForDate(isoDate) {
                 allowTextCopy = true,
                 isGallery = currentFilter === "gidGambarLain",
                 hideOpenBtn = currentFilter === "gid0" || currentFilter === "gidQris";
-            var gridClass = isGallery ? "cards-grid gallery-grid" : "cards-grid" + (compactGreen ? " compact-green-grid" : (compactBlue ? " compact-blue-grid" : (compactYellow ? " compact-yellow-grid" : (compactPink ? " compact-pink-grid" : (compactOrange ? " compact-orange-grid" : (compactPurple ? " compact-purple-grid" : ""))))));
+            var gridClass = isGallery ? "cards-grid gallery-grid" : "cards-grid" + (compactPrediksi ? " compact-prediksi-grid" : (compactGreen ? " compact-green-grid" : (compactBlue ? " compact-blue-grid" : (compactYellow ? " compact-yellow-grid" : (compactPink ? " compact-pink-grid" : (compactOrange ? " compact-orange-grid" : (compactPurple ? " compact-purple-grid" : "")))))));
             if (!isGallery && currentFilter === "gid0" && contentViewMode === "list") gridClass += " view-list-grid";
-            var cardAccent = compactGreen ? "linear-gradient(90deg,#34d399,rgba(52,211,153,.25))" : (compactBlue ? "linear-gradient(90deg,#3b82f6,rgba(59,130,246,.25))" : (compactYellow ? "linear-gradient(90deg,#eab308,rgba(234,179,8,.25))" : (compactPink ? "linear-gradient(90deg,#ec4899,rgba(236,72,153,.25))" : (compactOrange ? "linear-gradient(90deg,#f97316,rgba(249,115,22,.25))" : (compactPurple ? "linear-gradient(90deg,#c084fc,rgba(192,132,252,.2))" : cfg.stripGradient)))));
-            var html = isGallery ? '<div class="gallery-intro"><div class="gallery-intro-content"><div class="gallery-eyebrow"><span class="gallery-eyebrow-dot"></span> GALERI GAMBAR · LIVE</div><div class="gallery-intro-title">GAMBAR <span>LAIN-LAIN</span></div><p>Seluruh gambar dan detail yang tersedia pada sheet ditampilkan di galeri ini.</p></div><div class="gallery-count"><strong>' + items.length + '</strong><span>GAMBAR</span></div></div><div class="' + gridClass + '">' : '<div class="' + gridClass + '">';
+            var cardAccent = compactPrediksi ? "linear-gradient(90deg,#f472b6,rgba(244,114,182,.25))" : (compactGreen ? "linear-gradient(90deg,#34d399,rgba(52,211,153,.25))" : (compactBlue ? "linear-gradient(90deg,#3b82f6,rgba(59,130,246,.25))" : (compactYellow ? "linear-gradient(90deg,#eab308,rgba(234,179,8,.25))" : (compactPink ? "linear-gradient(90deg,#ec4899,rgba(16,185,129,.25))" : (compactOrange ? "linear-gradient(90deg,#f97316,rgba(249,115,22,.25))" : (compactPurple ? "linear-gradient(90deg,#c084fc,rgba(192,132,252,.2))" : cfg.stripGradient))))));
+            if (currentFilter === "gidPrediksi") {
+                var predList = (typeof getPrediksiForDate === "function")
+                    ? getPrediksiForDate(prediksiDateFilter || prediksiTodayISO(), true)
+                    : (gidPrediksiData || []);
+                contentArea.innerHTML = renderPrediksiDashboard(predList);
+                // binds
+                var di = document.getElementById("prediksiDateInput");
+                if (di) {
+                    di.onchange = function() {
+                        var selected = di.value || prediksiTodayISO();
+                        prediksiDateFilter = selected;
+                        showToast("Memuat prediksi " + selected + "...");
+                        updateAndLoadPrediksi(selected).then(function(){ renderContent(); });
+                    };
+                }
+                var si = document.getElementById("prediksiSearchInput");
+                if (si) {
+                    si.oninput = function(){ prediksiSearchQ = si.value || ""; renderContent(); };
+                }
+                document.querySelectorAll("#prediksiViewTabs [data-pred-view]").forEach(function(btn){
+                    btn.addEventListener("click", function(){
+                        prediksiViewMode = btn.getAttribute("data-pred-view") || "kartu";
+                        renderContent();
+                    });
+                });
+                var ab = document.getElementById("prediksiAcakBtn");
+                if (ab) ab.onclick = function(){
+                    var selected = prediksiDateFilter || prediksiTodayISO();
+                    ab.disabled = true;
+                    showToast("Acak semua prediksi...");
+                    updateAndLoadPrediksi(selected).then(function(){ ab.disabled=false; renderContent(); showToast("Prediksi diacak"); });
+                };
+                var cb = document.getElementById("prediksiCopyAllBtn");
+                if (cb) cb.onclick = function(){ copyAllPrediksi(); };
+                var rb = document.getElementById("prediksiRefreshBtn");
+                if (rb) rb.onclick = function(){
+                    var selected = (document.getElementById("prediksiDateInput")||{}).value || prediksiDateFilter || prediksiTodayISO();
+                    updateAndLoadPrediksi(selected).then(function(){ renderContent(); showToast("Update selesai"); });
+                };
+                contentArea.querySelectorAll("[data-pred-toggle]").forEach(function(btn){
+                    btn.addEventListener("click", function(){
+                        var k = btn.getAttribute("data-pred-toggle") || "";
+                        prediksiOffMap[k] = !prediksiOffMap[k];
+                        renderContent();
+                    });
+                });
+                contentArea.querySelectorAll("[data-pred-copy]").forEach(function(btn){
+                    btn.addEventListener("click", function(ev){
+                        ev.preventDefault();
+                        ev.stopPropagation();
+                        var title = btn.getAttribute("data-pred-title") || "";
+                        var arr = (typeof getPrediksiForDate==="function") ? getPrediksiForDate(prediksiDateFilter||prediksiTodayISO(), true) : (gidPrediksiData||[]);
+                        var it = null;
+                        for (var a=0;a<arr.length;a++){
+                            if (String(arr[a].title||"").toLowerCase() === String(title).toLowerCase()) { it = arr[a]; break; }
+                        }
+                        if (!it && title) {
+                            for (var b=0;b<(gidPrediksiData||[]).length;b++){
+                                if (String(gidPrediksiData[b].title||"").toLowerCase() === String(title).toLowerCase()) { it = gidPrediksiData[b]; break; }
+                            }
+                        }
+                        if (!it) { showToast("Data tidak ditemukan"); return; }
+                        copyTextRobust(String(it.content||""), "Disalin: " + (it.title||""));
+                    });
+                });
+                contentArea.querySelectorAll("[data-pred-acak]").forEach(function(btn){
+                    btn.addEventListener("click", function(){
+                        var i2 = parseInt(btn.getAttribute("data-pred-acak"),10);
+                        var arr = (typeof getPrediksiForDate==="function") ? getPrediksiForDate(prediksiDateFilter||prediksiTodayISO(), true) : (gidPrediksiData||[]);
+                        var q = (prediksiSearchQ||"").toLowerCase().trim();
+                        if (q) arr = arr.filter(function(it){ return String(it.title||"").toLowerCase().indexOf(q)!==-1; });
+                        var it = arr[i2];
+                        if (!it) return;
+                        // acak satu item lokal (angka), SHIO tetap
+                        var used = { d4:{}, d3:{}, d2:{}, bbfs:{}, twin:{} };
+                        var f = prediksiParseFields(it.content);
+                        var shioLine = (f.shio && f.shio.length) ? ("SHIO : " + f.shio.join(" / ")) : "";
+                        var body = acakSatuPrediksi(it.content, used);
+                        // restore SHIO from original
+                        if (shioLine) body = body.replace(/SHIO\s*:[^\n]+/i, shioLine);
+                        body = formatPrediksiBody(body);
+                        // write back into gidPrediksiData by title
+                        for (var gi=0; gi<(gidPrediksiData||[]).length; gi++) {
+                            if (String(gidPrediksiData[gi].title||"").toLowerCase() === String(it.title||"").toLowerCase()) {
+                                gidPrediksiData[gi].content = body;
+                                break;
+                            }
+                        }
+                        renderContent();
+                        showToast("Diacak: " + (it.title||""));
+                    });
+                });
+                return;
+            }
+            var html = isGallery ? '<div class="gallery-intro"><div class="gallery-intro-content"><div class="gallery-eyebrow"><span class="gallery-eyebrow-dot"></span> GALERI GAMBAR · LIVE</div><div class="gallery-intro-title">GAMBAR <span>LAIN-LAIN</span></div><p>Seluruh gambar dan detail yang tersedia pada sheet ditampilkan di galeri ini.</p></div><div class="gallery-count"><strong>' + items.length + '</strong><span>GAMBAR</span></div></div><div class="' + gridClass + '">' : ((currentFilter === "gidPrediksi" ? '<div class="prediksi-toolbar"><div class="pt-left"><div class="pt-icon"><i class="fa-solid fa-bullseye"></i></div><div><span class="pt-label">Tanggal Prediksi</span><div class="pt-sub">Pilih tanggal lalu klik UPDATE</div></div><input type="date" id="prediksiDateInput" /><span class="pt-count" id="prediksiCountLabel">0 pasaran</span></div><div class="pt-actions"><button type="button" id="prediksiAcakBtn"><i class="fa-solid fa-shuffle"></i> ACAK</button><button type="button" id="prediksiRefreshBtn"><i class="fa-solid fa-rotate"></i> UPDATE</button><button type="button" class="pt-primary" id="prediksiCopyAllBtn"><i class="fa-regular fa-copy"></i> Salin Semua</button></div></div>' : "") + '<div class="' + gridClass + '">');
             for (var i = 0; i < items.length; i++) {
                 var it = items[i],
                     title = highlightMatch(it.title, q),
@@ -8278,6 +9331,66 @@ function applyResultSourceForDate(isoDate) {
             }
             html += "</div>";
             contentArea.innerHTML = html;
+
+            // PREDIKSI toolbar bind
+            if (currentFilter === "gidPrediksi") {
+                var di = document.getElementById("prediksiDateInput");
+                var cnt = document.getElementById("prediksiCountLabel");
+                if (!prediksiDateFilter) prediksiDateFilter = prediksiTodayISO();
+                var itemsNow = getPrediksiForDate(prediksiDateFilter, true);
+                if (di) {
+                    di.value = prediksiDateFilter;
+                    di.onchange = function() {
+                        var selected = di.value || prediksiTodayISO();
+                        prediksiDateFilter = selected;
+                        showToast("Memuat prediksi " + selected + "...");
+                        // Otomatis update data sesuai tanggal (alur tescatter)
+                        updateAndLoadPrediksi(selected).then(function(rows){
+                            showToast("Prediksi " + selected + " siap (" + (rows?rows.length:0) + " pasaran)");
+                            renderContent();
+                        }).catch(function(){
+                            showToast("Gagal memuat prediksi tanggal ini");
+                            renderContent();
+                        });
+                    };
+                }
+                if (cnt) {
+                    cnt.textContent = itemsNow.length + " pasaran";
+                    if (!itemsNow.length) cnt.textContent = "0 pasaran · tidak ada data";
+                }
+                var rb = document.getElementById("prediksiRefreshBtn");
+                if (rb) rb.onclick = function() {
+                    var di2 = document.getElementById("prediksiDateInput");
+                    var selected = (di2 && di2.value) ? di2.value : (prediksiDateFilter || prediksiTodayISO());
+                    prediksiDateFilter = selected;
+                    rb.disabled = true;
+                    showToast("Menyimpan tanggal & generate prediksi " + selected + "...");
+                    // Alur sama tescatter: updateTanggal → fetch CSV
+                    updateAndLoadPrediksi(selected).then(function(rows){
+                        rb.disabled = false;
+                        showToast("Prediksi berhasil diupdate (" + (rows ? rows.length : 0) + " item)");
+                        renderContent();
+                    }).catch(function(){
+                        rb.disabled = false;
+                        showToast("Gagal update prediksi");
+                    });
+                };
+                var ab = document.getElementById("prediksiAcakBtn");
+                if (ab) ab.onclick = function(){
+                    var di2 = document.getElementById("prediksiDateInput");
+                    var selected = (di2 && di2.value) ? di2.value : (prediksiDateFilter || prediksiTodayISO());
+                    ab.disabled = true;
+                    showToast("Generate ulang prediksi dari sumber...");
+                    // Acak resmi = updateTanggal lagi di sheet tescatter, lalu ambil angka+SHIO baru
+                    updateAndLoadPrediksi(selected).then(function(rows){
+                        ab.disabled = false;
+                        showToast("Prediksi diacak dari sumber (" + (rows?rows.length:0) + ")");
+                        renderContent();
+                    }).catch(function(){ ab.disabled = false; showToast("Gagal acak prediksi"); });
+                };
+                var cb = document.getElementById("prediksiCopyAllBtn");
+                if (cb) cb.onclick = function(){ copyAllPrediksi(); };
+            }
 
             // Attach click event for open-link-btn
             contentArea.querySelectorAll('.open-link-btn').forEach(function(btn) {
@@ -10049,6 +11162,7 @@ function applyResultSourceForDate(isoDate) {
       { re:/\b(hasil result|# hasil|ada hasil)\b/, f:"gid5", after:function(){ try{ jadwalStatusFilter="ada_hasil"; hasilTypeFilter="all"; renderContent(); }catch(e){} }, m:"Membuka # Hasil Result." },
       { re:/\b(jadwal pasaran|jadwal)\b/, f:"gid5", m:"Membuka JADWAL PASARAN." },
       { re:/\b(all pk|semua pk)\b/, f:"gid0", m:"Membuka ALL PK." },
+      { re:/\b(prediksi)\b/, f:"gidPrediksi", m:"Membuka PREDIKSI." },
       { re:/\b(hadiah togel|hadiah)\b/, f:"gid473", m:"Membuka HADIAH TOGEL." },
       { re:/\b(bonus linetogel|bonus)\b/, f:"gidBonus", m:"Membuka BONUS." },
       { re:/\b(cara betting|betting)\b/, f:"gidBetting", m:"Membuka CARA BETTING." },
