@@ -7584,6 +7584,73 @@
             color: #c7d2fe !important;
         }
 
+    
+        .apm-editor-overlay {
+            position: fixed; inset: 0; z-index: 13000;
+            background: rgba(2, 6, 12, .72);
+            backdrop-filter: blur(7px);
+            display: grid; place-items: center;
+            padding: 1rem;
+        }
+        .apm-editor-card {
+            width: min(640px, 100%);
+            border-radius: 18px;
+            border: 1px solid rgba(34, 211, 238, .4);
+            background:
+              linear-gradient(rgba(34,211,238,.04) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(34,211,238,.04) 1px, transparent 1px),
+              linear-gradient(165deg, rgba(10,16,28,.97), rgba(6,10,18,.98));
+            background-size: 22px 22px, 22px 22px, auto;
+            padding: 1.1rem 1.15rem 1.15rem;
+            box-shadow: 0 24px 60px -20px rgba(0,0,0,.85), 0 0 40px rgba(34,211,238,.08);
+        }
+        .apm-editor-label {
+            font-size: .72rem; font-weight: 800; letter-spacing: .1em;
+            color: #67e8f9; margin-bottom: .65rem;
+        }
+        .apm-editor-textarea {
+            width: 100%; min-height: 180px; resize: vertical;
+            border-radius: 14px;
+            border: 1px solid rgba(34, 211, 238, .35);
+            background: rgba(5, 10, 18, .9);
+            color: #e2e8f0;
+            padding: .9rem 1rem;
+            font-size: .88rem; line-height: 1.7;
+            outline: none;
+            font-family: inherit;
+        }
+        .apm-editor-textarea:focus {
+            border-color: rgba(34, 211, 238, .6);
+            box-shadow: 0 0 0 3px rgba(34,211,238,.12);
+        }
+        .apm-editor-actions {
+            display: flex; justify-content: flex-end; gap: .5rem;
+            margin-top: .9rem; flex-wrap: wrap;
+        }
+        .apm-ed-btn {
+            border: none; border-radius: 12px;
+            padding: .55rem 1rem;
+            font-size: .78rem; font-weight: 800;
+            cursor: pointer;
+            display: inline-flex; align-items: center; gap: .4rem;
+            min-width: 96px; justify-content: center;
+        }
+        .apm-ed-copy {
+            background: linear-gradient(135deg, #22d3ee, #06b6d4);
+            color: #042f2e;
+            box-shadow: 0 8px 18px rgba(34,211,238,.28);
+        }
+        .apm-ed-cancel {
+            background: linear-gradient(135deg, #fb7185, #e11d48);
+            color: #fff;
+            box-shadow: 0 8px 18px rgba(225,29,72,.25);
+        }
+        .apm-ed-save {
+            background: linear-gradient(135deg, #34d399, #10b981);
+            color: #022c22;
+            box-shadow: 0 8px 18px rgba(16,185,129,.28);
+        }
+
     </style>
 </head>
 <body>
@@ -10654,6 +10721,11 @@ function applyResultSourceForDate(isoDate) {
                     ev.preventDefault();
                     return;
                 }
+                if (document.getElementById("apmEditorModal")) {
+                    closeApmEditorModal();
+                    ev.preventDefault();
+                    return;
+                }
                 if (window._apmSelectedIdx >= 0) {
                     apmShowEmptyStage();
                     ev.preventDefault();
@@ -10663,7 +10735,92 @@ function applyResultSourceForDate(isoDate) {
         }
 
         
-        function renderMemoDetail(item, idx, total) {
+        
+        function closeApmEditorModal() {
+            var m = document.getElementById("apmEditorModal");
+            if (m) m.remove();
+        }
+        function openApmEditorModal(opts) {
+            opts = opts || {};
+            closeApmEditorModal();
+            var kind = opts.kind === "title" ? "title" : "body";
+            var label = kind === "title" ? "Edit Title" : "Edit Isi";
+            var val = String(opts.value || "");
+            var t = opts.item || {};
+            var titleRef = opts.titleRef || t.title || "";
+            var bodyRef = opts.bodyRef || t.content || "";
+
+            var wrap = document.createElement("div");
+            wrap.id = "apmEditorModal";
+            wrap.className = "apm-editor-overlay";
+            wrap.innerHTML = ''
+                + '<div class="apm-editor-card">'
+                +   '<div class="apm-editor-label">' + label + '</div>'
+                +   '<textarea id="apmEditorText" class="apm-editor-textarea" spellcheck="false"></textarea>'
+                +   '<div class="apm-editor-actions">'
+                +     '<button type="button" class="apm-ed-btn apm-ed-copy" id="apmEdCopy"><i class="fa-regular fa-copy"></i> Copy</button>'
+                +     '<button type="button" class="apm-ed-btn apm-ed-cancel" id="apmEdCancel"><i class="fa-solid fa-xmark"></i> Batal</button>'
+                +     '<button type="button" class="apm-ed-btn apm-ed-save" id="apmEdSave"><i class="fa-solid fa-floppy-disk"></i> Simpan</button>'
+                +   '</div>'
+                + '</div>';
+            document.body.appendChild(wrap);
+            var ta = document.getElementById("apmEditorText");
+            if (ta) {
+                ta.value = val;
+                setTimeout(function(){ try { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } catch(e){} }, 30);
+            }
+            function doCopy() {
+                var text = (ta && ta.value) || "";
+                if (typeof copyTextRobust === "function") copyTextRobust(text, "Tersalin");
+                else if (typeof copyText === "function") copyText(text, "Teks");
+                else if (navigator.clipboard) navigator.clipboard.writeText(text).then(function(){ showToast("Tersalin"); });
+            }
+            function doSave() {
+                var next = ta ? String(ta.value) : "";
+                var target = (t.source === "pk" || allPkSubFilter === "pk") ? "pk" : (allPkSubFilter || "pk");
+                var data = loadApmCustomData();
+                if (t.custom && t.id) {
+                    var list = (target === "pk") ? data.pk : (data.memo[target] || []);
+                    for (var i = 0; i < list.length; i++) {
+                        if (list[i].id === t.id) {
+                            if (kind === "title") list[i].title = next;
+                            else list[i].content = next;
+                            break;
+                        }
+                    }
+                    if (target === "pk") data.pk = list; else data.memo[target] = list;
+                } else {
+                    var item = {
+                        id: "c_" + Date.now() + "_" + Math.floor(Math.random()*9999),
+                        title: kind === "title" ? next : titleRef,
+                        content: kind === "title" ? bodyRef : next,
+                        createdAt: new Date().toISOString(),
+                        fromOriginal: titleRef
+                    };
+                    if (target === "pk") data.pk.push(item);
+                    else {
+                        if (!data.memo[target]) data.memo[target] = [];
+                        data.memo[target].push(item);
+                    }
+                }
+                saveApmCustomData(data);
+                closeApmEditorModal();
+                showToast("Perubahan disimpan");
+                renderContent();
+            }
+            document.getElementById("apmEdCopy").onclick = doCopy;
+            document.getElementById("apmEdCancel").onclick = closeApmEditorModal;
+            document.getElementById("apmEdSave").onclick = doSave;
+            wrap.addEventListener("click", function(e){ if (e.target === wrap) closeApmEditorModal(); });
+            document.addEventListener("keydown", function onEsc(ev){
+                if (ev.key === "Escape") {
+                    closeApmEditorModal();
+                    document.removeEventListener("keydown", onEsc);
+                }
+            });
+        }
+
+function renderMemoDetail(item, idx, total) {
             var t = item || {};
             var title = t.title || "";
             var body = t.content || "";
@@ -10713,41 +10870,13 @@ function applyResultSourceForDate(isoDate) {
 
                 function editField(kind) {
                     var current = kind === "title" ? title : body;
-                    var next = prompt(kind === "title" ? "Edit Title:" : "Edit Isi:", current);
-                    if (next === null) return;
-                    next = String(next);
-                    // simpan sebagai custom override
-                    var target = (t.source === "pk" || allPkSubFilter === "pk") ? "pk" : (allPkSubFilter || "pk");
-                    var data = loadApmCustomData();
-                    if (t.custom && t.id) {
-                        // update existing custom
-                        var list = (target === "pk") ? data.pk : (data.memo[target] || []);
-                        for (var i = 0; i < list.length; i++) {
-                            if (list[i].id === t.id) {
-                                if (kind === "title") list[i].title = next;
-                                else list[i].content = next;
-                                break;
-                            }
-                        }
-                        if (target === "pk") data.pk = list; else data.memo[target] = list;
-                    } else {
-                        // create custom copy with edit applied
-                        var item = {
-                            id: "c_" + Date.now() + "_" + Math.floor(Math.random()*9999),
-                            title: kind === "title" ? next : title,
-                            content: kind === "title" ? body : next,
-                            createdAt: new Date().toISOString(),
-                            fromOriginal: title
-                        };
-                        if (target === "pk") data.pk.push(item);
-                        else {
-                            if (!data.memo[target]) data.memo[target] = [];
-                            data.memo[target].push(item);
-                        }
-                    }
-                    saveApmCustomData(data);
-                    showToast("Perubahan disimpan");
-                    renderContent();
+                    openApmEditorModal({
+                        kind: kind,
+                        value: current,
+                        item: t,
+                        titleRef: title,
+                        bodyRef: body
+                    });
                 }
                 var et = document.getElementById("apmEditTitle");
                 var eb = document.getElementById("apmEditBody");
