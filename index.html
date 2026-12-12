@@ -11444,136 +11444,8 @@
             if (postimgMatch && POSTIMG_DIRECT_IMAGES[postimgMatch[1]]) return POSTIMG_DIRECT_IMAGES[postimgMatch[1]];
             var match = url.match(/drive\.google\.com\/file\/d\/([^/?#]+)/i);
             if (!match) match = url.match(/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([^&#]+)/i);
-            // Simpan URL view (full) — tampilan memakai toFastDisplayImageUrl (thumbnail)
             return match ? "https://drive.google.com/uc?export=view&id=" + encodeURIComponent(match[1]) : url;
         }
-
-        /** URL tampilan cepat: Drive → thumbnail; postimg/remote → proxy (hindari 503 postimg) */
-        function extractDriveFileId(url) {
-            var u = String(url || "");
-            var m = u.match(/drive\.google\.com\/file\/d\/([^/?#]+)/i);
-            if (m) return m[1];
-            m = u.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?(?:[^#]*&)?id=([^&#]+)/i);
-            if (m) return m[1];
-            m = u.match(/[?&]id=([a-zA-Z0-9_-]{20,})/);
-            if (m && /drive\.google|googleusercontent/i.test(u)) return m[1];
-            return "";
-        }
-
-        function isPostimgHost(url) {
-            return /(?:^|\.)postimg\.(?:cc|org)|i\.postimg\.cc/i.test(String(url || ""));
-        }
-
-        /** Daftar URL cadangan untuk tampilan (proxy dulu; postimg langsung sering 503) */
-        function buildDisplayImageCandidates(url, maxW) {
-            var u = String(url || "").trim();
-            var list = [];
-            if (!u) return list;
-            if (/^(data:|blob:)/i.test(u)) return [u];
-            maxW = maxW || 560;
-            var driveId = extractDriveFileId(u);
-            if (driveId) {
-                list.push("https://drive.google.com/thumbnail?id=" + encodeURIComponent(driveId) + "&sz=w" + maxW);
-                list.push("https://lh3.googleusercontent.com/d/" + encodeURIComponent(driveId) + "=w" + maxW);
-                list.push("https://drive.google.com/uc?export=view&id=" + encodeURIComponent(driveId));
-                return list;
-            }
-            var postimg = isPostimgHost(u);
-            try {
-                var bare = u.replace(/^https?:\/\//i, "");
-                // Beberapa proxy + format berbeda
-                list.push("https://images.weserv.nl/?url=" + encodeURIComponent(bare) + "&w=" + maxW + "&output=webp&q=80&n=-1&we");
-                list.push("https://wsrv.nl/?url=" + encodeURIComponent(bare) + "&w=" + maxW + "&output=webp&q=80&n=-1&we");
-                list.push("https://images.weserv.nl/?url=" + encodeURIComponent(bare) + "&output=png&n=-1");
-                list.push("https://wsrv.nl/?url=" + encodeURIComponent(bare) + "&output=png");
-                list.push("https://cdn.statically.io/img/" + bare);
-                // mirror via images.weserv tanpa resize
-                list.push("https://images.weserv.nl/?url=" + encodeURIComponent(u) + "&n=-1");
-            } catch (e) {}
-            // JANGAN pakai original postimg di tampilan — sering menampilkan halaman 503 biru
-            if (!postimg) list.push(u);
-            var seen = {};
-            return list.filter(function(x) {
-                if (!x || seen[x]) return false;
-                seen[x] = 1;
-                return true;
-            });
-        }
-
-        function toFastDisplayImageUrl(url, maxW) {
-            var c = buildDisplayImageCandidates(url, maxW);
-            return c.length ? c[0] : String(url || "");
-        }
-
-        function rwShowImagePlaceholder(img) {
-            try {
-                if (!img) return;
-                img.hidden = true;
-                var parent = img.parentElement;
-                var next = img.nextElementSibling;
-                if (next && next.classList && next.classList.contains("gallery-image-fallback")) {
-                    next.hidden = false;
-                    return;
-                }
-                // Buat placeholder rapi (bukan halaman 503 postimg)
-                if (parent && !parent.querySelector(".rw-img-placeholder")) {
-                    var ph = document.createElement("div");
-                    ph.className = "rw-img-placeholder gallery-image-fallback";
-                    ph.innerHTML = '<i class="fa-regular fa-image"></i><span>Gambar tidak dapat dimuat</span><span style="opacity:.65;font-size:.65rem">Host postimg sedang 503 / sibuk</span>';
-                    parent.appendChild(ph);
-                }
-                if (parent && (parent.classList.contains("qris-image-preview") || parent.classList.contains("event-section-image"))) {
-                    parent.style.minHeight = parent.style.minHeight || "120px";
-                }
-            } catch (e) {}
-        }
-
-        /** Handler global: ganti src ke kandidat berikutnya jika gagal */
-        function rwImgFallback(img) {
-            try {
-                if (!img) return;
-                var full = img.getAttribute("data-full-src") || img.dataset.fullSrc || "";
-                var maxW = parseInt(img.getAttribute("data-max-w") || "560", 10) || 560;
-                var idx = parseInt(img.getAttribute("data-fb-idx") || "0", 10) || 0;
-                var candidates = buildDisplayImageCandidates(full, maxW);
-                idx += 1;
-                if (idx < candidates.length) {
-                    img.setAttribute("data-fb-idx", String(idx));
-                    img.src = candidates[idx];
-                    return;
-                }
-                rwShowImagePlaceholder(img);
-            } catch (e) {}
-        }
-
-        /** Deteksi halaman error postimg (503) yang tetap “load” sebagai gambar biru */
-        function rwImgCheckPostimgError(img) {
-            try {
-                if (!img || img.hidden) return;
-                var src = String(img.currentSrc || img.src || "");
-                // Jangan tampilkan sumber postimg langsung (sering error page)
-                if (isPostimgHost(src) && src.indexOf("weserv") === -1 && src.indexOf("wsrv.nl") === -1 && src.indexOf("statically") === -1) {
-                    rwImgFallback(img);
-                    return;
-                }
-                // Proxy kadang meneruskan gambar error postimg (biru 503) — deteksi ukuran tipikal
-                var w = img.naturalWidth || 0;
-                var h = img.naturalHeight || 0;
-                // Halaman error postimg sering ~ rasio kotak dan area kecil
-                if (w > 0 && h > 0 && w <= 520 && h <= 400 && (Math.abs(w - h) < 80 || (w >= 300 && w <= 500 && h >= 200 && h <= 360))) {
-                    // Hanya treat sebagai error jika full-src adalah postimg
-                    var full = img.getAttribute("data-full-src") || "";
-                    if (isPostimgHost(full)) {
-                        // coba kandidat berikutnya; jika tidak ada, placeholder
-                        rwImgFallback(img);
-                    }
-                }
-            } catch (e) {}
-        }
-
-        window.rwImgFallback = rwImgFallback;
-        window.rwImgCheckPostimgError = rwImgCheckPostimgError;
-        window.rwShowImagePlaceholder = rwShowImagePlaceholder;
 
         function isGalleryImageCandidate(value) {
             var url = String(value || "").trim();
@@ -13863,25 +13735,10 @@ function renderMemoDetail(item, idx, total) {
                 var it = items[i],
                     title = highlightMatch(it.title, q),
                     content = highlightMatch(it.content, q);
-                var hasImg = it.imageUrl && it.imageUrl.trim();
+                                var hasImg = it.imageUrl && it.imageUrl.trim();
                 var imgHtml = "";
-                if (hasImg) {
-                    var fullImgUrl = String(it.imageUrl).trim();
-                    var dispW = isGallery ? 520 : 400;
-                    var fastImgUrl = toFastDisplayImageUrl(fullImgUrl, dispW);
-                    // 8 gambar pertama: eager + high priority agar grid terbuka cepat
-                    var eager = i < 8;
-                    var loadAttrs = eager
-                        ? 'loading="eager" fetchpriority="high" decoding="async"'
-                        : 'loading="lazy" decoding="async"';
-                    // Proxy dulu (weserv) untuk hindari 503 postimg; onerror/onload coba kandidat berikutnya
-                    var imgHandlers = ' onerror="window.rwImgFallback&&window.rwImgFallback(this)" onload="window.rwImgCheckPostimgError&&window.rwImgCheckPostimgError(this)"';
-                    if (isGallery) {
-                        imgHtml = '<div class="qris-image-preview"><img referrerpolicy="no-referrer" src="' + escapeHtml(fastImgUrl) + '" data-full-src="' + escapeHtml(fullImgUrl) + '" data-max-w="' + dispW + '" data-fb-idx="0" ' + loadAttrs + ' alt="' + escapeHtml(it.title) + '"' + imgHandlers + '><div class="gallery-image-fallback" hidden><i class="fa-regular fa-image"></i><span>Gambar tidak dapat dimuat</span><span style="opacity:.7;font-size:.65rem">Host postimg 503 — coba lagi nanti atau ganti URL</span><a href="' + escapeHtml(fullImgUrl) + '" target="_blank" rel="noopener noreferrer">Buka sumber gambar</a></div></div>';
-                    } else {
-                        imgHtml = '<div class="qris-image-preview"><img referrerpolicy="no-referrer" src="' + escapeHtml(fastImgUrl) + '" data-full-src="' + escapeHtml(fullImgUrl) + '" data-max-w="' + dispW + '" data-fb-idx="0" ' + loadAttrs + ' alt="' + escapeHtml(it.title) + '"' + imgHandlers + '></div>';
-                    }
-                }
+                if (hasImg && isGallery) imgHtml = '<div class="qris-image-preview"><img crossorigin="anonymous" referrerpolicy="no-referrer" src="' + escapeHtml(it.imageUrl) + '" loading="lazy" alt="' + escapeHtml(it.title) + '" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="gallery-image-fallback" hidden><i class="fa-regular fa-image"></i><span>Pratinjau gambar tidak tersedia</span><a href="' + escapeHtml(it.imageUrl) + '" target="_blank" rel="noopener noreferrer">Buka sumber gambar</a></div></div>';
+                else if (hasImg) imgHtml = '<div class="qris-image-preview"><img crossorigin="anonymous" referrerpolicy="no-referrer" src="' + escapeHtml(it.imageUrl) + '" loading="lazy" alt="' + escapeHtml(it.title) + '" onerror="this.parentElement.style.display=\'none\'"></div>';
 
                 // Extract URL from content
                 var url = extractFirstUrl(it.content);
@@ -14012,12 +13869,12 @@ function renderMemoDetail(item, idx, total) {
                 var ev = filteredEventItems[ei].item,
                     evIdx = filteredEventItems[ei].idx;
                 var icon = "fa-bolt";
-                html += '<div class="event-section-card" data-index="' + evIdx + '"><div class="event-section-header"><div class="event-section-icon-wrap"><i class="fa-solid ' + icon + '"></i></div><div class="event-section-title-wrap"><div class="event-section-title">' + highlightMatch(ev.title, q) + '</div><div class="event-section-badge"><span class="mini-dot"></span> AKTIF</div></div></div><div class="event-section-body">' + (ev.content && ev.content.trim() ? '<div class="event-section-content">' + highlightMatch(ev.content, q) + '</div>' : '') + (ev.imageUrl && ev.imageUrl.trim() ? '<div class="event-section-image"><img referrerpolicy="no-referrer" src="' + escapeHtml(toFastDisplayImageUrl(ev.imageUrl, 640)) + '" data-full-src="' + escapeHtml(ev.imageUrl) + '" data-max-w="640" data-fb-idx="0" loading="' + (ei < 4 ? "eager" : "lazy") + '" decoding="async" alt="' + escapeHtml(ev.title) + '" onerror="window.rwImgFallback&&window.rwImgFallback(this)" onload="window.rwImgCheckPostimgError&&window.rwImgCheckPostimgError(this)"></div>' : '') + '<div class="event-section-actions">' + (ev.content && ev.content.trim() ? '<button class="btn-action copy-text-btn" data-index="' + evIdx + '"><i class="fa-regular fa-copy"></i> Salin teks</button>' : '') + (ev.imageUrl ? '<button class="btn-action copy-img-btn" data-index="' + evIdx + '"><i class="fa-regular fa-image"></i> Copy gambar</button>' : '') + '</div></div></div>';
+                html += '<div class="event-section-card" data-index="' + evIdx + '"><div class="event-section-header"><div class="event-section-icon-wrap"><i class="fa-solid ' + icon + '"></i></div><div class="event-section-title-wrap"><div class="event-section-title">' + highlightMatch(ev.title, q) + '</div><div class="event-section-badge"><span class="mini-dot"></span> AKTIF</div></div></div><div class="event-section-body">' + (ev.content && ev.content.trim() ? '<div class="event-section-content">' + highlightMatch(ev.content, q) + '</div>' : '') + (ev.imageUrl && ev.imageUrl.trim() ? '<div class="event-section-image"><img crossorigin="anonymous" referrerpolicy="no-referrer" src="' + escapeHtml(ev.imageUrl) + '" loading="lazy" alt="' + escapeHtml(ev.title) + '" onerror="this.parentElement.style.display=\'none\'"></div>' : '') + '<div class="event-section-actions">' + (ev.content && ev.content.trim() ? '<button class="btn-action copy-text-btn" data-index="' + evIdx + '"><i class="fa-regular fa-copy"></i> Salin teks</button>' : '') + (ev.imageUrl ? '<button class="btn-action copy-img-btn" data-index="' + evIdx + '"><i class="fa-regular fa-image"></i> Copy gambar</button>' : '') + '</div></div></div>';
             }
             for (var pi = 0; pi < prosedurItems.length; pi++) {
                 var pr = prosedurItems[pi].item,
                     prIdx = prosedurItems[pi].idx;
-                html += '<div class="prosedur-section" data-index="' + prIdx + '"><div class="prosedur-header"><div class="prosedur-icon-wrap"><i class="fa-solid fa-clipboard-check"></i></div><div class="prosedur-title">' + highlightMatch(pr.title, q) + '</div></div><div class="prosedur-body"><div class="event-section-content">' + highlightMatch(pr.content, q) + '</div>' + (pr.imageUrl && pr.imageUrl.trim() ? '<div class="event-section-image" style="border-color:rgba(167,139,250,.12)"><img referrerpolicy="no-referrer" src="' + escapeHtml(toFastDisplayImageUrl(pr.imageUrl, 640)) + '" data-full-src="' + escapeHtml(pr.imageUrl) + '" data-max-w="640" data-fb-idx="0" loading="lazy" decoding="async" alt="' + escapeHtml(pr.title) + '" onerror="window.rwImgFallback&&window.rwImgFallback(this)" onload="window.rwImgCheckPostimgError&&window.rwImgCheckPostimgError(this)"></div>' : '') + '<div class="event-section-actions">' + (pr.content && pr.content.trim() ? '<button class="btn-action copy-text-btn" data-index="' + prIdx + '"><i class="fa-regular fa-copy"></i> Salin teks</button>' : '') + (pr.imageUrl ? '<button class="btn-action copy-img-btn" data-index="' + prIdx + '"><i class="fa-regular fa-image"></i> Copy gambar</button>' : '') + '</div></div></div>';
+                html += '<div class="prosedur-section" data-index="' + prIdx + '"><div class="prosedur-header"><div class="prosedur-icon-wrap"><i class="fa-solid fa-clipboard-check"></i></div><div class="prosedur-title">' + highlightMatch(pr.title, q) + '</div></div><div class="prosedur-body"><div class="event-section-content">' + highlightMatch(pr.content, q) + '</div>' + (pr.imageUrl && pr.imageUrl.trim() ? '<div class="event-section-image" style="border-color:rgba(167,139,250,.12)"><img crossorigin="anonymous" referrerpolicy="no-referrer" src="' + escapeHtml(pr.imageUrl) + '" loading="lazy" alt="' + escapeHtml(pr.title) + '" onerror="this.parentElement.style.display=\'none\'"></div>' : '') + '<div class="event-section-actions">' + (pr.content && pr.content.trim() ? '<button class="btn-action copy-text-btn" data-index="' + prIdx + '"><i class="fa-regular fa-copy"></i> Salin teks</button>' : '') + (pr.imageUrl ? '<button class="btn-action copy-img-btn" data-index="' + prIdx + '"><i class="fa-regular fa-image"></i> Copy gambar</button>' : '') + '</div></div></div>';
             }
             if (filteredEventItems.length === 0 && prosedurItems.length === 0) html += '<div class="empty-state"><div class="empty-icon"><i class="fa-solid fa-bolt"></i></div><div class="empty-title">Tidak ada event sesuai filter</div></div>';
             html += '</div>';
