@@ -5880,44 +5880,92 @@
         }
         .bonus-view > * { position: relative; z-index: 1; }
 
+        /* ===== BONUS LINETOGEL — modern UI ===== */
+        .bonus-view {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 .5rem 1.8rem;
+        }
         .bonus-hero {
             text-align: center;
-            padding: 1.2rem 1rem 1rem;
+            padding: 1.1rem 1rem .9rem;
         }
         .bonus-hero-title {
             font-family: var(--font-display);
-            font-size: clamp(1.35rem, 3.5vw, 1.9rem);
+            font-size: clamp(1.15rem, 2.8vw, 1.55rem);
             font-weight: 800;
-            letter-spacing: .1em;
-            color: #67e8f9;
-            text-shadow: 0 0 18px rgba(34, 211, 238, .7), 0 0 40px rgba(6, 182, 212, .35);
-            margin: 0 0 .35rem;
+            letter-spacing: .12em;
+            color: #e0f2fe;
+            background: linear-gradient(135deg, #67e8f9 0%, #a5b4fc 45%, #f0abfc 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0 0 .3rem;
             display: inline-flex;
             align-items: center;
-            gap: .55rem;
+            gap: .5rem;
+            filter: drop-shadow(0 0 18px rgba(103, 232, 249, .25));
         }
-        .bonus-hero-title i { font-size: .9em; opacity: .9; }
+        .bonus-hero-title i {
+            font-size: .85em;
+            -webkit-text-fill-color: #67e8f9;
+            color: #67e8f9;
+            filter: drop-shadow(0 0 10px rgba(103, 232, 249, .55));
+        }
         .bonus-hero-sub {
-            color: rgba(165, 243, 252, .65);
+            color: rgba(148, 163, 184, .9);
             font-size: .62rem;
-            letter-spacing: .16em;
+            letter-spacing: .14em;
             text-transform: uppercase;
-            margin-bottom: 1rem;
+            margin-bottom: .75rem;
+        }
+        .bonus-toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            padding: 1rem 1.05rem .9rem;
+            margin-bottom: .9rem;
+            border-radius: 16px;
+            background:
+                radial-gradient(ellipse 80% 80% at 10% 0%, rgba(56, 189, 248, .12), transparent 50%),
+                radial-gradient(ellipse 70% 70% at 90% 20%, rgba(168, 85, 247, .1), transparent 45%),
+                linear-gradient(165deg, rgba(15, 23, 42, .97), rgba(2, 6, 23, .98));
+            border: 1px solid rgba(148, 163, 184, .16);
+            box-shadow:
+                0 16px 40px -24px rgba(0, 0, 0, .75),
+                inset 0 1px 0 rgba(255, 255, 255, .04);
+            backdrop-filter: blur(12px);
+        }
+        .bonus-toolbar .bonus-hero-title {
+            margin: 0 0 .2rem;
+            font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+        }
+        .bonus-toolbar .bonus-hero-sub {
+            margin-bottom: .7rem;
+        }
+        .bonus-toolbar .bonus-search-wrap {
+            max-width: none;
+            margin: 0;
         }
         .bonus-search-wrap {
-            max-width: 480px;
-            margin: 0 auto;
             display: flex;
             align-items: center;
-            gap: .5rem;
-            padding: .55rem .9rem;
-            border-radius: 10px;
-            background: rgba(2, 6, 23, .85);
-            border: 1px solid rgba(34, 211, 238, .35);
-            box-shadow: 0 0 22px -10px rgba(34, 211, 238, .4);
+            gap: .55rem;
+            padding: .62rem .95rem;
+            border-radius: 12px;
+            background: rgba(2, 6, 23, .72);
+            border: 1px solid rgba(56, 189, 248, .28);
+            box-shadow:
+                0 0 0 1px rgba(15, 23, 42, .4),
+                0 0 24px -12px rgba(56, 189, 248, .35);
             position: relative;
             z-index: 5;
             pointer-events: auto;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .bonus-search-wrap:focus-within {
+            border-color: rgba(125, 211, 252, .55);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, .12), 0 0 28px -10px rgba(56, 189, 248, .4);
         }
         .bonus-search-wrap input {
             flex: 1;
@@ -5926,161 +5974,301 @@
             background: transparent;
             border: none;
             outline: none;
-            color: #e0f2fe;
-            font-size: .78rem;
-            letter-spacing: .04em;
-            text-transform: none;
+            color: #f1f5f9;
+            font-size: .8rem;
+            letter-spacing: .02em;
             pointer-events: auto !important;
             z-index: 6;
-            caret-color: #22d3ee;
+            caret-color: #38bdf8;
             -webkit-user-select: text;
             user-select: text;
         }
-        .bonus-search-wrap input::placeholder { color: rgba(103, 232, 249, .4); letter-spacing: .08em; text-transform: uppercase; }
+        .bonus-search-wrap input::placeholder {
+            color: rgba(148, 163, 184, .55);
+            letter-spacing: .06em;
+            text-transform: none;
+        }
         .bonus-search-wrap i {
-            color: #22d3ee;
+            color: #38bdf8;
             flex-shrink: 0;
             pointer-events: none;
+            font-size: .85rem;
         }
-        .bonus-card[data-bonus-hidden="1"] {
-            display: none !important;
+        .bonus-search-count {
+            margin-top: .5rem;
+            font-family: var(--font-mono);
+            font-size: .6rem;
+            letter-spacing: .08em;
+            color: rgba(125, 211, 252, .75);
+            text-align: center;
+            min-height: 1em;
         }
 
-        .bonus-layout {
+        /* Kategori — ukuran formal & seragam */
+        .bonus-cat-row {
             display: grid;
-            grid-template-columns: 210px 1fr;
-            gap: 1rem;
-            margin-top: 1.15rem;
-            padding: 0 .5rem;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: .45rem;
+            margin: 0 0 1.05rem;
+            padding: .1rem 0;
         }
-        @media (max-width: 800px) {
-            .bonus-layout { grid-template-columns: 1fr; }
-        }
-
-        .bonus-matrix {
-            background: rgba(2, 8, 20, .9);
-            border: 1px solid rgba(34, 211, 238, .28);
-            border-radius: 14px;
-            padding: .85rem .7rem;
-            box-shadow: inset 0 0 30px rgba(6, 182, 212, .05);
-            height: fit-content;
-            max-height: min(78vh, 720px);
-            overflow-y: auto;
-            position: sticky;
-            top: .5rem;
-            scrollbar-width: thin;
-        }
-        .bonus-matrix-title {
-            color: #67e8f9;
-            font-size: .62rem;
-            font-weight: 800;
-            letter-spacing: .14em;
-            margin-bottom: .7rem;
-            padding: 0 .25rem;
-        }
-        .bonus-matrix-btn {
+        .bonus-cat-chip {
+            box-sizing: border-box;
             width: 100%;
-            text-align: left;
-            border: 1px solid transparent;
-            background: transparent;
-            color: rgba(186, 230, 253, .8);
+            min-width: 0;
+            height: 38px;
+            padding: 0 .7rem;
+            border-radius: 8px;
+            border: 1px solid rgba(71, 85, 105, .42);
+            background: linear-gradient(180deg, rgba(30, 41, 59, .92), rgba(15, 23, 42, .96));
+            color: #cbd5e1;
+            font-family: var(--font-display);
             font-size: .62rem;
             font-weight: 650;
             letter-spacing: .04em;
-            padding: .48rem .6rem;
-            border-radius: 10px;
+            text-transform: uppercase;
             cursor: pointer;
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: .45rem;
-            margin-bottom: .28rem;
-            transition: .18s;
+            justify-content: flex-start;
+            gap: .4rem;
+            transition: border-color .18s ease, background .18s ease, color .18s ease;
+            white-space: nowrap;
+            overflow: hidden;
+            line-height: 1;
         }
-        .bonus-matrix-btn i { width: 14px; text-align: center; opacity: .85; font-size: .7rem; }
-        .bonus-matrix-btn:hover {
-            background: rgba(34, 211, 238, .08);
-            color: #fff;
+        .bonus-cat-chip i {
+            font-size: .64rem;
+            opacity: .8;
+            flex-shrink: 0;
+            width: 14px;
+            text-align: center;
         }
-        .bonus-matrix-btn.active {
-            background: rgba(6, 182, 212, .14);
-            border-color: rgba(34, 211, 238, .55);
-            color: #a5f3fc;
-            box-shadow: 0 0 16px -8px rgba(34, 211, 238, .55);
+        .bonus-cat-chip .chip-label {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            text-align: left;
+        }
+        .bonus-cat-chip .chip-count {
+            font-family: var(--font-mono);
+            font-size: .55rem;
+            min-width: 1.35em;
+            padding: .14rem .34rem;
+            border-radius: 5px;
+            background: rgba(148, 163, 184, .12);
+            color: rgba(226, 232, 240, .72);
+            flex-shrink: 0;
+            text-align: center;
+        }
+        .bonus-cat-chip:hover {
+            border-color: rgba(56, 189, 248, .38);
+            color: #f1f5f9;
+            background: linear-gradient(180deg, rgba(51, 65, 85, .95), rgba(30, 41, 59, .98));
+        }
+        .bonus-cat-chip.active {
+            border-color: rgba(56, 189, 248, .6);
+            color: #e0f2fe;
+            background: linear-gradient(135deg, rgba(14, 116, 144, .4), rgba(67, 56, 202, .24));
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+        }
+        .bonus-cat-chip.active .chip-count {
+            background: rgba(56, 189, 248, .18);
+            color: #7dd3fc;
         }
 
-        .bonus-cards { display: flex; flex-direction: column; gap: .85rem; min-width: 0; }
-        .bonus-card {
-            background: rgba(3, 10, 24, .92);
-            border: 1px solid rgba(34, 211, 238, .28);
-            border-radius: 14px;
-            padding: 1rem 1.05rem .95rem;
-            box-shadow: 0 12px 30px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(34, 211, 238, .05);
+        /* Grid kartu — SEMUA kolom ukuran sama seperti BONUS VIP */
+        .bonus-view #bonusCardsGrid.bonus-cards-grid,
+        .bonus-view .bonus-cards-grid,
+        .bonus-view .bonus-cards {
+            display: grid !important;
+            grid-template-columns: repeat(auto-fill, 320px) !important;
+            justify-content: start !important;
+            gap: .9rem !important;
+            align-items: start !important;
+            width: 100% !important;
+        }
+        .bonus-layout {
+            display: block;
+            margin-top: 0;
+            padding: 0;
+        }
+        .bonus-layout-simple { display: block; }
+        .bonus-layout-simple .bonus-cards { display: contents; }
+        .bonus-matrix { display: none !important; }
+        .bonus-view .bonus-card,
+        .bonus-cards-grid .bonus-card,
+        #bonusCardsGrid .bonus-card,
+        article.bonus-card {
+            position: relative !important;
+            background: rgba(12, 18, 32, 0.96) !important;
+            border: 1px solid rgba(60, 75, 100, 0.55) !important;
+            border-radius: 14px !important;
+            padding: 1rem 1.1rem 0.95rem !important;
+            box-shadow: 0 8px 24px -16px rgba(0,0,0,.7) !important;
+            transition: border-color .2s, box-shadow .2s;
+            width: 320px !important;
+            max-width: 320px !important;
+            min-width: 320px !important;
+            min-height: 0 !important;
+            height: auto !important;
+            box-sizing: border-box !important;
+            display: flex !important;
+            flex-direction: column !important;
+            overflow: visible !important;
+            flex: 0 0 320px !important;
+        }
+        .bonus-view .bonus-card::before,
+        #bonusCardsGrid .bonus-card::before,
+        article.bonus-card::before {
+            height: 2px !important;
+            opacity: .35 !important;
+            background: linear-gradient(90deg, rgba(56,189,248,.45), rgba(129,140,248,.3), transparent) !important;
+        }
+        .bonus-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #22d3ee, #818cf8, transparent);
+            opacity: .55;
+        }
+        .bonus-card:hover {
+            border-color: rgba(56, 189, 248, .38);
+            box-shadow: 0 10px 24px -16px rgba(56, 189, 248, .15), 0 8px 20px -16px rgba(0,0,0,.75);
         }
         .bonus-card-head {
             display: flex;
             align-items: flex-start;
             justify-content: space-between;
-            gap: .7rem;
-            margin-bottom: .65rem;
+            gap: .55rem;
+            margin-bottom: .55rem;
         }
         .bonus-card-title {
             margin: 0;
             font-family: var(--font-display);
-            font-size: .88rem;
-            font-weight: 800;
-            letter-spacing: .04em;
-            color: #e2e8f0;
+            font-size: .82rem;
+            font-weight: 700;
+            letter-spacing: .05em;
+            color: #f8fafc;
             line-height: 1.35;
+            flex: 1;
+            min-width: 0;
         }
         .bonus-card-actions {
             display: flex;
-            align-items: center;
-            gap: .4rem;
+            gap: .3rem;
             flex-shrink: 0;
         }
-        .bonus-tag {
-            font-size: .55rem;
-            font-weight: 800;
-            letter-spacing: .06em;
-            text-transform: uppercase;
-            padding: .28rem .55rem;
-            border-radius: 8px;
-            color: #fff;
-            background: linear-gradient(135deg, #06b6d4, #0891b2);
-        }
-        .bonus-tag.cashback { background: linear-gradient(135deg, #22d3ee, #0284c7); }
-        .bonus-tag.turnover { background: linear-gradient(135deg, #e879f9, #c026d3); }
-        .bonus-tag.referral { background: linear-gradient(135deg, #34d399, #059669); }
-        .bonus-tag.slot { background: linear-gradient(135deg, #60a5fa, #2563eb); }
-        .bonus-tag.live { background: linear-gradient(135deg, #f472b6, #db2777); }
-        .bonus-tag.other { background: linear-gradient(135deg, #94a3b8, #475569); }
         .bonus-copy-btn {
-            width: 34px; height: 34px;
-            border-radius: 10px;
-            border: 1px solid rgba(34, 211, 238, .35);
-            background: rgba(6, 182, 212, .1);
-            color: #67e8f9;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: 1px solid rgba(56, 189, 248, .28);
+            background: rgba(14, 165, 233, .1);
+            color: #7dd3fc;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            font-size: .72rem;
+            transition: all .2s;
         }
-        .bonus-copy-btn:hover { background: rgba(6, 182, 212, .28); color: #fff; }
+        .bonus-copy-btn:hover {
+            background: rgba(14, 165, 233, .22);
+            border-color: rgba(56, 189, 248, .5);
+            color: #e0f2fe;
+        }
         .bonus-card-body {
             font-size: .72rem;
-            color: rgba(226, 232, 240, .88);
+            color: rgba(203, 213, 225, .92);
             line-height: 1.7;
             white-space: pre-wrap;
             letter-spacing: .01em;
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow: visible;
+            margin-top: .15rem;
         }
         .bonus-card-body .syarat-label {
-            color: #22d3ee;
+            color: #38bdf8;
             font-weight: 700;
             display: block;
-            margin-bottom: .35rem;
+            margin-bottom: .3rem;
+        }
+        .bonus-card-searchtext {
+            position: absolute !important;
+            width: 1px !important;
+            height: 1px !important;
+            padding: 0 !important;
+            margin: -1px !important;
+            overflow: hidden !important;
+            clip: rect(0, 0, 0, 0) !important;
+            white-space: nowrap !important;
+            border: 0 !important;
+        }
+        .bonus-card[data-bonus-hidden="1"] {
+            display: none !important;
+        }
+        .bonus-search-empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 2rem 1rem;
+            color: rgba(148, 163, 184, .85);
+        }
+        @media (max-width: 640px) {
+            .bonus-cat-row {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+            .bonus-view #bonusCardsGrid.bonus-cards-grid,
+            .bonus-view .bonus-cards-grid,
+            .bonus-view .bonus-cards {
+                grid-template-columns: 1fr !important;
+                justify-content: stretch !important;
+            }
+            .bonus-view .bonus-card,
+            .bonus-cards-grid .bonus-card,
+            #bonusCardsGrid .bonus-card {
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+            }
+        }
+        @media (min-width: 641px) and (max-width: 760px) {
+            .bonus-view #bonusCardsGrid.bonus-cards-grid,
+            .bonus-view .bonus-cards-grid {
+                grid-template-columns: repeat(auto-fill, 320px) !important;
+            }
+            .bonus-view .bonus-card,
+            #bonusCardsGrid .bonus-card {
+                width: 320px !important;
+                max-width: 320px !important;
+                min-width: 320px !important;
+            }
+        }
+        @media (min-width: 761px) {
+            .bonus-cat-row {
+                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            }
+            .bonus-view #bonusCardsGrid.bonus-cards-grid,
+            .bonus-view .bonus-cards-grid {
+                grid-template-columns: repeat(auto-fill, 320px) !important;
+            }
+            .bonus-view .bonus-card,
+            #bonusCardsGrid .bonus-card {
+                width: 320px !important;
+                max-width: 320px !important;
+                min-width: 320px !important;
+            }
+        }
+        @media (min-width: 1200px) {
+            .bonus-cat-row {
+                grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+            }
         }
 
-    
         .sidebar-section-label {
             display: flex;
             align-items: center;
@@ -11378,14 +11566,19 @@
                 if (!prediksiLastCalendarDay) {
                     prediksiLastCalendarDay = today;
                     if (!prediksiDateFilter) prediksiDateFilter = today;
+                    try {
+                        var di0 = document.getElementById("prediksiDateInput");
+                        if (di0 && !di0.value) di0.value = today;
+                    } catch (e0) {}
                     return;
                 }
                 // Belum ganti hari
                 if (prediksiLastCalendarDay === today) return;
 
-                // ===== HARI BERGANTI =====
+                // ===== HARI BERGANTI (jam 00:00 WIB) =====
                 console.log("[PREDIKSI] Ganti hari:", prediksiLastCalendarDay, "→", today);
                 prediksiLastCalendarDay = today;
+                // Paksa tanggal prediksi mengikuti hari baru
                 prediksiDateFilter = today;
                 var di = document.getElementById("prediksiDateInput");
                 if (di) di.value = today;
@@ -11722,26 +11915,9 @@
                     predRows = filterPrediksiItems(predRows);
                     if (hasDataChanged(gidPrediksiData, predRows)) upd = true;
                     gidPrediksiData = predRows;
-                    // Hanya set tanggal default jika belum ada pilihan manual
+                    // Default tanggal prediksi = hari ini WIB (bukan tanggal dominan di sheet)
                     if (!prediksiDateFilter) {
-                        var bestDate = (typeof prediksiPickBestDate === "function")
-                            ? prediksiPickBestDate(predRows, prediksiTodayISO())
-                            : "";
-                        if (!bestDate) {
-                            var today = prediksiTodayISO();
-                            var hasToday = predRows.some(function(it){ return it.dateIso === today; });
-                            if (hasToday) bestDate = today;
-                            else {
-                                var freq = {}, best = today, bestN = 0;
-                                predRows.forEach(function(it){
-                                    if (!it.dateIso) return;
-                                    freq[it.dateIso] = (freq[it.dateIso]||0)+1;
-                                    if (freq[it.dateIso] > bestN) { bestN = freq[it.dateIso]; best = it.dateIso; }
-                                });
-                                bestDate = best || today;
-                            }
-                        }
-                        if (bestDate) prediksiDateFilter = bestDate;
+                        prediksiDateFilter = prediksiTodayISO() || "";
                     }
                 }
                 if (isAutoRefresh && upd) { renderContent();
@@ -11889,6 +12065,10 @@
             searchInput.value = "";
             searchClear.classList.remove("visible");
             qrisTypeFilter = "all";
+            if (filter === "gidBonus") {
+                try { bonusSearchQuery = ""; } catch (eB1) {}
+                try { bonusCatFilter = "all"; } catch (eB2) {}
+            }
             // PREDIKSI: load data saja (jangan updateTanggal ke sheet agar data tidak hilang)
             if (filter === "gidPrediksi") {
                 try {
@@ -12126,8 +12306,10 @@
         var resultArchiveCache = null;
 
         function getWibTodayISO() {
+            // Konversi ke WIB (UTC+7) tanpa double-count timezone browser
             var now = new Date();
-            var wib = new Date(now.getTime() + (7 * 60 - now.getTimezoneOffset()) * 60000);
+            var utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+            var wib = new Date(utcMs + (7 * 60 * 60000));
             return wib.getFullYear() + "-" + String(wib.getMonth() + 1).padStart(2, "0") + "-" + String(wib.getDate()).padStart(2, "0");
         }
 
@@ -14493,12 +14675,14 @@ function renderMemoDetail(item, idx, total) {
             if (t.indexOf("ESTIMASI PEMBAGIAN") === 0) return "STATUS MATRIX";
             if (t === "BONUS SEDANG DIBAGI" || t === "BONUS SELESAI DIBAGI" || t === "BONUS SEDIKIT") return "STATUS MATRIX";
 
-            // STATUS BONUS — hanya item hari/tanggal (bukan SYARAT ...)
+            // STATUS BONUS — item hari/tanggal status pembagian (bukan SYARAT ...)
             var statusBonusExact = [
                 "BONUS SENIN SELESAI BAGI",
                 "BONUS SELASA SELESAI BAGI",
                 "BONUS KAMIS SELESAI BAGI",
                 "BONUS TANGGAL TERTENTU",
+                "BONUS TANGGAL 1, 11, 21 SELESAI BAGI",
+                "BONUS TANGGAL 1 11 21 SELESAI BAGI",
                 "BONUS SENIN",
                 "BONUS SELASA",
                 "BONUS KAMIS"
@@ -14506,9 +14690,13 @@ function renderMemoDetail(item, idx, total) {
             for (var bi = 0; bi < statusBonusExact.length; bi++) {
                 if (t === statusBonusExact[bi]) return "STATUS BONUS";
             }
-            // pola selesai bagi harian (tanpa SYARAT)
+            // pola selesai bagi harian / tanggal (tanpa SYARAT)
             if (t.indexOf("SYARAT") === -1 && t.indexOf("SELESAI BAGI") !== -1 &&
-                (t.indexOf("SENIN") !== -1 || t.indexOf("SELASA") !== -1 || t.indexOf("KAMIS") !== -1)) {
+                (t.indexOf("SENIN") !== -1 || t.indexOf("SELASA") !== -1 || t.indexOf("KAMIS") !== -1 || t.indexOf("TANGGAL") !== -1)) {
+                return "STATUS BONUS";
+            }
+            // BONUS TANGGAL 1, 11, 21 ... dll
+            if (t.indexOf("SYARAT") === -1 && t.indexOf("BONUS TANGGAL") !== -1) {
                 return "STATUS BONUS";
             }
 
@@ -14549,16 +14737,26 @@ function renderMemoDetail(item, idx, total) {
         function renderBonusLinetogel(items) {
             try { if (stickyTop) stickyTop.classList.add("hidden-sticky"); } catch (e) {}
 
-            // Selalu ambil data penuh (jangan andalkan filter global agar search bonus stabil)
+            // Selalu ambil data penuh dari sheet (jangan terfilter search global)
             try {
-                items = (typeof getActiveData === "function") ? (getActiveData() || []) : (items || []);
+                var full = [];
+                if (typeof gidBonusData !== "undefined" && Array.isArray(gidBonusData) && gidBonusData.length) {
+                    full = gidBonusData.slice();
+                } else if (typeof getActiveData === "function") {
+                    full = getActiveData() || [];
+                } else {
+                    full = items || [];
+                }
+                items = full;
             } catch (eAD) {
                 items = items || [];
             }
             // Gabung data sheet + data tambahan STATUS BONUS
-            items = mergeBonusItems(items);
-
-            var q = String(bonusSearchQuery || searchQuery || "").trim().toLowerCase();
+            items = mergeBonusItems(items || []);
+            // Reset filter kategori jika tidak ada query agar data selalu tampil
+            if (!String(bonusSearchQuery || "").trim()) {
+                // biarkan bonusCatFilter user; jika all, tampil semua
+            }
 
             // Kategori dari data sheet (nama judul unik, urutan sesuai sheet)
             var catOrder = [];
@@ -14632,30 +14830,41 @@ function renderMemoDetail(item, idx, total) {
             }
 
             var html = '<div class="bonus-view">';
-            html += '<div class="bonus-hero">';
+
+            // Toolbar sticky + kolom pencarian
+            html += '<div class="bonus-toolbar">';
             html += '<h1 class="bonus-hero-title"><i class="fa-solid fa-bolt"></i> LINETOGEL CYBER BONUS</h1>';
             html += '<div class="bonus-hero-sub">Ketik untuk mencari di semua judul, isi, dan kategori bonus</div>';
-            html += '<div class="bonus-search-wrap"><input type="text" id="bonusSearchInput" placeholder="Cari semua data bonus (judul, isi, kategori)..." value="' + escapeHtml(bonusSearchQuery || searchQuery || "") + '" autocomplete="off" spellcheck="false"><i class="fa-solid fa-magnifying-glass"></i></div>';
+            html += '<div class="bonus-search-wrap">';
+            html += '<input type="text" id="bonusSearchInput" placeholder="Cari semua data bonus (judul, isi, kategori)..." value="' + escapeHtml(bonusSearchQuery || "") + '" autocomplete="off" spellcheck="false">';
+            html += '<i class="fa-solid fa-magnifying-glass"></i>';
+            html += '</div>';
+            html += '<div id="bonusSearchCount" class="bonus-search-count"></div>';
             html += '</div>';
 
-            html += '<div class="bonus-layout">';
-            html += '<aside class="bonus-matrix">';
-            html += '<div class="bonus-matrix-title">KATEGORI MATRIX</div>';
-            html += '<button type="button" class="bonus-matrix-btn' + (bonusCatFilter === "all" ? " active" : "") + '" data-bonus-cat="all"><i class="fa-solid fa-star"></i> SEMUA BONUS</button>';
+            // Kategori horizontal (chips) — lebih mudah + search tetap di atas
+            html += '<div class="bonus-cat-row" id="bonusCatRow">';
+            html += '<button type="button" class="bonus-cat-chip' + (bonusCatFilter === "all" ? " active" : "") + '" data-bonus-cat="all" title="Semua bonus"><i class="fa-solid fa-star"></i><span class="chip-label">SEMUA</span><span class="chip-count">' + cards.length + '</span></button>';
             for (var oi = 0; oi < catOrder.length; oi++) {
                 var cn = catOrder[oi];
                 var ic = catIcon(cn);
-                html += '<button type="button" class="bonus-matrix-btn' + (bonusCatFilter === cn ? " active" : "") + '" data-bonus-cat="' + escapeHtml(cn) + '"><i class="fa-solid ' + ic + '"></i> ' + escapeHtml(cn) + '</button>';
+                var cnt = cats[cn] || 0;
+                var label = String(cn || "");
+                if (label.length > 18) label = label.slice(0, 16) + "…";
+                html += '<button type="button" class="bonus-cat-chip' + (bonusCatFilter === cn ? " active" : "") + '" data-bonus-cat="' + escapeHtml(cn) + '" title="' + escapeHtml(cn) + '"><i class="fa-solid ' + ic + '"></i><span class="chip-label">' + escapeHtml(label) + '</span><span class="chip-count">' + cnt + '</span></button>';
             }
-            html += '</aside>';
+            html += '</div>';
 
-            html += '<div class="bonus-cards">';
+            // Grid kartu — isi data (title/content) tidak diubah
+            html += '<div class="bonus-cards-grid" id="bonusCardsGrid">';
             if (!cards.length) {
                 html += '<div class="empty-state"><div class="empty-icon"><i class="fa-solid fa-gift"></i></div><div class="empty-title">Tidak ada data bonus</div></div>';
             } else {
                 for (var ci = 0; ci < cards.length; ci++) {
                     var c = cards[ci];
-                    html += '<article class="bonus-card" data-cat="' + escapeHtml(c.cat || "") + '" data-search="' + escapeHtml(c.searchBlob || "") + '">';
+                    // data-search singkat; teks penuh ada di .bonus-card-searchtext (aman untuk search)
+                    html += '<article class="bonus-card" style="width:320px;max-width:320px;min-width:320px;height:auto;box-sizing:border-box;" data-cat="' + escapeHtml(c.cat || "") + '" data-title="' + escapeHtml(c.title || "") + '">';
+                    html += '<div class="bonus-card-searchtext">' + escapeHtml([c.title, c.content, c.cat, (c.tag && c.tag.label) || ""].join(" ")) + '</div>';
                     html += '<div class="bonus-card-head"><h3 class="bonus-card-title">' + escapeHtml(c.title) + '</h3>';
                     html += '<div class="bonus-card-actions">';
                     html += '<button type="button" class="bonus-copy-btn" data-bonus-copy="' + c.idx + '" title="Salin isi"><i class="fa-regular fa-copy"></i></button></div></div>';
@@ -14663,70 +14872,80 @@ function renderMemoDetail(item, idx, total) {
                     html += '</article>';
                 }
             }
-            html += '</div></div></div>';
+            html += '</div></div>';
             contentArea.innerHTML = html;
 
-            // ===== SEARCH BONUS: filter instan & sederhana =====
+            // ===== SEARCH + FILTER KATEGORI (instan, tanpa ubah isi data) =====
             function applyBonusFiltersInstant() {
                 try {
+                    var root = contentArea || document.getElementById("contentArea");
+                    if (!root) return;
                     var input = document.getElementById("bonusSearchInput");
                     var qRaw = input ? String(input.value || "") : String(bonusSearchQuery || "");
                     bonusSearchQuery = qRaw;
-                    searchQuery = qRaw;
-                    var q = qRaw.toLowerCase().trim();
+                    var qn = bonusNormalize(qRaw);
                     var cat = bonusCatFilter || "all";
-                    var cardsEl = contentArea.querySelectorAll(".bonus-card");
+                    var cardsEl = root.querySelectorAll(".bonus-card");
                     var visible = 0;
+                    var words = qn ? qn.split(/\s+/).filter(Boolean) : [];
+
                     for (var i = 0; i < cardsEl.length; i++) {
                         var card = cardsEl[i];
-                        var ccat = card.getAttribute("data-cat") || "";
-                        var blob = (card.getAttribute("data-search") || "") + " " + (card.textContent || "");
-                        blob = blob.toLowerCase();
-                        var okCat = (!q && cat !== "all") ? (ccat === cat) : true;
-                        // jika tidak ada query, hormati kategori; jika ada query, cari semua
-                        if (!q) {
-                            okCat = (cat === "all" || ccat === cat);
-                        } else {
-                            okCat = true;
-                        }
+                        var ccat = String(card.getAttribute("data-cat") || "");
+                        var searchNode = card.querySelector(".bonus-card-searchtext");
+                        var blob = bonusNormalize(
+                            (searchNode ? (searchNode.textContent || "") : "") + " " +
+                            (card.getAttribute("data-title") || "") + " " +
+                            ccat + " " +
+                            (card.textContent || "")
+                        );
+
+                        var okCat = (cat === "all" || ccat === cat);
                         var okSearch = true;
-                        if (q) {
-                            // frasa penuh ATAU semua kata
-                            if (blob.indexOf(q) === -1) {
-                                var parts = q.split(/\s+/).filter(Boolean);
-                                for (var pi = 0; pi < parts.length; pi++) {
-                                    if (blob.indexOf(parts[pi]) === -1) { okSearch = false; break; }
+                        if (words.length) {
+                            if (blob.indexOf(qn) === -1) {
+                                for (var pi = 0; pi < words.length; pi++) {
+                                    if (blob.indexOf(words[pi]) === -1) { okSearch = false; break; }
                                 }
                             }
                         }
-                        var show = okCat && okSearch;
-                        if (show) {
+
+                        if (okCat && okSearch) {
                             card.style.removeProperty("display");
+                            card.removeAttribute("data-bonus-hidden");
                             visible++;
                         } else {
                             card.style.setProperty("display", "none", "important");
+                            card.setAttribute("data-bonus-hidden", "1");
                         }
                     }
-                    var wrap = contentArea.querySelector(".bonus-cards");
-                    if (wrap) {
-                        var empty = wrap.querySelector(".bonus-search-empty");
+
+                    var countEl = document.getElementById("bonusSearchCount");
+                    if (countEl) {
+                        if (qn) countEl.textContent = visible + ' hasil untuk "' + qRaw.trim() + '"';
+                        else countEl.textContent = visible + " data bonus ditampilkan";
+                    }
+                    try {
+                        if (typeof equalizeBonusCardHeights === "function") {
+                            setTimeout(equalizeBonusCardHeights, 30);
+                        }
+                    } catch (eEq2) {}
+
+                    var grid = root.querySelector("#bonusCardsGrid") || root.querySelector(".bonus-cards-grid");
+                    if (grid) {
+                        var empty = grid.querySelector(".bonus-search-empty");
                         if (visible === 0) {
                             if (!empty) {
                                 empty = document.createElement("div");
                                 empty.className = "empty-state bonus-search-empty";
-                                empty.innerHTML = '<div class="empty-icon"><i class="fa-solid fa-magnifying-glass"></i></div><div class="empty-title">Tidak ada data yang cocok</div>';
-                                wrap.appendChild(empty);
+                                empty.style.gridColumn = "1 / -1";
+                                empty.innerHTML = '<div class="empty-icon"><i class="fa-solid fa-magnifying-glass"></i></div><div class="empty-title">Tidak ada data yang cocok</div><div class="empty-desc">Coba kata kunci lain pada judul, isi, atau kategori</div>';
+                                grid.appendChild(empty);
                             }
                             empty.style.display = "";
                         } else if (empty) {
                             empty.style.display = "none";
                         }
-                    }
-                    var sub = contentArea.querySelector(".bonus-hero-sub");
-                    if (sub) {
-                        if (q) sub.innerHTML = "Ditemukan <b>" + visible + "</b> data · \"" + (qRaw.replace(/</g,"&lt;")) + "\"";
-                        else if (cat !== "all") sub.textContent = "Kategori: " + cat + " · " + visible + " data";
-                        else sub.textContent = "Ketik untuk mencari di semua judul, isi, dan kategori bonus";
                     }
                 } catch (errF) {
                     console.error("bonus filter error", errF);
@@ -14735,15 +14954,56 @@ function renderMemoDetail(item, idx, total) {
 
             var bsi = document.getElementById("bonusSearchInput");
             if (bsi) {
-                // pastikan input bisa diketik
                 bsi.removeAttribute("readonly");
                 bsi.removeAttribute("disabled");
                 bsi.style.pointerEvents = "auto";
-                bsi.oninput = function() { applyBonusFiltersInstant(); };
-                bsi.onkeyup = function() { applyBonusFiltersInstant(); };
-                bsi.onchange = function() { applyBonusFiltersInstant(); };
+                var runFilter = function() { applyBonusFiltersInstant(); };
+                bsi.addEventListener("input", runFilter);
+                bsi.addEventListener("keyup", runFilter);
+                bsi.addEventListener("search", runFilter);
+                bsi.addEventListener("change", runFilter);
+                try { setTimeout(function(){ try { bsi.focus(); } catch(e){} }, 60); } catch (eF) {}
             }
             applyBonusFiltersInstant();
+
+            // Samakan tinggi kartu per baris agar kolom terlihat seragam
+            function equalizeBonusCardHeights() {
+                try {
+                    var grid = document.getElementById("bonusCardsGrid");
+                    if (!grid) return;
+                    var isMobile = window.matchMedia && window.matchMedia("(max-width: 640px)").matches;
+                    var cardW = isMobile ? "" : "320px";
+                    var cards = Array.prototype.slice.call(grid.querySelectorAll(".bonus-card")).filter(function(c){
+                        return c.getAttribute("data-bonus-hidden") !== "1" && c.style.display !== "none";
+                    });
+                    if (!cards.length) return;
+                    // Ukuran seperti kartu VIP: lebar tetap, tinggi mengikuti isi
+                    cards.forEach(function(c){
+                        c.style.height = "auto";
+                        c.style.minHeight = "0";
+                        if (cardW) {
+                            c.style.width = cardW;
+                            c.style.maxWidth = cardW;
+                            c.style.minWidth = cardW;
+                        } else {
+                            c.style.width = "100%";
+                            c.style.maxWidth = "100%";
+                            c.style.minWidth = "0";
+                        }
+                    });
+                } catch (eEq) {}
+            }
+            equalizeBonusCardHeights();
+            try {
+                if (window.__bonusEqTimer) clearTimeout(window.__bonusEqTimer);
+                window.__bonusEqTimer = setTimeout(equalizeBonusCardHeights, 120);
+            } catch (eT) {}
+            try {
+                window.addEventListener("resize", function(){
+                    if (window.__bonusEqTimer) clearTimeout(window.__bonusEqTimer);
+                    window.__bonusEqTimer = setTimeout(equalizeBonusCardHeights, 150);
+                }, { passive: true });
+            } catch (eR) {}
 
             document.querySelectorAll("[data-bonus-cat]").forEach(function(btn) {
                 btn.addEventListener("click", function() {
@@ -14831,10 +15091,14 @@ function renderMemoDetail(item, idx, total) {
                 jadwalStatusFilter = "ada_hasil";
                 renderJadwalGrid(items);
             } else if (currentFilter === "gid473") renderHadiahTogel(items);
-            else if (currentFilter === "gidBonus") renderBonusLinetogel(items);
+            else if (currentFilter === "gidBonus") {
+                // Bonus punya search sendiri — jangan pakai filter global agar data tidak "hilang"
+                try { searchQuery = ""; } catch (eSQ) {}
+                renderBonusLinetogel((typeof gidBonusData !== "undefined" && gidBonusData && gidBonusData.length) ? gidBonusData : items);
+            }
             else renderDefaultGrid(items);
-            // Setelah render, terapkan filter in-place hanya jika masih ada query
-            if (q && typeof applySearchFilterInPlace === "function") {
+            // Setelah render, terapkan filter in-place hanya jika masih ada query (kecuali bonus)
+            if (q && currentFilter !== "gidBonus" && typeof applySearchFilterInPlace === "function") {
                 applySearchFilterInPlace();
             }
             } catch (errRender) {
@@ -14990,9 +15254,11 @@ function renderMemoDetail(item, idx, total) {
 
         
         function applySearchFilterInPlace() {
+            // Modul bonus memakai pencarian sendiri
+            if (typeof currentFilter !== "undefined" && currentFilter === "gidBonus") return;
             var q = String(searchQuery || prediksiSearchQ || "").toLowerCase().trim();
             var nodes = document.querySelectorAll(
-                "#contentArea .card, #contentArea article.card, #contentArea .prediksi-card, #contentArea .pasaran-card, #contentArea .event-section-card, #contentArea .jadwal-card, #contentArea .bonus-card, #contentArea .pk-card"
+                "#contentArea .card, #contentArea article.card, #contentArea .prediksi-card, #contentArea .pasaran-card, #contentArea .event-section-card, #contentArea .jadwal-card, #contentArea .pk-card"
             );
             var visible = 0;
             nodes.forEach(function(card) {
@@ -18265,11 +18531,13 @@ break;
             searchQuery = "";
             prediksiSearchQ = "";
             try { if (searchInput) searchInput.value = ""; if (searchClear) searchClear.classList.remove("visible"); } catch(e) {}
-            // Set tanggal prediksi default = hari ini WIB (hanya jika belum dipilih)
+            // Set tanggal prediksi = hari ini WIB setiap boot
             try {
                 var _t = (typeof prediksiTodayISO === "function") ? prediksiTodayISO() : "";
-                if (!prediksiDateFilter && _t) prediksiDateFilter = _t;
-                if (_t) prediksiLastCalendarDay = _t;
+                if (_t) {
+                    prediksiDateFilter = _t;
+                    prediksiLastCalendarDay = _t;
+                }
             } catch (e0) {}
             loadData();
             // Setelah data sheet utama, auto-load prediksi untuk tanggal aktif di background
