@@ -1175,6 +1175,10 @@
         .sidebar-item[data-filter="gidProfile"] .icon-wrap { color: #fb923c; background: rgba(249, 115, 22, .12); }
         .sidebar-item[data-filter="gidPassword"] .label { color: var(--password-color); }
         .sidebar-item[data-filter="gidPassword"] .icon-wrap { color: var(--password-color); background: var(--password-soft); }
+
+        .sidebar-item[data-filter="gidIzinKeluar"] .label { color: #fb7185; }
+        .sidebar-item[data-filter="gidIzinKeluar"] .icon-wrap { color: #fb7185; background: rgba(244, 63, 94, .12); }
+
         .sidebar-item[data-filter="gidGambarLain"] .label { color: #38bdf8; }
         .sidebar-item[data-filter="gidGambarLain"] .icon-wrap { color: #38bdf8; background: rgba(14, 165, 233, .12); }
         .sidebar-item.active .label { color: var(--fg) !important; }
@@ -1305,13 +1309,21 @@
             opacity: .6;
             mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, rgba(0,0,0,.7), transparent 75%);
         }
-        .page-header,
         .premium-hero,
         .module-grid,
-        #contentArea,
-        .sticky-top {
+        #contentArea {
             position: relative;
             z-index: 1;
+        }
+        .sticky-top {
+            position: sticky;
+            top: 64px; /* di bawah page-header sticky */
+            z-index: 90;
+        }
+        .page-header {
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 100 !important;
         }
         .page-title {
             position: relative;
@@ -1896,12 +1908,21 @@
             display: none;
         }
         .page-header {
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 100 !important;
             margin-bottom: .8rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: .4rem;
+            padding: .65rem 0 .55rem;
+            background: rgba(8, 8, 12, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.55);
         }
         .page-title {
             font-family: var(--font-display);
@@ -2085,9 +2106,11 @@
         }
         .sticky-top {
             position: sticky;
-            top: 0;
-            z-index: 10;
-            background: var(--bg);
+            top: 64px;
+            z-index: 90;
+            background: rgba(8, 8, 12, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             padding: .3rem 0;
             margin-bottom: .5rem;
         }
@@ -10516,7 +10539,675 @@
             box-shadow: 0 8px 18px rgba(16,185,129,.28);
         }
 
-    </style>
+    
+        /* ===== ALARM IZIN KELUAR (PUTRA) ===== */
+        .izin-keluar-view { padding: .2rem 0 1rem; }
+        .izin-keluar-view .iz-hero {
+            display: grid; grid-template-columns: 1.2fr 1fr; gap: 1rem; margin-bottom: 1rem;
+        }
+        @media (max-width: 900px) { .izin-keluar-view .iz-hero { grid-template-columns: 1fr; } }
+        .izin-keluar-view .iz-panel {
+            background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08);
+            border-radius: 16px; padding: 1rem 1.1rem; position: relative; overflow: hidden;
+        }
+        .izin-keluar-view .iz-panel::before {
+            content: ''; position: absolute; top: 0; left: 12%; right: 12%; height: 2px;
+            background: linear-gradient(90deg, transparent, #fb7185, #fbbf24, transparent);
+        }
+        .izin-keluar-view .iz-clock {
+            font-family: var(--font-mono); font-size: clamp(2.2rem, 5vw, 3.2rem);
+            font-weight: 700; letter-spacing: .04em; line-height: 1; margin: .4rem 0 .5rem;
+        }
+        .izin-keluar-view .iz-clock.ok { color: #34d399; }
+
+        .izin-keluar-view .iz-dual-clock {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .85rem;
+            margin: .55rem 0 .35rem;
+        }
+        @media (max-width: 560px) {
+            .izin-keluar-view .iz-dual-clock { grid-template-columns: 1fr; }
+        }
+        .izin-keluar-view .iz-clock-block {
+            background: rgba(0,0,0,.22);
+            border: 1px solid rgba(255,255,255,.06);
+            border-radius: 14px;
+            padding: .7rem .85rem .85rem;
+        }
+        .izin-keluar-view .iz-clock-label {
+            font-size: .62rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: #fb7185;
+            font-weight: 700;
+            font-family: var(--font-display);
+            display: flex;
+            align-items: center;
+            gap: .35rem;
+            margin-bottom: .25rem;
+        }
+        .izin-keluar-view .iz-clock-block .iz-clock {
+            margin: .15rem 0 .2rem;
+            font-size: clamp(1.8rem, 4.2vw, 2.6rem);
+        }
+        .izin-keluar-view .iz-clock-sub {
+            font-size: .68rem;
+            color: var(--fg-dim);
+        }
+
+        .izin-keluar-view .iz-clock.warn { color: #fbbf24; }
+        .izin-keluar-view .iz-clock.danger, .izin-keluar-view .iz-clock.over {
+            color: #f43f5e; animation: blinkDot 1s infinite;
+        }
+        .izin-keluar-view .iz-bar {
+            height: 10px; border-radius: 999px; background: rgba(255,255,255,.06); overflow: hidden;
+        }
+        .izin-keluar-view .iz-bar > i {
+            display: block; height: 100%; width: 0%; border-radius: 999px;
+            background: linear-gradient(90deg, #34d399, #22d3ee); transition: width .4s linear;
+        }
+        .izin-keluar-view .iz-bar.warn > i { background: linear-gradient(90deg, #fbbf24, #fb923c); }
+        .izin-keluar-view .iz-bar.danger > i, .izin-keluar-view .iz-bar.over > i {
+            background: linear-gradient(90deg, #fb923c, #f43f5e);
+        }
+        .izin-keluar-view .iz-chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
+        .izin-keluar-view .iz-chip {
+            font-size: .68rem; padding: .3rem .55rem; border-radius: 999px;
+            border: 1px solid rgba(255,255,255,.08); color: var(--fg-muted);
+            background: rgba(0,0,0,.2);
+        }
+        .izin-keluar-view .iz-chip strong { color: var(--fg); }
+        .izin-keluar-view .iz-field {
+            display: flex; flex-direction: column; gap: .25rem; margin-bottom: .65rem;
+            font-size: .62rem; letter-spacing: .08em; text-transform: uppercase;
+            color: #fb7185; font-weight: 600; font-family: var(--font-display);
+        }
+        .izin-keluar-view .iz-field input {
+            background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.1);
+            border-radius: 10px; color: var(--fg); padding: .65rem .75rem;
+            font-family: var(--font-body); font-size: .84rem; outline: none;
+        }
+        .izin-keluar-view .iz-field input:focus {
+            border-color: rgba(244,63,94,.5); box-shadow: 0 0 0 3px rgba(244,63,94,.1);
+        }
+        .izin-keluar-view .iz-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+        .izin-keluar-view .iz-btn {
+            border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.04);
+            color: var(--fg); border-radius: 10px; padding: .55rem .85rem;
+            font-family: var(--font-display); font-size: .72rem; font-weight: 600;
+            cursor: pointer; display: inline-flex; align-items: center; gap: .35rem;
+        }
+        .izin-keluar-view .iz-btn.primary {
+            background: linear-gradient(135deg, rgba(244,63,94,.2), rgba(251,146,60,.1));
+            border-color: rgba(244,63,94,.4); color: #fda4af;
+        }
+        .izin-keluar-view .iz-note { margin-top: .75rem; font-size: .7rem; color: var(--fg-dim); line-height: 1.45; }
+        .izin-keluar-view .iz-status {
+            display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .55rem;
+            border-radius: 999px; font-size: .68rem; font-weight: 600;
+        }
+        .izin-keluar-view .iz-status.ok { color: #34d399; background: rgba(52,211,153,.12); }
+        .izin-keluar-view .iz-status.warn { color: #fbbf24; background: rgba(251,191,36,.12); }
+        .izin-keluar-view .iz-status.danger, .izin-keluar-view .iz-status.over {
+            color: #fda4af; background: rgba(244,63,94,.16);
+        }
+        .izin-keluar-view .iz-status.idle { color: var(--fg-muted); background: rgba(255,255,255,.04); }
+        .izin-alarm-banner {
+            position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%);
+            z-index: 12000; min-width: min(480px, calc(100vw - 2rem));
+            background: linear-gradient(135deg, rgba(244,63,94,.95), rgba(251,146,60,.9));
+            color: #fff; border-radius: 14px; padding: .85rem 1rem;
+            display: none; align-items: center; gap: .75rem;
+            box-shadow: 0 18px 40px -10px rgba(244,63,94,.5);
+            animation: alarmPulse 1.2s ease-in-out infinite;
+        }
+        .izin-alarm-banner.show { display: flex; }
+        .izin-alarm-banner button {
+            margin-left: auto; border: 1px solid rgba(255,255,255,.35);
+            background: rgba(0,0,0,.2); color: #fff; border-radius: 8px;
+            padding: .4rem .65rem; cursor: pointer; font-weight: 600; font-size: .72rem;
+        }
+        .mod-izin::before { background: linear-gradient(90deg, #f43f5e, transparent); }
+        .mod-izin .module-card-icon { background: rgba(244,63,94,.12); color: #fb7185; }
+        .mod-izin .module-card-status { color: #fb7185; background: rgba(244,63,94,.1); }
+        .mod-izin .module-card-status .status-dot { background: #f43f5e; }
+        .mod-izin .module-card-name { color: #fb7185; }
+        .mod-izin .module-card-access {
+            color: #fb7185; border-color: rgba(244,63,94,.25); background: rgba(244,63,94,.04);
+        }
+
+        /* ===== ULTRA PREMIUM ALARM IZIN KELUAR ===== */
+        .up-dashboard {
+          --up-bg: #050914; --up-panel: #0c1424; --up-card: #101d30;
+          --up-border: rgba(95,170,220,.22); --up-cyan: #35dfff; --up-green: #35f5b1;
+          --up-purple: #a875ff; --up-blue: #398bff; --up-red: #ff527c;
+          --up-text: #f1f6ff; --up-muted: #8293ac;
+          width: 100%; color: var(--up-text); font-family: Inter, var(--font-body), sans-serif;
+          background:
+            radial-gradient(ellipse at 15% 0%,rgba(0,185,255,.14),transparent 35%),
+            radial-gradient(ellipse at 95% 15%,rgba(145,60,255,.14),transparent 35%),
+            radial-gradient(ellipse at 50% 100%,rgba(0,255,170,.06),transparent 40%),
+            var(--up-bg);
+          border-radius: 18px; padding: 18px 16px 10px; box-sizing: border-box;
+        }
+        .up-header {
+          display:flex; align-items:center; justify-content:space-between; gap:20px;
+          padding: 8px 5px 18px; border-bottom: 1px solid rgba(53,223,255,.22); margin-bottom: 18px;
+        }
+        .up-brand { display:flex; align-items:center; gap:14px; }
+        .up-logo {
+          width:48px; height:48px; display:grid; place-items:center; border-radius:16px;
+          color:var(--up-green); font-size:24px; background:rgba(53,245,177,.09);
+          border:1px solid rgba(53,245,177,.35); box-shadow:0 0 25px rgba(53,245,177,.12);
+        }
+        .up-brand h1 {
+          margin:0; font-size:clamp(15px,2.2vw,22px); font-weight:900; letter-spacing:1px;
+          background:linear-gradient(90deg,#fff,var(--up-cyan),var(--up-purple));
+          color:transparent; background-clip:text; -webkit-background-clip:text;
+        }
+        .up-brand p { margin:6px 0 0; color:var(--up-cyan); font-size:10px; font-weight:800; letter-spacing:2px; }
+        .up-header-right { display:flex; align-items:center; gap:15px; }
+        .up-live {
+          padding:9px 15px; border:1px solid rgba(53,245,177,.4); background:rgba(53,245,177,.08);
+          border-radius:30px; color:var(--up-green); font-size:11px; font-weight:800; white-space:nowrap;
+        }
+        .up-live.warn { color:#ffcf70; border-color:rgba(255,190,70,.4); background:rgba(255,190,70,.1); }
+        .up-live.danger { color:var(--up-red); border-color:rgba(255,82,124,.45); background:rgba(255,82,124,.1); }
+        .up-clock-box { text-align:right; }
+        .up-clock-box small { display:block; color:var(--up-muted); font-size:10px; }
+        .up-clock-box strong {
+          display:block; font-family:var(--font-mono),'JetBrains Mono',monospace; font-size:17px; margin-top:4px;
+        }
+        .up-main-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:16px; }
+        .up-panel {
+          position:relative; overflow:hidden; padding:20px; border-radius:19px;
+          background:linear-gradient(145deg,rgba(15,27,47,.95),rgba(8,15,28,.97));
+          border:1px solid var(--up-border); box-shadow:0 20px 60px rgba(0,0,0,.35); backdrop-filter:blur(18px);
+        }
+        .up-panel::before {
+          content:""; position:absolute; top:0; left:8%; width:84%; height:1px;
+          background:linear-gradient(90deg,transparent,var(--up-cyan),var(--up-purple),transparent);
+        }
+        .up-user-info { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; }
+        .up-user-left { display:flex; align-items:center; gap:13px; }
+        .up-avatar {
+          width:48px; height:48px; display:grid; place-items:center; border-radius:50%;
+          color:var(--up-cyan); background:rgba(53,223,255,.09); border:1px solid rgba(53,223,255,.4); font-size:22px;
+        }
+        .up-user-left small { color:var(--up-green); font-size:9px; font-weight:800; letter-spacing:1.5px; }
+        .up-user-left h3 { margin:6px 0 0; font-size:14px; }
+        .up-status-badge {
+          padding:8px 12px; border-radius:30px; background:rgba(130,147,172,.1);
+          border:1px solid rgba(130,147,172,.2); color:#aab7ca; font-size:9px; font-weight:800; white-space:nowrap;
+        }
+        .up-status-badge.active { background:rgba(53,245,177,.1); border-color:rgba(53,245,177,.4); color:var(--up-green); }
+        .up-status-badge.warning { color:#ffcf70; background:rgba(255,190,70,.1); border-color:rgba(255,190,70,.35); }
+        .up-status-badge.danger { color:var(--up-red); background:rgba(255,82,124,.12); border-color:rgba(255,82,124,.4); }
+        .up-timer-grid { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+        .up-timer-card {
+          position:relative; overflow:hidden; padding:18px; border-radius:16px;
+          background:linear-gradient(145deg,#10283a,#0b192b); border:1px solid rgba(53,245,177,.42);
+          box-shadow:inset 0 0 25px rgba(53,245,177,.035);
+        }
+        .up-timer-card.purple {
+          background:linear-gradient(145deg,#24163e,#11172d); border-color:rgba(168,117,255,.5);
+          box-shadow:inset 0 0 25px rgba(168,117,255,.05);
+        }
+        .up-timer-card::after {
+          content:""; position:absolute; width:120px; height:120px; right:-55px; top:-55px;
+          border-radius:50%; background:rgba(53,245,177,.15); filter:blur(35px);
+        }
+        .up-timer-card.purple::after { background:rgba(168,117,255,.18); }
+        .up-timer-label { font-size:10px; font-weight:900; color:var(--up-green); letter-spacing:1px; }
+        .up-timer-card.purple .up-timer-label { color:#c19aff; }
+        .up-timer-number {
+          position:relative; z-index:1; margin:12px 0 7px;
+          font-family:var(--font-mono),'JetBrains Mono',monospace;
+          font-size:clamp(28px,4vw,44px); font-weight:800; letter-spacing:2px;
+          color:var(--up-green); text-shadow:0 0 22px rgba(53,245,177,.28);
+          font-variant-numeric:tabular-nums;
+        }
+        .up-timer-card.purple .up-timer-number { color:#c29aff; text-shadow:0 0 22px rgba(168,117,255,.3); }
+        .up-timer-number.warn { color:#ffcf70 !important; text-shadow:0 0 18px rgba(255,190,70,.3) !important; }
+        .up-timer-number.danger { color:var(--up-red) !important; text-shadow:0 0 18px rgba(255,82,124,.35) !important; }
+        .up-timer-card small { color:var(--up-muted); font-size:10px; }
+        .up-progress-section { margin-top:20px; }
+        .up-progress-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:11px; }
+        .up-progress-header span { font-size:11px; font-weight:800; }
+        .up-progress-header b { color:var(--up-cyan); font-family:var(--font-mono),monospace; }
+        .up-progress-track {
+          height:11px; border-radius:30px; background:#202d43; overflow:hidden; border:1px solid rgba(255,255,255,.05);
+        }
+        .up-progress-fill {
+          width:0%; height:100%; border-radius:30px;
+          background:linear-gradient(90deg,#16b98c,#35f5b1,#35dfff);
+          box-shadow:0 0 20px rgba(53,245,177,.5); transition:width .25s linear;
+        }
+        .up-progress-track.warn .up-progress-fill { background:linear-gradient(90deg,#fbbf24,#fb923c); }
+        .up-progress-track.danger .up-progress-fill { background:linear-gradient(90deg,#fb923c,#ff527c); }
+        .up-controls { display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }
+        .up-btn {
+          padding:11px 16px; border-radius:9px; border:1px solid var(--up-border);
+          background:#17243a; color:var(--up-text); font-size:10px; font-weight:800;
+          cursor:pointer; transition:.25s; font-family:inherit;
+        }
+        .up-btn:hover { transform:translateY(-2px); filter:brightness(1.2); }
+        .up-btn-start {
+          color:#041b14; background:linear-gradient(135deg,#35f5b1,#12c992);
+          border-color:var(--up-green); box-shadow:0 0 20px rgba(53,245,177,.15);
+        }
+        .up-btn-finish { color:#b8dcff; border-color:#357cce; background:#102747; }
+        .up-btn-reset { background:#20283a; }
+        .up-btn-sound { color:#d2baff; border-color:#7350b7; background:#261b40; }
+        .up-btn-connect {
+          background:linear-gradient(135deg,#1bc78c,#35f5b1); color:#062017; border-color:var(--up-green);
+        }
+        .up-btn-notif { background:#30204f; color:#d4b9ff; border-color:#865bd1; }
+        .up-timeline-section { margin-top:22px; }
+        .up-sub-heading { font-size:11px; font-weight:900; margin-bottom:16px; letter-spacing:.6px; }
+        .up-timeline { display:grid; grid-template-columns:repeat(4,1fr); position:relative; gap:4px; }
+        .up-timeline::before {
+          content:""; position:absolute; top:16px; left:12%; right:12%; height:2px; background:#34445d;
+        }
+        .up-step { position:relative; z-index:1; text-align:center; }
+        .up-step-circle {
+          width:34px; height:34px; display:grid; place-items:center; margin:auto; border-radius:50%;
+          background:#17253c; border:2px solid #536d91; color:#a9bbd3; font-size:12px; font-weight:900;
+        }
+        .up-step.active .up-step-circle {
+          color:#041a13; background:var(--up-green); border-color:var(--up-green);
+          box-shadow:0 0 22px rgba(53,245,177,.5);
+        }
+        .up-step.done .up-step-circle { color:#061d17; background:#31d9a4; border-color:#31d9a4; }
+        .up-step p { color:#9aabc2; font-size:9px; line-height:1.5; margin:11px 2px 0; }
+        .up-step.active p { color:var(--up-green); font-weight:800; }
+        .up-info-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:18px; }
+        .up-info-item {
+          padding:13px; background:rgba(255,255,255,.025); border:1px solid var(--up-border); border-radius:11px;
+        }
+        .up-info-item small { display:block; color:var(--up-muted); font-size:9px; margin-bottom:8px; }
+        .up-info-item strong { font-size:11px; overflow-wrap:anywhere; }
+        .up-message {
+          margin-top:15px; padding:13px; border-radius:10px; color:var(--up-green);
+          background:rgba(53,245,177,.06); border:1px solid rgba(53,245,177,.18);
+          font-size:10px; line-height:1.6;
+        }
+        .up-message.warn { color:#ffcf70; background:rgba(255,190,70,.08); border-color:rgba(255,190,70,.2); }
+        .up-message.danger { color:var(--up-red); background:rgba(255,82,124,.1); border-color:rgba(255,82,124,.25); }
+        .up-api-heading { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:18px; }
+        .up-api-heading h2 { margin:0; font-size:16px; }
+        .up-api-heading p { margin:6px 0 0; font-size:10px; color:var(--up-muted); }
+        .up-api-online {
+          color:var(--up-green); font-size:10px; font-weight:800; padding:8px 11px; border-radius:30px;
+          border:1px solid rgba(53,245,177,.35); background:rgba(53,245,177,.08); white-space:nowrap;
+        }
+        .up-api-online.off { color:#aab7ca; border-color:rgba(130,147,172,.3); background:rgba(130,147,172,.08); }
+        .up-field { margin-bottom:14px; }
+        .up-field label { display:block; font-size:10px; font-weight:800; color:#bdcce0; margin-bottom:9px; }
+        .up-field input {
+          width:100%; padding:13px; border:1px solid #344760; border-radius:10px; outline:none;
+          background:#080f1d; color:white; font-size:12px; font-family:inherit; box-sizing:border-box;
+        }
+        .up-field input:focus { border-color:var(--up-cyan); box-shadow:0 0 0 3px rgba(53,223,255,.08); }
+        .up-api-buttons { display:flex; flex-wrap:wrap; gap:8px; }
+        .up-api-buttons .up-btn { flex:1; min-width:90px; }
+        .up-server-section { margin-top:20px; }
+        .up-server-section h3 { font-size:11px; margin-bottom:14px; }
+        .up-server-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:9px; }
+        .up-server-item {
+          background:rgba(255,255,255,.025); border:1px solid var(--up-border); padding:13px; border-radius:11px;
+        }
+        .up-server-item small { color:var(--up-muted); font-size:9px; }
+        .up-server-item b { display:block; font-size:12px; margin-top:8px; }
+        .up-green-text { color:var(--up-green); }
+        .up-api-message {
+          margin-top:16px; padding:15px; border:1px solid rgba(53,245,177,.3);
+          background:linear-gradient(100deg,rgba(53,245,177,.1),rgba(53,223,255,.04)); border-radius:12px;
+        }
+        .up-api-message strong { color:var(--up-green); font-size:12px; }
+        .up-api-message p { color:#aabbd0; font-size:10px; line-height:1.6; margin:7px 0 0; }
+        .up-footer {
+          text-align:center; padding:18px 10px 6px; color:#586982; font-size:9px; letter-spacing:1px;
+        }
+        @media(max-width:900px){ .up-main-grid{ grid-template-columns:1fr; } }
+        @media(max-width:550px){
+          .up-dashboard{ padding:10px 8px; }
+          .up-header{ align-items:flex-start; flex-wrap:wrap; }
+          .up-header-right{ flex-direction:column; align-items:flex-end; gap:7px; }
+          .up-logo{ width:42px; height:42px; }
+          .up-panel{ padding:14px; border-radius:14px; }
+          .up-timer-grid{ gap:8px; }
+          .up-timer-card{ padding:12px; }
+          .up-timer-number{ font-size:clamp(24px,7vw,32px); }
+          .up-info-grid{ grid-template-columns:1fr; }
+          .up-controls .up-btn{ flex:1; }
+          .up-step p{ font-size:8px; }
+        }
+
+
+        /* ===== PREMIUM EXIT DASHBOARD ===== */
+        .exit-dashboard {
+          --exit-green: #35e6ae;
+          --exit-bg: #10121a;
+          --exit-border: #292d39;
+          width: 100%;
+          box-sizing: border-box;
+          padding: 24px;
+          color: #f1f5f9;
+          background:
+            radial-gradient(ellipse at top right, rgba(35,230,174,.09), transparent 45%),
+            #10121a;
+          border: 1px solid var(--exit-border);
+          border-radius: 18px;
+          font-family: var(--font-body), 'DM Sans', sans-serif;
+          box-shadow: 0 12px 40px rgba(0,0,0,.25);
+        }
+        .exit-header,
+        .exit-user,
+        .exit-progress-info {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+        }
+        .exit-header h2 {
+          color: #ff789b;
+          font-size: 21px;
+          margin: 5px 0;
+          font-weight: 800;
+          font-family: var(--font-display);
+        }
+        .exit-header p {
+          color: #818a9b;
+          font-size: 12px;
+          margin: 0;
+        }
+        .exit-label,
+        .exit-user small {
+          color: var(--exit-green);
+          font-size: 10px;
+          font-weight: 800;
+          letter-spacing: 1.4px;
+        }
+        .exit-live {
+          color: var(--exit-green);
+          background: rgba(53,230,174,.09);
+          border: 1px solid rgba(53,230,174,.25);
+          padding: 7px 12px;
+          border-radius: 20px;
+          font-size: 10px;
+          white-space: nowrap;
+        }
+        .exit-live.warn { color: #fbbf24; border-color: rgba(251,191,36,.35); background: rgba(251,191,36,.1); }
+        .exit-live.danger { color: #fb7185; border-color: rgba(251,113,133,.4); background: rgba(251,113,133,.12); }
+        .exit-user { margin: 24px 0 15px; }
+        .exit-user h3 { font-size: 15px; margin: 6px 0 0; }
+        .exit-badge {
+          background: #252a35;
+          color: #aeb7c7;
+          border-radius: 20px;
+          padding: 7px 12px;
+          font-size: 10px;
+          font-weight: 800;
+          white-space: nowrap;
+        }
+        .exit-badge.live { color: #35e6ae; background: rgba(53,230,174,.12); }
+        .exit-badge.warn { color: #fbbf24; background: rgba(251,191,36,.12); }
+        .exit-badge.danger { color: #fb7185; background: rgba(251,113,133,.15); }
+        .exit-timers {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 13px;
+        }
+        .exit-card {
+          background: rgba(5,7,13,.65);
+          border: 1px solid #292d39;
+          padding: 18px;
+          border-radius: 13px;
+          min-width: 0;
+        }
+        .exit-card span {
+          font-size: 11px;
+          color: var(--exit-green);
+          font-weight: 800;
+          letter-spacing: 1px;
+        }
+        .exit-number {
+          font-family: var(--font-mono), 'JetBrains Mono', monospace;
+          font-size: clamp(30px, 5vw, 43px);
+          font-weight: 800;
+          letter-spacing: 2px;
+          color: var(--exit-green);
+          margin: 9px 0 3px;
+          text-shadow: 0 0 18px rgba(53,230,174,.2);
+          font-variant-numeric: tabular-nums;
+        }
+        .exit-number.warn { color: #fbbf24; text-shadow: 0 0 18px rgba(251,191,36,.25); }
+        .exit-number.danger { color: #fb7185; text-shadow: 0 0 18px rgba(251,113,133,.3); }
+        .exit-card small { color: #687184; font-size: 10px; }
+        .exit-progress {
+          width: 100%;
+          height: 9px;
+          background: #282c36;
+          border-radius: 20px;
+          margin-top: 17px;
+          overflow: hidden;
+        }
+        .exit-progress div {
+          height: 100%;
+          width: 0%;
+          background: linear-gradient(90deg,#16b98c,#55f5bd);
+          border-radius: 20px;
+          transition: width .3s linear;
+        }
+        .exit-progress.danger div { background: linear-gradient(90deg,#fb923c,#f43f5e); }
+        .exit-progress.warn div { background: linear-gradient(90deg,#fbbf24,#fb923c); }
+        .exit-progress-info {
+          margin-top: 9px;
+          color: #818a9b;
+          font-size: 10px;
+        }
+        .exit-progress-info b { color: var(--exit-green); }
+        .exit-conn {
+          margin-top: 18px;
+          padding: 16px;
+          border-radius: 12px;
+          border: 1px solid #292d39;
+          background: rgba(0,0,0,.18);
+        }
+        .exit-conn-title {
+          font-size: 10px;
+          font-weight: 800;
+          letter-spacing: 1.2px;
+          color: #ff789b;
+          margin-bottom: 12px;
+        }
+        .exit-field {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: .08em;
+          color: #818a9b;
+          margin-bottom: 10px;
+        }
+        .exit-field input {
+          background: #151821;
+          border: 1px solid #343a49;
+          border-radius: 9px;
+          color: #e9edf5;
+          padding: 10px 12px;
+          font-size: 13px;
+          outline: none;
+        }
+        .exit-field input:focus {
+          border-color: rgba(53,230,174,.45);
+          box-shadow: 0 0 0 3px rgba(53,230,174,.08);
+        }
+        .exit-sync {
+          margin-top: 10px;
+          font-size: 11px;
+          color: #687184;
+        }
+        .exit-controls {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 9px;
+          margin-top: 8px;
+        }
+        .exit-controls button,
+        .exit-sound {
+          border: 1px solid #343a49;
+          border-radius: 9px;
+          padding: 11px 16px;
+          font-size: 11px;
+          font-weight: 800;
+          cursor: pointer;
+          background: #202532;
+          color: #e9edf5;
+          transition: .2s;
+        }
+        .exit-controls button:hover,
+        .exit-sound:hover {
+          transform: translateY(-2px);
+          filter: brightness(1.2);
+        }
+        #izConnect, #exitStart {
+          background: rgba(53,230,174,.13);
+          border-color: var(--exit-green);
+          color: var(--exit-green);
+        }
+        .exit-finish {
+          background: rgba(59,130,246,.13) !important;
+          color: #60a5fa !important;
+          border-color: rgba(59,130,246,.35) !important;
+        }
+        .exit-reset {
+          background: #242735 !important;
+        }
+        .exit-info {
+          display: grid;
+          grid-template-columns: repeat(3,1fr);
+          gap: 10px;
+          margin-top: 20px;
+          padding: 15px;
+          background: rgba(0,0,0,.2);
+          border: 1px solid #292d39;
+          border-radius: 11px;
+        }
+        .exit-info div {
+          display: flex;
+          flex-direction: column;
+          gap: 7px;
+          min-width: 0;
+        }
+        .exit-info span { color: #788195; font-size: 9px; }
+        .exit-info b { color: #e3e8f1; font-size: 11px; }
+        .exit-message {
+          margin-top: 15px;
+          padding: 12px;
+          border-radius: 9px;
+          background: rgba(53,230,174,.06);
+          color: var(--exit-green);
+          font-size: 11px;
+          border: 1px solid rgba(53,230,174,.15);
+        }
+        .exit-message.warn {
+          background: rgba(251,191,36,.08);
+          color: #fbbf24;
+          border-color: rgba(251,191,36,.2);
+        }
+        .exit-message.danger {
+          background: rgba(251,113,133,.1);
+          color: #fb7185;
+          border-color: rgba(251,113,133,.25);
+        }
+        .exit-sound {
+          margin-top: 12px;
+          font-size: 10px;
+        }
+        @media(max-width:550px) {
+          .exit-dashboard { padding: 15px; }
+          .exit-timers { gap: 8px; }
+          .exit-card { padding: 12px; }
+          .exit-number { font-size: 29px; }
+          .exit-controls button { flex: 1; }
+          .exit-info { grid-template-columns: 1fr; }
+        }
+
+
+
+        /* ===== HEADER MODUL TETAP (FIXED) — semua modul =====
+           Sticky gagal karena body/ancestor overflow-x:hidden.
+           Solusi andal: position:fixed saat data-view aktif. */
+        body {
+            overflow-x: clip; /* clip tidak mematikan sticky/fixed seperti hidden */
+        }
+        #dataView.data-view.active,
+        .data-view.active {
+            position: relative;
+            overflow: visible !important;
+        }
+        /* Header BACK + judul modul selalu di atas viewport konten */
+        .data-view.active > .page-header,
+        #dataView.active > .page-header,
+        #dataView .page-header {
+            position: fixed !important;
+            top: 0 !important;
+            left: var(--sidebar-w, 250px) !important;
+            right: 0 !important;
+            z-index: 5000 !important;
+            margin: 0 !important;
+            padding: .75rem 1.2rem .7rem !important;
+            background: rgba(8, 8, 12, 0.94) !important;
+            backdrop-filter: blur(18px) saturate(1.2) !important;
+            -webkit-backdrop-filter: blur(18px) saturate(1.2) !important;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.12) !important;
+            box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.65) !important;
+        }
+        /* Spacer agar konten tidak tertutup header fixed */
+        .data-view.active::before,
+        #dataView.active::before {
+            content: "";
+            display: block;
+            height: 64px;
+            width: 100%;
+            pointer-events: none;
+        }
+        /* Search bar sticky di bawah header fixed */
+        #dataView .sticky-top {
+            position: sticky !important;
+            top: 64px !important;
+            z-index: 4000 !important;
+            background: rgba(8, 8, 12, 0.92) !important;
+            backdrop-filter: blur(12px) !important;
+            -webkit-backdrop-filter: blur(12px) !important;
+        }
+        .main-content {
+            overflow-x: clip;
+            overflow-y: visible;
+        }
+        .dashboard-container {
+            overflow: visible !important;
+        }
+        .page-header .back-btn,
+        .page-header .page-title {
+            position: relative;
+            z-index: 2;
+        }
+        /* Mobile / sidebar collapse */
+        @media (max-width: 900px) {
+            .data-view.active > .page-header,
+            #dataView.active > .page-header,
+            #dataView .page-header {
+                left: 0 !important;
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+        }
+</style>
 
 <style id="bonus-card-size-lock">
 /* ===== PREMIUM CYBER DARK — BONUS ===== */
@@ -10790,7 +11481,7 @@ article.bonus-card:hover {
 })();
 </script>
 
-<div class="app-layout" id="appLayout"><aside class="sidebar"><div class="sidebar-header"><div class="sidebar-brand"><div class="sidebar-brand-icon"><i class="fa-solid fa-clock-rotate-left"></i></div><div><div>Ruang Waktu</div><div class="sidebar-brand-sub">Data Center</div></div></div></div><nav class="sidebar-nav"><div class="sidebar-section-label" id="dataSheetToggle" title="Buka / tutup menu"><span>Data Sheet</span><i class="fa-solid fa-chevron-up section-toggle-icon"></i></div><div class="sidebar-section-items" id="dataSheetItems"><div class="sidebar-item" data-filter="gid0"><div class="icon-wrap"><i class="fa-solid fa-layer-group"></i></div><div class="label">ALL PK & MEMO LINE</div></div><div class="sidebar-item" data-filter="gidPrediksi"><div class="icon-wrap"><i class="fa-solid fa-bullseye"></i></div><div class="label">PREDIKSI</div></div><div class="sidebar-item" data-filter="gidHitung"><div class="icon-wrap"><i class="fa-solid fa-calculator"></i></div><div class="label">HITUNGAN TOGEL</div></div><div class="sidebar-item" data-filter="gidIdnPoker"><div class="icon-wrap"><i class="fa-solid fa-diamond"></i></div><div class="label">IDN POKER</div></div><div class="sidebar-item" data-filter="gid5"><div class="icon-wrap"><i class="fa-solid fa-database"></i></div><div class="label">JADWAL PASARAN</div></div><div class="sidebar-item" data-filter="gidHasil"><div class="icon-wrap"><i class="fa-solid fa-hashtag"></i></div><div class="label">HASIL RESULT</div></div><div class="sidebar-item" data-filter="gid473"><div class="icon-wrap"><i class="fa-solid fa-trophy"></i></div><div class="label">HADIAH TOGEL</div></div><div class="sidebar-item" data-filter="gidBonus"><div class="icon-wrap"><i class="fa-solid fa-gift"></i></div><div class="label">BONUS LINETOGEL</div></div><div class="sidebar-item" data-filter="gidBetting"><div class="icon-wrap"><i class="fa-solid fa-book-open"></i></div><div class="label">CARA BETTING TOGEL</div></div><div class="sidebar-item" data-filter="gidEvent"><div class="icon-wrap"><i class="fa-solid fa-bolt"></i></div><div class="label">EVENT LINETOGEL</div></div><div class="sidebar-item" data-filter="gidQris"><div class="icon-wrap"><i class="fa-solid fa-qrcode"></i></div><div class="label">QRIS PAYMENT</div></div><div class="sidebar-item" data-filter="gidProfile"><div class="icon-wrap"><i class="fa-solid fa-building-columns"></i></div><div class="label">PROFILE BANK & E-WALLET</div></div><div class="sidebar-item" data-filter="gidPassword"><div class="icon-wrap"><i class="fa-solid fa-key"></i></div><div class="label">GENERATOR PASSWORD</div></div><div class="sidebar-item" data-filter="gidLiveGame"><div class="icon-wrap"><i class="fa-solid fa-gamepad"></i></div><div class="label">LIVEGAMES</div></div></div></nav><div class="sidebar-notif-section"><div class="sidebar-notif-row"><button class="notif-toggle-btn" id="notifToggleBtn"><i class="fa-solid fa-bell bell-ring"></i> <span id="notifToggleText">ON</span></button><button class="notif-test-btn" id="notifTestBtn" title="Test Alarm"><i class="fa-solid fa-volume-high"></i></button></div><div class="notif-next-info" id="notifNextInfo">Memuat jadwal...</div></div><div class="sidebar-footer">
+<div class="app-layout" id="appLayout"><aside class="sidebar"><div class="sidebar-header"><div class="sidebar-brand"><div class="sidebar-brand-icon"><i class="fa-solid fa-clock-rotate-left"></i></div><div><div>Ruang Waktu</div><div class="sidebar-brand-sub">Data Center</div></div></div></div><nav class="sidebar-nav"><div class="sidebar-section-label" id="dataSheetToggle" title="Buka / tutup menu"><span>Data Sheet</span><i class="fa-solid fa-chevron-up section-toggle-icon"></i></div><div class="sidebar-section-items" id="dataSheetItems"><div class="sidebar-item" data-filter="gid0"><div class="icon-wrap"><i class="fa-solid fa-layer-group"></i></div><div class="label">ALL PK & MEMO LINE</div></div><div class="sidebar-item" data-filter="gidPrediksi"><div class="icon-wrap"><i class="fa-solid fa-bullseye"></i></div><div class="label">PREDIKSI</div></div><div class="sidebar-item" data-filter="gidHitung"><div class="icon-wrap"><i class="fa-solid fa-calculator"></i></div><div class="label">HITUNGAN TOGEL</div></div><div class="sidebar-item" data-filter="gidIdnPoker"><div class="icon-wrap"><i class="fa-solid fa-diamond"></i></div><div class="label">IDN POKER</div></div><div class="sidebar-item" data-filter="gidIzinKeluar"><div class="icon-wrap"><i class="fa-solid fa-person-walking-dashed-line-arrow-right"></i></div><div class="label">ALARM IZIN KELUAR</div></div><div class="sidebar-item" data-filter="gid5"><div class="icon-wrap"><i class="fa-solid fa-database"></i></div><div class="label">JADWAL PASARAN</div></div><div class="sidebar-item" data-filter="gidHasil"><div class="icon-wrap"><i class="fa-solid fa-hashtag"></i></div><div class="label">HASIL RESULT</div></div><div class="sidebar-item" data-filter="gid473"><div class="icon-wrap"><i class="fa-solid fa-trophy"></i></div><div class="label">HADIAH TOGEL</div></div><div class="sidebar-item" data-filter="gidBonus"><div class="icon-wrap"><i class="fa-solid fa-gift"></i></div><div class="label">BONUS LINETOGEL</div></div><div class="sidebar-item" data-filter="gidBetting"><div class="icon-wrap"><i class="fa-solid fa-book-open"></i></div><div class="label">CARA BETTING TOGEL</div></div><div class="sidebar-item" data-filter="gidEvent"><div class="icon-wrap"><i class="fa-solid fa-bolt"></i></div><div class="label">EVENT LINETOGEL</div></div><div class="sidebar-item" data-filter="gidQris"><div class="icon-wrap"><i class="fa-solid fa-qrcode"></i></div><div class="label">QRIS PAYMENT</div></div><div class="sidebar-item" data-filter="gidProfile"><div class="icon-wrap"><i class="fa-solid fa-building-columns"></i></div><div class="label">PROFILE BANK & E-WALLET</div></div><div class="sidebar-item" data-filter="gidPassword"><div class="icon-wrap"><i class="fa-solid fa-key"></i></div><div class="label">GENERATOR PASSWORD</div></div><div class="sidebar-item" data-filter="gidLiveGame"><div class="icon-wrap"><i class="fa-solid fa-gamepad"></i></div><div class="label">LIVEGAMES</div></div></div></nav><div class="sidebar-notif-section"><div class="sidebar-notif-row"><button class="notif-toggle-btn" id="notifToggleBtn"><i class="fa-solid fa-bell bell-ring"></i> <span id="notifToggleText">ON</span></button><button class="notif-test-btn" id="notifTestBtn" title="Test Alarm"><i class="fa-solid fa-volume-high"></i></button></div><div class="notif-next-info" id="notifNextInfo">Memuat jadwal...</div></div><div class="sidebar-footer">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
   <span style="font-size:10px;font-weight:600;letter-spacing:.04em;color:#94a3b8;text-transform:uppercase;">Update otomatis</span>
   <button type="button" id="autoUpdateToggleBtn" title="Klik untuk ON/OFF" style="position:relative;width:40px;height:20px;border-radius:999px;border:1px solid rgba(56,189,248,.4);background:rgba(15,23,42,.95);cursor:pointer;padding:0;flex-shrink:0;">
@@ -10801,7 +11492,7 @@ article.bonus-card:hover {
   <div class="timer-bar-fill" id="timerBarFill" style="width:0%;height:100%;background:linear-gradient(90deg,#22d3ee,#38bdf8);transition:width .3s linear;"></div>
 </div>
 <div id="timerLastUpdate" style="font-size:10px;margin-top:2px;color:#64748b;line-height:1.3;"><i class="fa-solid fa-circle-pause"></i> Off — klik saklar untuk menyalakan</div>
-</div></aside><main class="main-content"><div class="dashboard-container"><div class="dashboard-view" id="dashboardView"><div class="dashboard-header"><div></div><button class="logout-dash-btn" id="logoutDashBtn">LOGOUT <i class="fa-solid fa-arrow-right-from-bracket"></i></button></div><div class="premium-hero"><div class="premium-hero-title">RUANG WAKTU</div><div class="premium-hero-sub">Premium Interface</div><div class="premium-hero-ver"><span class="blink-dot"></span> SYSTEM UPDATE V2.5</div></div><div class="module-grid"><div class="module-card mod-pk" data-filter="gid0"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-layer-group"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">ALL PK & MEMO LINE</div><div class="module-card-desc">Database lengkap prediksi dan kombinasi angka dari semua pasaran.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-prediksi" data-filter="gidPrediksi"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-bullseye"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">PREDIKSI</div><div class="module-card-desc">Prediksi togel harian dari sumber Prediksi & Hitung.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-jadwal" data-filter="gid5"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-database"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">JADWAL PASARAN</div><div class="module-card-desc">Jadwal lengkap pasaran togel hari ini dengan waktu result real-time.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-hasil" data-filter="gidHasil"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-hashtag"></i></div><div class="module-card-status"><span class="status-dot"></span> LIVE</div></div><div class="module-card-name">HASIL RESULT</div><div class="module-card-desc">Hasil keluaran togel terpisah dari jadwal pasaran. Data sama, tampilan khusus result.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-hadiah" data-filter="gid473"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-trophy"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">HADIAH TOGEL</div><div class="module-card-desc">Daftar hadiah 2D, 3D, 4D dan bonus prize lengkap terbaru.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-bonus" data-filter="gidBonus"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-gift"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">BONUS LINETOGEL</div><div class="module-card-desc">Informasi bonus, promosi, dan cashback eksklusif member.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-betting" data-filter="gidBetting"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-book-open"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">CARA BETTING TOGEL</div><div class="module-card-desc">Panduan lengkap cara memasang taruhan dan format betting.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-event" data-filter="gidEvent"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-bolt"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">EVENT LINETOGEL</div><div class="module-card-desc">Info event seru, turnamen, dan hadiah spesial dari Linetogel.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-qris" data-filter="gidQris"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-qrcode"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">QRIS PAYMENT</div><div class="module-card-desc">Kode QR pembayaran instan via Bank dan E-Wallet.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-profile" data-filter="gidProfile"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-building-columns"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">PROFILE BANK & E-WALLET</div><div class="module-card-desc">Nomor rekening dan informasi akun bank serta e-wallet resmi.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-password" data-filter="gidPassword"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-key"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">GENERATOR PASSWORD</div><div class="module-card-desc">Buat password kuat & aman dengan berbagai opsi karakter. (Filter kata kasar aktif)</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-livegame" data-filter="gidLiveGame"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-gamepad"></i></div><div class="module-card-status"><span class="status-dot"></span> LIVE</div></div><div class="module-card-name">LIVEGAMES</div><div class="module-card-desc">Katalog Gameplay Livegames dari sumber live casino digital.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div></div></div><div class="data-view" id="dataView"><header class="page-header"><div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap"><button class="back-btn" id="backBtn"><i class="fa-solid fa-arrow-left"></i> BACK</button><h1 class="page-title" id="pageTitle"></h1><div class="jadwal-live-clock" id="jadwalClock"><span class="clk-dot"></span> <span id="clockTime">00:00:00</span></div></div><div class="header-actions"><div class="view-toggle" id="viewToggle" title="Mode tampilan" style="display:none">
+</div></aside><main class="main-content"><div class="dashboard-container"><div class="dashboard-view" id="dashboardView"><div class="dashboard-header"><div></div><button class="logout-dash-btn" id="logoutDashBtn">LOGOUT <i class="fa-solid fa-arrow-right-from-bracket"></i></button></div><div class="premium-hero"><div class="premium-hero-title">RUANG WAKTU</div><div class="premium-hero-sub">Premium Interface</div><div class="premium-hero-ver"><span class="blink-dot"></span> SYSTEM UPDATE V2.5</div></div><div class="module-grid"><div class="module-card mod-pk" data-filter="gid0"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-layer-group"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">ALL PK & MEMO LINE</div><div class="module-card-desc">Database lengkap prediksi dan kombinasi angka dari semua pasaran.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-prediksi" data-filter="gidPrediksi"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-bullseye"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">PREDIKSI</div><div class="module-card-desc">Prediksi togel harian dari sumber Prediksi & Hitung.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-jadwal" data-filter="gid5"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-database"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">JADWAL PASARAN</div><div class="module-card-desc">Jadwal lengkap pasaran togel hari ini dengan waktu result real-time.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-hasil" data-filter="gidHasil"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-hashtag"></i></div><div class="module-card-status"><span class="status-dot"></span> LIVE</div></div><div class="module-card-name">HASIL RESULT</div><div class="module-card-desc">Hasil keluaran togel terpisah dari jadwal pasaran. Data sama, tampilan khusus result.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-hadiah" data-filter="gid473"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-trophy"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">HADIAH TOGEL</div><div class="module-card-desc">Daftar hadiah 2D, 3D, 4D dan bonus prize lengkap terbaru.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-bonus" data-filter="gidBonus"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-gift"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">BONUS LINETOGEL</div><div class="module-card-desc">Informasi bonus, promosi, dan cashback eksklusif member.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-betting" data-filter="gidBetting"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-book-open"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">CARA BETTING TOGEL</div><div class="module-card-desc">Panduan lengkap cara memasang taruhan dan format betting.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-event" data-filter="gidEvent"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-bolt"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">EVENT LINETOGEL</div><div class="module-card-desc">Info event seru, turnamen, dan hadiah spesial dari Linetogel.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-qris" data-filter="gidQris"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-qrcode"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">QRIS PAYMENT</div><div class="module-card-desc">Kode QR pembayaran instan via Bank dan E-Wallet.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-profile" data-filter="gidProfile"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-building-columns"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">PROFILE BANK & E-WALLET</div><div class="module-card-desc">Nomor rekening dan informasi akun bank serta e-wallet resmi.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-password" data-filter="gidPassword"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-key"></i></div><div class="module-card-status"><span class="status-dot"></span> ONLINE</div></div><div class="module-card-name">GENERATOR PASSWORD</div><div class="module-card-desc">Buat password kuat & aman dengan berbagai opsi karakter. (Filter kata kasar aktif)</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-livegame" data-filter="gidLiveGame"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-gamepad"></i></div><div class="module-card-status"><span class="status-dot"></span> LIVE</div></div><div class="module-card-name">LIVEGAMES</div><div class="module-card-desc">Katalog Gameplay Livegames dari sumber live casino digital.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div><div class="module-card mod-izin" data-filter="gidIzinKeluar" role="button" tabindex="0" aria-label="Buka ALARM IZIN KELUAR"><div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-person-walking-dashed-line-arrow-right"></i></div><div class="module-card-status"><span class="status-dot"></span> LIVE</div></div><div class="module-card-name">ALARM IZIN KELUAR</div><div class="module-card-desc">Monitor izin keluar Putra Anugrah Rizki · sinkron Team Stream 15 mnt · alarm di 14 mnt.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div></div></div></div><div class="data-view" id="dataView"><header class="page-header"><div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap"><button class="back-btn" id="backBtn"><i class="fa-solid fa-arrow-left"></i> BACK</button><h1 class="page-title" id="pageTitle"></h1><div class="jadwal-live-clock" id="jadwalClock"><span class="clk-dot"></span> <span id="clockTime">00:00:00</span></div></div><div class="header-actions"><div class="view-toggle" id="viewToggle" title="Mode tampilan" style="display:none">
 <button type="button" data-view="grid" class="active" title="Grid"><i class="fa-solid fa-table-cells-large"></i></button>
 <button type="button" data-view="list" title="List"><i class="fa-solid fa-list"></i></button>
 </div><div class="status-badge"><span class="live-dot" id="liveDot"></span><span>Live</span></div><button class="refresh-btn" id="refreshBtn"><i class="fa-solid fa-rotate-right"></i></button><button id="logoutHeaderBtn" class="logout-header-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i></button></div></header><div class="next-pasaran-badge" id="nextPasaranBadge"><div class="npb-icon"><i class="fa-solid fa-bell"></i></div><div class="npb-text" id="npbText">Memuat...</div><div class="npb-countdown" id="npbCountdown">--:--</div></div><div class="sticky-top" id="stickyTop"><div class="search-bar"><i class="fa-solid fa-magnifying-glass" style="position:absolute;left:.65rem;top:50%;transform:translateY(-50%);color:var(--fg-dim);font-size:.68rem"></i><input type="text" class="search-input" id="searchInput" placeholder="Cari..."><button class="search-clear" id="searchClear"><i class="fa-solid fa-xmark"></i></button><div class="search-result-count" id="searchResultCount"></div></div><div class="toolbar"><div class="qris-type-filter" id="qrisTypeFilterWrapper"><button class="filter-chip active" data-type="all">Semua</button><button class="filter-chip" data-type="bank">Bank</button><button class="filter-chip" data-type="ewallet">E-Wallet</button></div></div></div><section id="contentArea"><div class="loading-state"><div class="loader-ring"></div><span>Memuat data...</span></div></section></div><footer style="margin-top:1.2rem;text-align:center;font-size:.55rem;color:var(--fg-dim);padding-top:.7rem;border-top:1px solid var(--border)">Ruang Waktu Data Center</footer></div></main></div>
@@ -12437,6 +13128,8 @@ article.bonus-card:hover {
             gidPrediksi: { titleHTML: '<span style="color:#f472b6">PREDIKSI</span>', stripGradient: "linear-gradient(90deg,#f472b6,rgba(244,114,182,.25))", emptyIcon: "fa-bullseye", emptyTitle: "Tidak ada data prediksi", searchPlaceholder: "Cari prediksi pasaran..." },
             gidHitung: { titleHTML: '<span style="color:#5eead4">HITUNGAN TOGEL</span>', stripGradient: "linear-gradient(90deg,#2dd4bf,rgba(45,212,191,.25))", emptyIcon: "fa-calculator", emptyTitle: "Hitungan Togel", searchPlaceholder: "Cari tipe taruhan..." },
             gidIdnPoker: { titleHTML: '<span style="color:#c4b5fd">IDN POKER</span>', stripGradient: "linear-gradient(90deg,#8b5cf6,rgba(139,92,246,.25))", emptyIcon: "fa-diamond", emptyTitle: "IDN Poker", searchPlaceholder: "Cari info poker..." },
+            gidIzinKeluar: { titleHTML: '<span style="color:#fb7185">ALARM IZIN KELUAR</span> <span style="font-size:.7rem;color:var(--fg-muted);font-weight:500">· PUTRA</span>', stripGradient: "linear-gradient(90deg,#f43f5e,rgba(244,63,94,.25))", emptyIcon: "fa-bell", emptyTitle: "Alarm Izin Keluar", searchPlaceholder: "..." },
+
             gid0: { titleHTML: '<span style=\"color:#34d399\">ALL PK</span> & MEMO LINE', stripGradient: "linear-gradient(90deg,#f472b6,rgba(244,114,182,.25))", emptyIcon: "fa-layer-group", emptyTitle: "Tidak ada data PK", searchPlaceholder: "Cari data PK..." },
             gid5: { titleHTML: 'Jadwal <span class="accent-word">PASARAN</span>', stripGradient: "linear-gradient(90deg,#0ea5e9,rgba(56,189,248,.25))", emptyIcon: "fa-database", emptyTitle: "Tidak ada jadwal pasaran", searchPlaceholder: "Cari pasaran..." },
             gid473: { titleHTML: 'Hadiah <span class="accent-word">TOGEL</span>', stripGradient: "linear-gradient(90deg,#a78bfa,rgba(167,139,250,.2))", emptyIcon: "fa-trophy", emptyTitle: "Tidak ada hadiah", searchPlaceholder: "Cari hadiah..." },
@@ -12467,7 +13160,7 @@ article.bonus-card:hover {
                 document.body.classList.toggle("filter-prediksi", currentFilter === "gidPrediksi");
             } catch(e) {} var np = $("nextPasaranBadge"); if (currentFilter === "gid5") { jadwalClockEl.classList.add("visible"); if (!clockInterval) { updateClock();
                     clockInterval = setInterval(updateClock, 1000); } np.classList.add("visible"); } else { jadwalClockEl.classList.remove("visible"); if (clockInterval) { clearInterval(clockInterval);
-                    clockInterval = null; } np.classList.remove("visible"); } if (currentFilter === "gidPassword" || currentFilter === "gidHitung" || currentFilter === "gidIdnPoker" || currentFilter === "gid473" || currentFilter === "gidBonus" || currentFilter === "gidEvent" || currentFilter === "gidHasil" || (currentFilter === "gid5" && jadwalStatusFilter === "ada_hasil")) { stickyTop.classList.add("hidden-sticky"); } else { stickyTop.classList.remove("hidden-sticky"); } }
+                    clockInterval = null; } np.classList.remove("visible"); } if (currentFilter === "gidPassword" || currentFilter === "gidHitung" || currentFilter === "gidIdnPoker" || currentFilter === "gidIzinKeluar" || currentFilter === "gid473" || currentFilter === "gidBonus" || currentFilter === "gidEvent" || currentFilter === "gidHasil" || (currentFilter === "gid5" && jadwalStatusFilter === "ada_hasil")) { stickyTop.classList.add("hidden-sticky"); } else { stickyTop.classList.remove("hidden-sticky"); } }
 
         function updateClock() {
             var n = (typeof getWibNow === "function") ? getWibNow() : new Date();
@@ -15523,6 +16216,143 @@ function renderMemoDetail(item, idx, total) {
                 if (srcEl) srcEl.innerHTML = "";
                 return;
             }
+
+            if (currentFilter === "gidIzinKeluar") {
+                try { if (stickyTop) stickyTop.classList.add("hidden-sticky"); } catch (e) {}
+                if (!contentArea) return;
+                contentArea.innerHTML = `
+<div class="up-dashboard">
+  <header class="up-header">
+    <div class="up-brand">
+      <div class="up-logo">◈</div>
+      <div>
+        <h1>ALARM IZIN KELUAR</h1>
+        <p>ULTRA PREMIUM MONITORING</p>
+      </div>
+    </div>
+    <div class="up-header-right">
+      <span class="up-live" id="upLive">● LIVE SYSTEM</span>
+      <div class="up-clock-box">
+        <small id="upDate">Memuat tanggal...</small>
+        <strong id="upClock">00:00:00</strong>
+      </div>
+    </div>
+  </header>
+
+  <div class="up-main-grid">
+    <section class="up-panel">
+      <div class="up-user-info">
+        <div class="up-user-left">
+          <div class="up-avatar">♙</div>
+          <div>
+            <small>◎ FOKUS PENGGUNA</small>
+            <h3>PUTRA ANUGRAH RIZKI</h3>
+          </div>
+        </div>
+        <span class="up-status-badge" id="upStatus">MENUNGGU</span>
+      </div>
+
+      <div class="up-timer-grid">
+        <div class="up-timer-card">
+          <div class="up-timer-label">◷ SEDANG KELUAR</div>
+          <div class="up-timer-number" id="upElapsed">00:00</div>
+          <small>Durasi berjalan (00:00 → 15:00)</small>
+        </div>
+        <div class="up-timer-card purple">
+          <div class="up-timer-label">⌛ SISA WAKTU</div>
+          <div class="up-timer-number" id="upRemaining">15:00</div>
+          <small>Maksimal 15 menit · alarm di 14:00</small>
+        </div>
+      </div>
+
+      <div class="up-progress-section">
+        <div class="up-progress-header">
+          <span>▥ PROGRESS WAKTU</span>
+          <b id="upPercent">0%</b>
+        </div>
+        <div class="up-progress-track">
+          <div class="up-progress-fill" id="upProgress"></div>
+        </div>
+      </div>
+
+      <div class="up-controls">
+        <button type="button" class="up-btn up-btn-start" id="upStart">▶ MULAI</button>
+        <button type="button" class="up-btn up-btn-finish" id="upFinish">✓ SELESAI</button>
+        <button type="button" class="up-btn up-btn-reset" id="upReset">↻ RESET</button>
+        <button type="button" class="up-btn up-btn-sound" id="upSound">🔊 SUARA ON</button>
+      </div>
+
+      <div class="up-timeline-section">
+        <div class="up-sub-heading">⚡ TAHAPAN STATUS</div>
+        <div class="up-timeline">
+          <div class="up-step" id="upStep1"><div class="up-step-circle">1</div><p>Menunggu<br>Result</p></div>
+          <div class="up-step" id="upStep2"><div class="up-step-circle">2</div><p>Result Segera<br>Keluar</p></div>
+          <div class="up-step" id="upStep3"><div class="up-step-circle">3</div><p>Sedang Keluar</p></div>
+          <div class="up-step" id="upStep4"><div class="up-step-circle">4</div><p>Result Berhasil<br>Ditampilkan</p></div>
+        </div>
+      </div>
+
+      <div class="up-info-grid">
+        <div class="up-info-item"><small>STATUS AKTIVITAS</small><strong id="upActivity">Belum dimulai</strong></div>
+        <div class="up-info-item"><small>BATAS WAKTU</small><strong>15 MENIT</strong></div>
+        <div class="up-info-item"><small>WAKTU MULAI (WIB)</small><strong id="upStartTime">--:--:--</strong></div>
+      </div>
+      <div class="up-message" id="upMessage">Sistem siap. Hubungkan Team Stream — saat PUTRA tekan izin keluar, timer otomatis mengikuti.</div>
+    </section>
+
+    <section class="up-panel">
+      <div class="up-api-heading">
+        <div>
+          <h2>◈ Koneksi Team Stream</h2>
+          <p>Monitoring real-time · lacaklive.smbservice.xyz</p>
+        </div>
+        <span class="up-api-online" id="upApiStatus">● READY</span>
+      </div>
+      <div class="up-field">
+        <label>⌁ API BASE</label>
+        <input type="url" id="izBase" value="https://lacaklive.smbservice.xyz" placeholder="Masukkan URL API" />
+      </div>
+      <div class="up-field">
+        <label>⚿ BEARER TOKEN (lacak_master_token)</label>
+        <input type="password" id="izToken" placeholder="Masukkan Bearer Token" autocomplete="off" />
+      </div>
+      <div class="up-api-buttons">
+        <button type="button" class="up-btn up-btn-connect" id="izConnect">⚡ HUBUNGKAN</button>
+        <button type="button" class="up-btn" id="izDisconnect">⛓ PUTUS</button>
+        <button type="button" class="up-btn" id="izRefresh">↻ REFRESH</button>
+        <button type="button" class="up-btn up-btn-notif" id="izNotif">♧ NOTIFIKASI</button>
+      </div>
+      <div class="up-server-section">
+        <h3>ⓘ INFORMASI SISTEM</h3>
+        <div class="up-server-grid">
+          <div class="up-server-item"><small>▣ SERVER</small><b class="up-green-text" id="upServerInfo">Local Mode</b></div>
+          <div class="up-server-item"><small>◷ ZONA WAKTU</small><b>WIB (UTC+7)</b></div>
+          <div class="up-server-item"><small>⚡ TIMER</small><b class="up-green-text">15 MENIT · alarm 14</b></div>
+          <div class="up-server-item"><small>◈ FOKUS</small><b>PUTRA ANUGRAH RIZKI</b></div>
+        </div>
+      </div>
+      <div class="up-api-message">
+        <strong>✓ SISTEM SIAP DIGUNAKAN</strong>
+        <p id="izSync">Dashboard monitoring siap. Koneksikan token Team Stream untuk sinkron izin keluar Putra.</p>
+      </div>
+    </section>
+  </div>
+  <footer class="up-footer">ULTRA PREMIUM MONITORING · ALARM IZIN KELUAR · HANYA PUTRA</footer>
+</div>
+<div class="izin-alarm-banner" id="izAlarmBanner">
+  <i class="fa-solid fa-triangle-exclamation"></i>
+  <div>
+    <div style="font-weight:700;font-family:var(--font-display)" id="izAlarmTitle">ALARM IZIN KELUAR</div>
+    <div style="font-size:.78rem;opacity:.92" id="izAlarmSub">Waktu hampir habis</div>
+  </div>
+  <button type="button" id="izAlarmDismiss">Tutup</button>
+</div>`;
+                try { if (typeof initIzinKeluarModule === "function") initIzinKeluarModule(); } catch (eIz) { console.error(eIz); }
+                return;
+            }
+
+
+
             if (currentFilter === "gidIdnPoker") {
                 renderIdnPoker();
                 if (srcEl) srcEl.innerHTML = "";
@@ -19300,6 +20130,66 @@ break;
         }
     </script>
 
+
+
+<script id="add-izin-keluar-card-js">
+(function addIzinKeluarEntry() {
+  function ensureCard() {
+    try {
+      var moduleGrid = document.querySelector(".module-grid");
+      if (!moduleGrid) return;
+      if (document.querySelector('.module-card[data-filter="gidIzinKeluar"]')) {
+        // already present (static or previous) — bind click if missing
+        var existing = document.querySelector('.module-card[data-filter="gidIzinKeluar"]');
+        if (existing && !existing.__izinBound) {
+          existing.__izinBound = true;
+          existing.addEventListener("click", function(e) {
+            e.preventDefault();
+            if (typeof navigateToModule === "function") navigateToModule("gidIzinKeluar");
+          });
+          existing.addEventListener("keydown", function(e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              if (typeof navigateToModule === "function") navigateToModule("gidIzinKeluar");
+            }
+          });
+        }
+        return;
+      }
+      var izCard = document.createElement("div");
+      izCard.className = "module-card mod-izin";
+      izCard.dataset.filter = "gidIzinKeluar";
+      izCard.setAttribute("role", "button");
+      izCard.setAttribute("tabindex", "0");
+      izCard.setAttribute("aria-label", "Buka ALARM IZIN KELUAR");
+      izCard.innerHTML = '<div class="module-card-top"><div class="module-card-icon"><i class="fa-solid fa-person-walking-dashed-line-arrow-right"></i></div><div class="module-card-status"><span class="status-dot"></span> LIVE</div></div><div class="module-card-name">ALARM IZIN KELUAR</div><div class="module-card-desc">Monitor izin keluar Putra Anugrah Rizki · sinkron Team Stream 15 mnt · alarm di 14 mnt.</div><div class="module-card-access">ACCESS <i class="fa-solid fa-arrow-right"></i></div>';
+      izCard.__izinBound = true;
+      izCard.addEventListener("click", function(e) {
+        e.preventDefault();
+        if (typeof navigateToModule === "function") navigateToModule("gidIzinKeluar");
+      });
+      izCard.addEventListener("keydown", function(e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          if (typeof navigateToModule === "function") navigateToModule("gidIzinKeluar");
+        }
+      });
+      moduleGrid.appendChild(izCard);
+    } catch (err) {
+      console.warn("izin card", err);
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ensureCard);
+  } else {
+    ensureCard();
+  }
+  // also after login/bootstrap may re-show dashboard
+  setTimeout(ensureCard, 800);
+  setTimeout(ensureCard, 2000);
+})();
+</script>
+
 <!-- AI Assistant -->
 <button type="button" class="ai-fab" id="aiFab" title="Chat AI" aria-label="Buka chat AI">
   <span class="ai-fab-bubble">
@@ -19979,5 +20869,416 @@ break;
   else forceBonusCardSize();
 })();
 </script>
+
+<script id="izin-keluar-module-js">
+(function(){
+  var TARGET_NAME = "PUTRA ANUGRAH RIZKI";
+  var TARGET_USER_ID = 735;
+  var SERVER_LIMIT_MIN = 15;
+  var ALARM_AT_MIN = 14;
+  var LIMIT = SERVER_LIMIT_MIN * 60 * 1000;
+  var POLL_MS = 4000;
+  var CFG_KEY = "rw_izin_cfg_v1";
+  var TRACK_KEY = "rw_izin_track_putra_v5";
+  var SOUND_KEY = "rw_izin_sound_on";
+  var TZ = "Asia/Jakarta";
+
+  var track = null;
+  var pollTimer = null;
+  var uiTimer = null;
+  var clockTimer = null;
+  var soundOn = localStorage.getItem(SOUND_KEY) !== "0";
+  var audioCtx = null;
+  var liveItem = null;
+  var manualMode = false;
+
+  function $(id){ return document.getElementById(id); }
+  function pad(n){ return String(n).padStart(2,"0"); }
+  function nowMs(){ return Date.now(); }
+
+  function partsWib(ts){
+    var d = new Date(ts);
+    try {
+      var fmt = new Intl.DateTimeFormat("id-ID", {
+        timeZone: TZ, hour:"2-digit", minute:"2-digit", second:"2-digit",
+        day:"2-digit", month:"2-digit", year:"numeric", weekday:"long", hour12:false
+      });
+      var map = {};
+      fmt.formatToParts(d).forEach(function(p){ if(p.type!=="literal") map[p.type]=p.value; });
+      return map;
+    } catch(e) {
+      var w = new Date(d.getTime()+7*3600*1000);
+      return { hour:pad(w.getUTCHours()), minute:pad(w.getUTCMinutes()), second:pad(w.getUTCSeconds()),
+        day:pad(w.getUTCDate()), month:pad(w.getUTCMonth()+1), year:String(w.getUTCFullYear()), weekday:"" };
+    }
+  }
+  function fmtTimeWib(ts){
+    if(!ts) return "--:--:--";
+    var p = partsWib(ts);
+    return (p.hour||"--")+":"+(p.minute||"--")+":"+(p.second||"--");
+  }
+  function fmtDateWib(ts){
+    var p = partsWib(ts||nowMs());
+    var months = {"01":"Januari","02":"Februari","03":"Maret","04":"April","05":"Mei","06":"Juni","07":"Juli","08":"Agustus","09":"September","10":"Oktober","11":"November","12":"Desember"};
+    return (p.weekday? p.weekday+", ":"") + (p.day||"") + " " + (months[p.month]||p.month||"") + " " + (p.year||"");
+  }
+  function formatTime(ms){
+    var neg = ms < 0;
+    var s = Math.floor(Math.abs(ms)/1000);
+    return (neg?"-":"") + pad(Math.floor(s/60)) + ":" + pad(s%60);
+  }
+  function loadTrack(){ try{return JSON.parse(localStorage.getItem(TRACK_KEY)||"null");}catch(e){return null;} }
+  function saveTrack(){ try{localStorage.setItem(TRACK_KEY, JSON.stringify(track));}catch(e){} }
+  function toast(msg){ try{ if(typeof showToast==="function") showToast(msg); else console.log("[IZIN]",msg);}catch(e){} }
+
+  function playAlarm(){
+    if(!soundOn) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==="suspended") audioCtx.resume();
+      [0,350,700,1050].forEach(function(delay){
+        setTimeout(function(){
+          var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+          o.type="sine"; o.frequency.value=880; g.gain.value=0.15;
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(); o.stop(audioCtx.currentTime+0.22);
+        }, delay);
+      });
+    } catch(e){}
+  }
+  function beepSoft(){
+    if(!soundOn) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+      var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+      o.connect(g); g.connect(audioCtx.destination);
+      var t=audioCtx.currentTime; o.frequency.value=520;
+      g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.1,t+.02); g.gain.exponentialRampToValueAtTime(0.0001,t+.2);
+      o.start(t); o.stop(t+.22);
+    } catch(e){}
+  }
+  function notify(title, body){
+    try {
+      if(typeof Notification!=="undefined" && Notification.permission==="granted")
+        new Notification(title,{body:body,tag:"izin-putra-rw",requireInteraction:true});
+    } catch(e){}
+  }
+  function showBanner(title, sub){
+    var b=$("izAlarmBanner"); if(!b) return;
+    if($("izAlarmTitle")) $("izAlarmTitle").textContent=title;
+    if($("izAlarmSub")) $("izAlarmSub").textContent=sub;
+    b.classList.add("show");
+  }
+  function parseTs(v){
+    if(v==null||v==="") return null;
+    if(typeof v==="number") return v<1e12?v*1000:v;
+    var s=String(v).trim();
+    if(/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/.test(s) && !/[zZ]|[+\-]\d{2}:?\d{2}$/.test(s)){
+      s=s.replace(" ","T"); if(!/T\d{2}:\d{2}:\d{2}/.test(s)) s+=":00"; s+="+07:00";
+    }
+    var t=Date.parse(s); return isNaN(t)?null:t;
+  }
+  function isOnBreak(it){
+    if(!it) return false;
+    if(it.on_break===true||it.on_break===1||it.on_break==="1") return true;
+    if(String(it.status||"").toLowerCase()==="break") return true;
+    if(it.break_now && (it.break_now.out_at||it.break_now.started_at)) return true;
+    return false;
+  }
+  function extractBreakStart(it){
+    if(!it) return null;
+    var bn=it.break_now||{};
+    return parseTs(bn.out_at)||parseTs(bn.started_at)||parseTs(it.break_out_at)||parseTs(it.out_at)||parseTs(it.break_started_at)||parseTs(it.break_at)||null;
+  }
+  function extractLimitMin(it){
+    var bn=(it&&it.break_now)||{};
+    var n=Number(bn.limit_min||it.limit_min||it.break_limit_min||SERVER_LIMIT_MIN);
+    return (!isFinite(n)||n<=0)?SERVER_LIMIT_MIN:n;
+  }
+  function extractUsedSeconds(it, outAt, now){
+    var bn=(it&&it.break_now)||{};
+    if(bn.used_seconds!=null&&isFinite(Number(bn.used_seconds))) return Math.max(0,Number(bn.used_seconds));
+    if(it&&it.used_seconds!=null&&isFinite(Number(it.used_seconds))) return Math.max(0,Number(it.used_seconds));
+    if(outAt) return Math.max(0,Math.floor((now-outAt)/1000));
+    return 0;
+  }
+  function matchTarget(it){
+    if(!it) return false;
+    var uid=Number(it.user_id);
+    var name=String(it.user_name||it.name||"").trim().toUpperCase();
+    if(TARGET_USER_ID&&uid===TARGET_USER_ID) return true;
+    if(name===TARGET_NAME||name.indexOf("PUTRA ANUGRAH")!==-1) return true;
+    return false;
+  }
+  function usedMs(now){ return track?Math.max(0,now-track.outAt):0; }
+  function remainingMs(now){ return track?(track.outAt+track.limitMs)-now:LIMIT; }
+  function statusKey(now){
+    if(!track) return "idle";
+    var used=usedMs(now), rem=remainingMs(now);
+    if(rem<0||used>=LIMIT) return "over";
+    if(used>=ALARM_AT_MIN*60*1000) return "alarm";
+    if(rem<=3*60*1000) return "danger";
+    if(rem<=5*60*1000) return "warn";
+    return "ok";
+  }
+  function processAlarms(now){
+    if(!track) return;
+    track.notified=track.notified||{};
+    var used=usedMs(now), rem=remainingMs(now), usedMin=used/60000;
+    if(rem<=5*60*1000&&rem>3*60*1000&&!track.notified.warn5){
+      track.notified.warn5=true; saveTrack();
+      toast("Peringatan: Putra sisa ≤ 5 menit");
+      notify("Izin keluar · sisa 5 menit","PUTRA · "+fmtTimeWib(now)+" WIB");
+      playAlarm(); showBanner("PERINGATAN · PUTRA","Sisa ≤ 5 menit · "+fmtTimeWib(now)+" WIB");
+    }
+    if(rem<=3*60*1000&&rem>0&&usedMin<ALARM_AT_MIN&&!track.notified.warn3){
+      track.notified.warn3=true; saveTrack();
+      toast("Kritis: Putra sisa ≤ 3 menit");
+      notify("Izin keluar · KRITIS","PUTRA sisa ≤ 3 menit · "+fmtTimeWib(now)+" WIB");
+      playAlarm(); showBanner("KRITIS · PUTRA","Sisa ≤ 3 menit · "+fmtTimeWib(now)+" WIB");
+    }
+    if(usedMin>=ALARM_AT_MIN&&!track.notified.alarm14){
+      track.notified.alarm14=true; saveTrack();
+      toast("ALARM: Putra sudah 14 menit! ("+fmtTimeWib(now)+" WIB)");
+      notify("ALARM IZIN KELUAR · 14 MENIT","PUTRA sudah 14 menit · "+fmtTimeWib(now)+" WIB");
+      playAlarm(); showBanner("ALARM · 14 MENIT","PUTRA sudah 14 menit · "+fmtTimeWib(now)+" WIB");
+    }
+    if((rem<0||usedMin>=SERVER_LIMIT_MIN)&&!track.notified.over15){
+      track.notified.over15=true; saveTrack();
+      toast("ALARM: Putra LEWAT 15 menit! ("+fmtTimeWib(now)+" WIB)");
+      notify("ALARM · LEWAT 15 MENIT","PUTRA melebihi batas · "+fmtTimeWib(now)+" WIB");
+      playAlarm(); showBanner("ALARM · LEWAT 15 MENIT","PUTRA lewat batas · "+fmtTimeWib(now)+" WIB");
+    }
+    if(usedMin>=ALARM_AT_MIN){
+      var last=track.notified._lastBeep||0;
+      if(now-last>30000){ track.notified._lastBeep=now; saveTrack(); playAlarm(); }
+    }
+  }
+  function updateSteps(step){
+    for(var i=1;i<=4;i++){
+      var el=$("upStep"+i); if(!el) continue;
+      el.classList.remove("active","done");
+      if(i<step) el.classList.add("done");
+      if(i===step) el.classList.add("active");
+    }
+  }
+  function setTone(el, st){
+    if(!el) return;
+    el.classList.remove("warn","danger");
+    if(st==="warn") el.classList.add("warn");
+    if(st==="danger"||st==="alarm"||st==="over") el.classList.add("danger");
+  }
+  function updateClockUI(){
+    if($("upClock")) $("upClock").textContent = fmtTimeWib(nowMs());
+    if($("upDate")) $("upDate").textContent = fmtDateWib(nowMs());
+  }
+  function renderUI(now){
+    now=now||nowMs();
+    processAlarms(now);
+    var active=!!track;
+    var st=active?statusKey(now):"idle";
+    var elapsed=active?usedMs(now):0;
+    var rem=active?remainingMs(now):LIMIT;
+    var pct=active?Math.min(100,(elapsed/(track.limitMs||LIMIT))*100):0;
+
+    if($("upElapsed")){ $("upElapsed").textContent=formatTime(elapsed); setTone($("upElapsed"), st); }
+    if($("upRemaining")){ $("upRemaining").textContent=formatTime(rem); setTone($("upRemaining"), st); }
+    if($("upProgress")) $("upProgress").style.width=pct.toFixed(1)+"%";
+    if($("upPercent")) $("upPercent").textContent=Math.floor(pct)+"%";
+    var trackEl=$("upProgress")&&$("upProgress").parentElement;
+    if(trackEl){
+      trackEl.classList.remove("warn","danger");
+      if(st==="warn") trackEl.classList.add("warn");
+      if(st==="danger"||st==="alarm"||st==="over") trackEl.classList.add("danger");
+    }
+    if($("upStartTime")) $("upStartTime").textContent=track?fmtTimeWib(track.outAt):"--:--:--";
+
+    var badge=$("upStatus"), live=$("upLive"), act=$("upActivity"), msg=$("upMessage");
+    if(badge) badge.className="up-status-badge";
+    if(live) live.className="up-live";
+
+    if(!active){
+      if(badge) badge.textContent="MENUNGGU";
+      if(live) live.textContent="● LIVE SYSTEM";
+      if(act) act.textContent="Belum dimulai";
+      if(msg){ msg.className="up-message"; msg.textContent="Sistem siap. Hubungkan Team Stream — saat PUTRA tekan izin keluar, timer otomatis mengikuti."; }
+      updateSteps(1);
+    } else if(st==="over"){
+      if(badge){ badge.textContent="BATAS TERCAPAI"; badge.classList.add("warning"); }
+      if(live){ live.textContent="● TIMEOUT"; live.classList.add("danger"); }
+      if(act) act.textContent="Timeout";
+      if(msg){ msg.className="up-message danger"; msg.textContent="⚠ PERINGATAN! Batas 15 menit tercapai · "+fmtTimeWib(now)+" WIB"; }
+      updateSteps(3);
+    } else if(st==="alarm"){
+      if(badge){ badge.textContent="ALARM 14 MNT"; badge.classList.add("danger"); }
+      if(live){ live.textContent="● ALARM"; live.classList.add("danger"); }
+      if(act) act.textContent="Alarm 14 menit";
+      if(msg){ msg.className="up-message danger"; msg.textContent="ALARM: sudah 14 menit izin keluar · "+fmtTimeWib(now)+" WIB"; }
+      updateSteps(3);
+    } else if(st==="warn"||st==="danger"){
+      if(badge){ badge.textContent=st==="danger"?"KRITIS":"PERINGATAN"; badge.classList.add(st==="danger"?"danger":"warning"); }
+      if(live){ live.textContent="● LIVE"; live.classList.add("warn"); }
+      if(act) act.textContent="Sedang keluar · peringatan";
+      if(msg){ msg.className="up-message warn"; msg.textContent="Timer berjalan · sisa "+formatTime(rem)+" · "+fmtTimeWib(now)+" WIB"; }
+      updateSteps(3);
+    } else {
+      if(badge){ badge.textContent="SEDANG KELUAR"; badge.classList.add("active"); }
+      if(live) live.textContent="● LIVE";
+      if(act) act.textContent="Aktif"+(track.source==="api"?" · Team Stream":" · Manual");
+      if(msg){ msg.className="up-message"; msg.textContent="✓ Timer aktif. Mulai "+fmtTimeWib(track.outAt)+" WIB · max 15 menit (alarm di 14)."; }
+      updateSteps(3);
+    }
+  }
+
+  async function fetchLive(){
+    var cfg={}; try{cfg=JSON.parse(localStorage.getItem(CFG_KEY)||"{}");}catch(e){}
+    var base=((($("izBase")&&$("izBase").value)||cfg.base||"https://lacaklive.smbservice.xyz")).replace(/\/$/,"");
+    var token=((($("izToken")&&$("izToken").value)||cfg.token||"")).trim();
+    if(!token) throw new Error("Token kosong");
+    var r=await fetch(base+"/api/v1/live/overview",{headers:{"Authorization":"Bearer "+token,"Accept":"application/json"},cache:"no-store"});
+    var j=await r.json().catch(function(){return {};});
+    if(!r.ok||j.success===false) throw new Error((j&&j.message)||("HTTP "+r.status));
+    var items=(j.data&&j.data.items)||j.items||[];
+    if(!Array.isArray(items)) items=[];
+    return items.filter(matchTarget);
+  }
+  function syncFromApi(it, now){
+    if(manualMode) return;
+    if(!isOnBreak(it)){
+      if(track&&track.source==="api"){ track=null; saveTrack(); toast("Putra kembali · "+fmtTimeWib(now)+" WIB"); }
+      return;
+    }
+    var outAt=extractBreakStart(it);
+    var limitMin=extractLimitMin(it);
+    var usedSec=extractUsedSeconds(it,outAt,now);
+    if(!outAt&&usedSec>=0) outAt=now-usedSec*1000;
+    if(!outAt) outAt=now;
+    if(!track){
+      track={outAt:outAt,limitMin:limitMin,limitMs:limitMin*60*1000,notified:{},name:TARGET_NAME,source:"api",tz:"WIB"};
+      saveTrack(); toast("Izin keluar dimulai · PUTRA · "+fmtTimeWib(outAt)+" WIB"); beepSoft();
+      notify("Izin keluar dimulai","PUTRA · "+fmtTimeWib(outAt)+" WIB · max "+limitMin+" mnt");
+    } else {
+      if(Math.abs(track.outAt-outAt)>3000) track.outAt=outAt;
+      track.limitMin=limitMin; track.limitMs=limitMin*60*1000; track.source="api"; saveTrack();
+    }
+  }
+  async function tick(){
+    try{
+      var items=await fetchLive();
+      liveItem=items[0]||null;
+      var now=nowMs();
+      syncFromApi(liveItem, now);
+      if($("upApiStatus")) $("upApiStatus").textContent="● ONLINE";
+      if($("upServerInfo")) $("upServerInfo").textContent="Team Stream";
+      if($("izSync")) $("izSync").textContent="Sinkron (WIB): "+fmtDateWib(now)+" "+fmtTimeWib(now)+(liveItem?(isOnBreak(liveItem)?" · PUTRA izin keluar aktif":" · PUTRA live"):" · PUTRA tidak live");
+      renderUI(now);
+    }catch(e){
+      if($("upApiStatus")) $("upApiStatus").textContent="● ERROR";
+      if($("izSync")) $("izSync").textContent="Gagal sync ("+fmtTimeWib(nowMs())+"): "+(e.message||e);
+    }
+  }
+  function stopPoll(){
+    if(pollTimer){ clearInterval(pollTimer); pollTimer=null; }
+    if(uiTimer){ clearInterval(uiTimer); uiTimer=null; }
+  }
+  function startPoll(){
+    stopPoll(); tick();
+    pollTimer=setInterval(tick, POLL_MS);
+    uiTimer=setInterval(function(){ renderUI(nowMs()); }, 250);
+  }
+  function startManual(){
+    if(track&&track.source==="api"){ toast("Sedang sinkron API — reset dulu untuk mode manual"); return; }
+    if(track) return;
+    manualMode=true;
+    track={outAt:nowMs(),limitMin:SERVER_LIMIT_MIN,limitMs:LIMIT,notified:{},name:TARGET_NAME,source:"manual",tz:"WIB"};
+    saveTrack();
+    if("Notification" in window && Notification.permission==="default") Notification.requestPermission();
+    toast("Timer manual dimulai");
+    if(!uiTimer) uiTimer=setInterval(function(){ renderUI(nowMs()); },250);
+    updateSteps(2); renderUI(nowMs());
+  }
+  function finishManual(){
+    if(!track){ toast("Timer belum berjalan"); return; }
+    var el=usedMs(nowMs());
+    track=null; manualMode=false; saveTrack();
+    toast("Selesai · durasi "+formatTime(el));
+    updateSteps(4); renderUI(nowMs());
+  }
+  function resetAll(){
+    track=null; manualMode=false; saveTrack();
+    toast("Timer direset");
+    updateSteps(1); renderUI(nowMs());
+  }
+
+  window.initIzinKeluarModule = function(){
+    track=loadTrack();
+    if(track&&track.source==="manual") manualMode=true;
+    try{
+      var cfg=JSON.parse(localStorage.getItem(CFG_KEY)||"{}");
+      if(cfg.base&&$("izBase")) $("izBase").value=cfg.base;
+      if(cfg.token&&$("izToken")) $("izToken").value=cfg.token;
+    }catch(e){}
+
+    if($("izConnect")) $("izConnect").onclick=function(){
+      var cfg={base:($("izBase")&&$("izBase").value||"https://lacaklive.smbservice.xyz").trim(), token:($("izToken")&&$("izToken").value||"").trim()};
+      if(!cfg.token){ toast("Token kosong"); return; }
+      try{localStorage.setItem(CFG_KEY,JSON.stringify(cfg));}catch(e){}
+      manualMode=false;
+      toast("Menghubungkan Team Stream (WIB)…");
+      startPoll();
+    };
+    if($("izDisconnect")) $("izDisconnect").onclick=function(){
+      stopPoll();
+      if($("upApiStatus")) $("upApiStatus").textContent="● DISCONNECTED";
+      if($("upServerInfo")) $("upServerInfo").textContent="Offline";
+      toast("Polling dihentikan");
+    };
+    if($("izRefresh")) $("izRefresh").onclick=function(){ tick(); };
+    if($("izNotif")) $("izNotif").onclick=async function(){
+      try{
+        var p=await Notification.requestPermission();
+        toast(p==="granted"?"Notifikasi aktif":"Izin: "+p);
+      }catch(e){ toast("Notification tidak didukung"); }
+    };
+    if($("upStart")) $("upStart").onclick=startManual;
+    if($("upFinish")) $("upFinish").onclick=finishManual;
+    if($("upReset")) $("upReset").onclick=resetAll;
+    if($("upSound")){
+      $("upSound").textContent=soundOn?"🔊 SUARA ON":"🔇 SUARA OFF";
+      $("upSound").onclick=function(){
+        soundOn=!soundOn;
+        localStorage.setItem(SOUND_KEY,soundOn?"1":"0");
+        $("upSound").textContent=soundOn?"🔊 SUARA ON":"🔇 SUARA OFF";
+      };
+    }
+    if($("izAlarmDismiss")) $("izAlarmDismiss").onclick=function(){
+      var b=$("izAlarmBanner"); if(b) b.classList.remove("show");
+    };
+
+    updateClockUI();
+    if(clockTimer) clearInterval(clockTimer);
+    clockTimer=setInterval(updateClockUI,1000);
+
+    try{
+      var cfg2=JSON.parse(localStorage.getItem(CFG_KEY)||"{}");
+      if(cfg2.token) startPoll();
+      else if(track) uiTimer=setInterval(function(){ renderUI(nowMs()); },250);
+    }catch(e){}
+    renderUI(nowMs());
+  };
+
+  function tryBackgroundStart(){
+    try{
+      var cfg=JSON.parse(localStorage.getItem(CFG_KEY)||"{}");
+      if(cfg.token&&!pollTimer){ track=loadTrack(); startPoll(); }
+    }catch(e){}
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){ setTimeout(tryBackgroundStart,1500); });
+  else setTimeout(tryBackgroundStart,1500);
+
+  window.__izinPutra={start:startPoll,stop:stopPoll,tick:tick,getTrack:function(){return track;}};
+})();
+</script>
+
 </body>
 </html>
