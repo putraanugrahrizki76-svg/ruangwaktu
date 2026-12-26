@@ -11207,6 +11207,135 @@
                 padding-right: 1rem !important;
             }
         }
+
+        /* ===== POPUP IZIN KELUAR PREMIUM ===== */
+        .izin-modal-overlay {
+          position: fixed;
+          inset: 0;
+          z-index: 20000;
+          display: none;
+          align-items: center;
+          justify-content: center;
+          padding: 18px;
+          background: rgba(2,7,17,.86);
+          backdrop-filter: blur(13px);
+          -webkit-backdrop-filter: blur(13px);
+        }
+        .izin-modal-overlay.show { display: flex; animation: izinFadeIn .3s ease; }
+        @keyframes izinFadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes izinPopupIn {
+          from { opacity: 0; transform: translateY(25px) scale(.96); }
+          to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .izin-popup {
+          position: relative;
+          width: 100%;
+          max-width: 720px;
+          overflow: hidden;
+          padding: 27px;
+          border-radius: 23px;
+          border: 1px solid rgba(53,245,177,.55);
+          background:
+            radial-gradient(circle at 10% 35%, #063b32aa, transparent 35%),
+            linear-gradient(145deg, #0b192b, #07101f 70%);
+          box-shadow: 0 0 35px #20edb329, 0 0 100px #398bff15, inset 0 1px 0 #ffffff17;
+          animation: izinPopupIn .4s cubic-bezier(.2,.8,.2,1);
+          color: #f1f5f9;
+          font-family: Inter, var(--font-body), sans-serif;
+        }
+        .izin-popup::before {
+          content: "";
+          position: absolute;
+          top: 0; left: 10%; width: 80%; height: 2px;
+          background: linear-gradient(90deg, transparent, #35f5b1, #35dfff, #a875ff, transparent);
+          box-shadow: 0 0 15px #35f5b1;
+        }
+        .izin-popup-header {
+          display: flex; align-items: center; justify-content: space-between; gap: 10px;
+          padding-bottom: 20px; border-bottom: 1px solid #ffffff13;
+        }
+        .izin-header-title { display: flex; align-items: center; gap: 13px; }
+        .izin-header-icon {
+          width: 48px; height: 48px; display: grid; place-items: center; border-radius: 13px;
+          font-size: 24px; color: #35f5b1; background: #35f5b115; border: 1px solid #35f5b14d;
+        }
+        .izin-header-title h2 { margin: 0; font-size: 19px; font-weight: 900; letter-spacing: 1px; }
+        .izin-header-title p {
+          margin: 5px 0 0; color: #35f5b1; font-size: 10px; letter-spacing: 2px; font-weight: 800;
+        }
+        .izin-close-btn {
+          width: 39px; height: 39px; border-radius: 10px; border: 1px solid #426184;
+          color: white; background: #14243a; font-size: 20px; cursor: pointer;
+        }
+        .izin-staff-card {
+          margin-top: 23px; padding: 17px; border-radius: 14px; background: #112238;
+          border: 1px solid #284969; display: flex; align-items: center; gap: 15px;
+        }
+        .izin-staff-avatar {
+          width: 55px; height: 55px; flex-shrink: 0; display: grid; place-items: center;
+          font-size: 26px; border-radius: 50%; color: #4bdcff; background: #1682c533; border: 1px solid #35baff;
+        }
+        .izin-staff-card small {
+          display: block; color: #9aacc3; font-size: 10px; font-weight: 800; margin-bottom: 7px;
+        }
+        .izin-staff-card h3 { margin: 0; font-size: 17px; overflow-wrap: anywhere; }
+        .izin-time-box {
+          margin-top: 18px; padding: 22px 15px; text-align: center; border-radius: 17px;
+          border: 1px solid #35f5b177;
+          background: linear-gradient(120deg, #063d35, #0c302f, #10233a);
+          box-shadow: inset 0 0 30px #35f5b10d;
+        }
+        .izin-time-label { color: #b2ffe4; font-size: 12px; font-weight: 700; }
+        .izin-timer {
+          margin: 10px 0; font-family: var(--font-mono), "JetBrains Mono", monospace;
+          font-size: clamp(45px, 10vw, 76px); font-weight: 800; letter-spacing: 3px;
+          color: #35f5b1; text-shadow: 0 0 25px #35f5b155; font-variant-numeric: tabular-nums;
+        }
+        .izin-timer.warn { color: #ffca7b; text-shadow: 0 0 25px rgba(255,202,123,.4); }
+        .izin-timer.danger { color: #ff8095; text-shadow: 0 0 25px rgba(255,128,149,.45); }
+        .izin-time-unit { font-size: 13px; color: #a5c9c3; }
+        .izin-remaining {
+          margin: 18px 0; text-align: center; color: #d1c0ff; font-size: 12px;
+        }
+        .izin-remaining strong {
+          font-family: var(--font-mono), "JetBrains Mono", monospace;
+          font-size: 20px; color: #b98aff; margin: 0 5px;
+        }
+        .izin-progress-row { display: flex; align-items: center; gap: 12px; }
+        .izin-progress-track {
+          flex: 1; height: 12px; overflow: hidden; border-radius: 30px; background: #26364a;
+        }
+        .izin-progress-fill {
+          height: 100%; width: 100%; border-radius: 30px;
+          background: linear-gradient(90deg, #0bc995, #35f5b1, #35dfff);
+          box-shadow: 0 0 16px #35f5b177; transition: width .3s linear;
+        }
+        .izin-percent {
+          min-width: 55px; text-align: center; color: #35f5b1; font-weight: 900;
+          font-family: var(--font-mono), "JetBrains Mono", monospace;
+        }
+        .izin-msg {
+          margin-top: 20px; padding: 15px; border-radius: 12px;
+          border: 1px solid #2586bb66; background: #12314c66; color: #d8eaff;
+          font-size: 12px; line-height: 1.7;
+        }
+        .izin-msg.warning { color: #ffca7b; border-color: #ffad4566; background: #7c451b30; }
+        .izin-msg.finished { color: #ff8095; border-color: #ff527c66; background: #7c1d3630; }
+        .izin-popup-footer { display: flex; justify-content: center; margin-top: 22px; }
+        .izin-btn-ok {
+          width: 100%; max-width: 270px; padding: 15px; border: 1px solid #35f5b1;
+          border-radius: 12px; color: #03251a;
+          background: linear-gradient(135deg, #35f5b1, #0ac78e);
+          font-size: 13px; font-weight: 900; cursor: pointer;
+          box-shadow: 0 0 25px #35f5b133;
+        }
+        .izin-btn-ok:hover { filter: brightness(1.12); transform: translateY(-2px); }
+        @media (max-width: 500px) {
+          .izin-popup { padding: 18px; border-radius: 17px; }
+          .izin-header-title h2 { font-size: 15px; }
+          .izin-staff-card h3 { font-size: 13px; }
+          .izin-timer { font-size: 48px; }
+        }
 </style>
 
 <style id="bonus-card-size-lock">
@@ -20872,14 +21001,18 @@ break;
 
 <script id="izin-keluar-module-js">
 (function(){
+  /* Sinkron Team Stream → ALARM IZIN KELUAR (PUTRA ANUGRAH RIZKI)
+     Sumber utama waktu: GET /api/v1/ops/duty/me  → data.break.current.out_at
+     Cadangan: GET /api/v1/live/overview → items[].on_break / status=break
+  */
   var TARGET_NAME = "PUTRA ANUGRAH RIZKI";
   var TARGET_USER_ID = 735;
   var SERVER_LIMIT_MIN = 15;
   var ALARM_AT_MIN = 14;
   var LIMIT = SERVER_LIMIT_MIN * 60 * 1000;
-  var POLL_MS = 4000;
+  var POLL_MS = 2000;
   var CFG_KEY = "rw_izin_cfg_v1";
-  var TRACK_KEY = "rw_izin_track_putra_v5";
+  var TRACK_KEY = "rw_izin_track_putra_v7";
   var SOUND_KEY = "rw_izin_sound_on";
   var TZ = "Asia/Jakarta";
 
@@ -20891,6 +21024,7 @@ break;
   var audioCtx = null;
   var liveItem = null;
   var manualMode = false;
+  var lastInfo = "";
 
   function $(id){ return document.getElementById(id); }
   function pad(n){ return String(n).padStart(2,"0"); }
@@ -20978,44 +21112,21 @@ break;
     }
     var t=Date.parse(s); return isNaN(t)?null:t;
   }
-  function isOnBreak(it){
-    if(!it) return false;
-    if(it.on_break===true||it.on_break===1||it.on_break==="1") return true;
-    if(String(it.status||"").toLowerCase()==="break") return true;
-    if(it.break_now && (it.break_now.out_at||it.break_now.started_at)) return true;
+  function normName(s){ return String(s||"").trim().toUpperCase().replace(/\s+/g," "); }
+  function isPutraName(name){
+    var n = normName(name);
+    if(n===TARGET_NAME) return true;
+    if(n.indexOf("PUTRA ANUGRAH")!==-1) return true;
+    if(n.indexOf("PUTRA")!==-1 && n.indexOf("RIZKI")!==-1) return true;
     return false;
   }
-  function extractBreakStart(it){
-    if(!it) return null;
-    var bn=it.break_now||{};
-    return parseTs(bn.out_at)||parseTs(bn.started_at)||parseTs(it.break_out_at)||parseTs(it.out_at)||parseTs(it.break_started_at)||parseTs(it.break_at)||null;
-  }
-  function extractLimitMin(it){
-    var bn=(it&&it.break_now)||{};
-    var n=Number(bn.limit_min||it.limit_min||it.break_limit_min||SERVER_LIMIT_MIN);
-    return (!isFinite(n)||n<=0)?SERVER_LIMIT_MIN:n;
-  }
-  function extractUsedSeconds(it, outAt, now){
-    var bn=(it&&it.break_now)||{};
-    if(bn.used_seconds!=null&&isFinite(Number(bn.used_seconds))) return Math.max(0,Number(bn.used_seconds));
-    if(it&&it.used_seconds!=null&&isFinite(Number(it.used_seconds))) return Math.max(0,Number(it.used_seconds));
-    if(outAt) return Math.max(0,Math.floor((now-outAt)/1000));
-    return 0;
-  }
-  function matchTarget(it){
-    if(!it) return false;
-    var uid=Number(it.user_id);
-    var name=String(it.user_name||it.name||"").trim().toUpperCase();
-    if(TARGET_USER_ID&&uid===TARGET_USER_ID) return true;
-    if(name===TARGET_NAME||name.indexOf("PUTRA ANUGRAH")!==-1) return true;
-    return false;
-  }
+
   function usedMs(now){ return track?Math.max(0,now-track.outAt):0; }
   function remainingMs(now){ return track?(track.outAt+track.limitMs)-now:LIMIT; }
   function statusKey(now){
     if(!track) return "idle";
     var used=usedMs(now), rem=remainingMs(now);
-    if(rem<0||used>=LIMIT) return "over";
+    if(rem<0||used>=(track.limitMs||LIMIT)) return "over";
     if(used>=ALARM_AT_MIN*60*1000) return "alarm";
     if(rem<=3*60*1000) return "danger";
     if(rem<=5*60*1000) return "warn";
@@ -21025,29 +21136,44 @@ break;
     if(!track) return;
     track.notified=track.notified||{};
     var used=usedMs(now), rem=remainingMs(now), usedMin=used/60000;
+    var limMin = (track.limitMs||LIMIT)/60000;
     if(rem<=5*60*1000&&rem>3*60*1000&&!track.notified.warn5){
       track.notified.warn5=true; saveTrack();
-      toast("Peringatan: Putra sisa ≤ 5 menit");
+      toast("Peringatan: Putra sisa ≤ 5 menit"); playAlarm();
       notify("Izin keluar · sisa 5 menit","PUTRA · "+fmtTimeWib(now)+" WIB");
-      playAlarm(); showBanner("PERINGATAN · PUTRA","Sisa ≤ 5 menit · "+fmtTimeWib(now)+" WIB");
+      showBanner("PERINGATAN · PUTRA","Sisa ≤ 5 menit · "+fmtTimeWib(now)+" WIB");
     }
     if(rem<=3*60*1000&&rem>0&&usedMin<ALARM_AT_MIN&&!track.notified.warn3){
       track.notified.warn3=true; saveTrack();
-      toast("Kritis: Putra sisa ≤ 3 menit");
+      toast("Kritis: Putra sisa ≤ 3 menit"); playAlarm();
       notify("Izin keluar · KRITIS","PUTRA sisa ≤ 3 menit · "+fmtTimeWib(now)+" WIB");
-      playAlarm(); showBanner("KRITIS · PUTRA","Sisa ≤ 3 menit · "+fmtTimeWib(now)+" WIB");
+      showBanner("KRITIS · PUTRA","Sisa ≤ 3 menit · "+fmtTimeWib(now)+" WIB");
     }
     if(usedMin>=ALARM_AT_MIN&&!track.notified.alarm14){
       track.notified.alarm14=true; saveTrack();
-      toast("ALARM: Putra sudah 14 menit! ("+fmtTimeWib(now)+" WIB)");
-      notify("ALARM IZIN KELUAR · 14 MENIT","PUTRA sudah 14 menit · "+fmtTimeWib(now)+" WIB");
-      playAlarm(); showBanner("ALARM · 14 MENIT","PUTRA sudah 14 menit · "+fmtTimeWib(now)+" WIB");
+      toast("ALARM: Putra sudah 14 menit — segera kembali sebelum 15 menit!");
+      playAlarm();
+      setTimeout(playAlarm, 600);
+      setTimeout(playAlarm, 1200);
+      notify("ALARM IZIN KELUAR · 14 MENIT",
+        "PUTRA sudah 14 menit izin keluar. Segera kembali sebelum batas 15 menit · "+fmtTimeWib(now)+" WIB");
+      showBanner("ALARM · 14 MENIT",
+        "PUTRA sudah 14 menit · segera kembali sebelum 15 menit · "+fmtTimeWib(now)+" WIB");
+      // Buka popup + update pesan
+      try {
+        openIzinPopup();
+        var msg=$("izinPopupMessage");
+        if(msg){
+          msg.className="izin-msg warning";
+          msg.textContent="⚠ ALARM 14 MENIT! Segera kembali sebelum batas 15 menit habis. Mulai "+fmtTimeWib(track.outAt)+" WIB.";
+        }
+      } catch(e){}
     }
-    if((rem<0||usedMin>=SERVER_LIMIT_MIN)&&!track.notified.over15){
+    if((rem<0||usedMin>=limMin)&&!track.notified.over15){
       track.notified.over15=true; saveTrack();
-      toast("ALARM: Putra LEWAT 15 menit! ("+fmtTimeWib(now)+" WIB)");
-      notify("ALARM · LEWAT 15 MENIT","PUTRA melebihi batas · "+fmtTimeWib(now)+" WIB");
-      playAlarm(); showBanner("ALARM · LEWAT 15 MENIT","PUTRA lewat batas · "+fmtTimeWib(now)+" WIB");
+      toast("ALARM: Putra LEWAT batas! ("+fmtTimeWib(now)+" WIB)"); playAlarm();
+      notify("ALARM · LEWAT BATAS","PUTRA melebihi batas · "+fmtTimeWib(now)+" WIB");
+      showBanner("ALARM · LEWAT BATAS","PUTRA lewat batas · "+fmtTimeWib(now)+" WIB");
     }
     if(usedMin>=ALARM_AT_MIN){
       var last=track.notified._lastBeep||0;
@@ -21082,7 +21208,7 @@ break;
     var pct=active?Math.min(100,(elapsed/(track.limitMs||LIMIT))*100):0;
 
     if($("upElapsed")){ $("upElapsed").textContent=formatTime(elapsed); setTone($("upElapsed"), st); }
-    if($("upRemaining")){ $("upRemaining").textContent=formatTime(rem); setTone($("upRemaining"), st); }
+    if($("upRemaining")){ $("upRemaining").textContent=formatTime(Math.max(-3600*1000, rem)); setTone($("upRemaining"), st); }
     if($("upProgress")) $("upProgress").style.width=pct.toFixed(1)+"%";
     if($("upPercent")) $("upPercent").textContent=Math.floor(pct)+"%";
     var trackEl=$("upProgress")&&$("upProgress").parentElement;
@@ -21100,83 +21226,313 @@ break;
     if(!active){
       if(badge) badge.textContent="MENUNGGU";
       if(live) live.textContent="● LIVE SYSTEM";
-      if(act) act.textContent="Belum dimulai";
-      if(msg){ msg.className="up-message"; msg.textContent="Sistem siap. Hubungkan Team Stream — saat PUTRA tekan izin keluar, timer otomatis mengikuti."; }
+      if(act) act.textContent="Belum izin keluar";
+      if(msg){ msg.className="up-message"; msg.textContent="Menunggu izin keluar Putra di Team Stream…"; }
       updateSteps(1);
     } else if(st==="over"){
       if(badge){ badge.textContent="BATAS TERCAPAI"; badge.classList.add("warning"); }
       if(live){ live.textContent="● TIMEOUT"; live.classList.add("danger"); }
       if(act) act.textContent="Timeout";
-      if(msg){ msg.className="up-message danger"; msg.textContent="⚠ PERINGATAN! Batas 15 menit tercapai · "+fmtTimeWib(now)+" WIB"; }
+      if(msg){ msg.className="up-message danger"; msg.textContent="⚠ Batas "+((track.limitMs||LIMIT)/60000)+" menit tercapai · "+fmtTimeWib(now)+" WIB"; }
       updateSteps(3);
     } else if(st==="alarm"){
       if(badge){ badge.textContent="ALARM 14 MNT"; badge.classList.add("danger"); }
       if(live){ live.textContent="● ALARM"; live.classList.add("danger"); }
       if(act) act.textContent="Alarm 14 menit";
-      if(msg){ msg.className="up-message danger"; msg.textContent="ALARM: sudah 14 menit izin keluar · "+fmtTimeWib(now)+" WIB"; }
+      if(msg){ msg.className="up-message danger"; msg.textContent="ALARM: sudah 14 menit · mulai "+fmtTimeWib(track.outAt)+" WIB"; }
       updateSteps(3);
     } else if(st==="warn"||st==="danger"){
       if(badge){ badge.textContent=st==="danger"?"KRITIS":"PERINGATAN"; badge.classList.add(st==="danger"?"danger":"warning"); }
       if(live){ live.textContent="● LIVE"; live.classList.add("warn"); }
       if(act) act.textContent="Sedang keluar · peringatan";
-      if(msg){ msg.className="up-message warn"; msg.textContent="Timer berjalan · sisa "+formatTime(rem)+" · "+fmtTimeWib(now)+" WIB"; }
+      if(msg){ msg.className="up-message warn"; msg.textContent="Timer sinkron Team Stream · sisa "+formatTime(rem); }
       updateSteps(3);
     } else {
       if(badge){ badge.textContent="SEDANG KELUAR"; badge.classList.add("active"); }
       if(live) live.textContent="● LIVE";
-      if(act) act.textContent="Aktif"+(track.source==="api"?" · Team Stream":" · Manual");
-      if(msg){ msg.className="up-message"; msg.textContent="✓ Timer aktif. Mulai "+fmtTimeWib(track.outAt)+" WIB · max 15 menit (alarm di 14)."; }
+      if(act) act.textContent="Aktif · Team Stream";
+      if(msg){ msg.className="up-message"; msg.textContent="✓ Sinkron. Mulai "+fmtTimeWib(track.outAt)+" WIB · batas "+((track.limitMs||LIMIT)/60000)+" menit"; }
       updateSteps(3);
     }
+    updateIzinPopup(now);
   }
 
-  async function fetchLive(){
+  function getCfg(){
     var cfg={}; try{cfg=JSON.parse(localStorage.getItem(CFG_KEY)||"{}");}catch(e){}
     var base=((($("izBase")&&$("izBase").value)||cfg.base||"https://lacaklive.smbservice.xyz")).replace(/\/$/,"");
     var token=((($("izToken")&&$("izToken").value)||cfg.token||"")).trim();
-    if(!token) throw new Error("Token kosong");
-    var r=await fetch(base+"/api/v1/live/overview",{headers:{"Authorization":"Bearer "+token,"Accept":"application/json"},cache:"no-store"});
+    return { base: base, token: token };
+  }
+  async function apiGet(path){
+    var cfg=getCfg();
+    if(!cfg.token) throw new Error("Token kosong");
+    var r=await fetch(cfg.base+path,{
+      headers:{"Authorization":"Bearer "+cfg.token,"Accept":"application/json"},
+      cache:"no-store"
+    });
     var j=await r.json().catch(function(){return {};});
     if(!r.ok||j.success===false) throw new Error((j&&j.message)||("HTTP "+r.status));
-    var items=(j.data&&j.data.items)||j.items||[];
-    if(!Array.isArray(items)) items=[];
-    return items.filter(matchTarget);
+    return j;
   }
-  function syncFromApi(it, now){
-    if(manualMode) return;
-    if(!isOnBreak(it)){
-      if(track&&track.source==="api"){ track=null; saveTrack(); toast("Putra kembali · "+fmtTimeWib(now)+" WIB"); }
+
+  /* Sumber utama: /ops/duty/me → break.current */
+  async function fetchDutyBreak(){
+    var j = await apiGet("/api/v1/ops/duty/me");
+    var data = j.data || {};
+    var br = data.break || {};
+    var current = br.current || null;
+    var limitMin = Number(br.limit_min || SERVER_LIMIT_MIN) || SERVER_LIMIT_MIN;
+    var outNow = Array.isArray(br.out_now) ? br.out_now : [];
+
+    // 1) current break milik user token (Putra)
+    if(current && current.out_at){
+      return {
+        active: true,
+        outAt: parseTs(current.out_at),
+        limitMin: Number(current.limit_min || limitMin) || limitMin,
+        reason: current.reason || "",
+        source: "duty.current",
+        usedSeconds: br.used_seconds
+      };
+    }
+    // 2) out_now dengan is_me atau nama Putra
+    for(var i=0;i<outNow.length;i++){
+      var o = outNow[i];
+      if(!o) continue;
+      if(o.is_me === true || isPutraName(o.name)){
+        return {
+          active: true,
+          outAt: parseTs(o.out_at),
+          limitMin: limitMin,
+          reason: o.reason || "",
+          source: "duty.out_now",
+          usedSeconds: br.used_seconds
+        };
+      }
+    }
+    return {
+      active: false,
+      limitMin: limitMin,
+      outNowCount: outNow.length,
+      usedSeconds: br.used_seconds,
+      source: "duty.idle"
+    };
+  }
+
+  /* Cadangan: overview on_break */
+  async function fetchOverviewBreak(){
+    var j = await apiGet("/api/v1/live/overview");
+    var data = j.data || {};
+    var lists = [];
+    function add(a){ if(Array.isArray(a)) lists = lists.concat(a); }
+    add(data.items); add(data.roster);
+    if(data.central){ add(data.central.roster); add(data.central.items); }
+    if(Array.isArray(data.sites)) data.sites.forEach(function(s){ if(s){ add(s.roster); add(s.staff); add(s.items);} });
+
+    var hit = null;
+    for(var i=0;i<lists.length;i++){
+      var it = lists[i];
+      if(!it) continue;
+      var uid = Number(it.user_id||it.id||0);
+      var name = it.user_name||it.name||"";
+      if(uid===TARGET_USER_ID || isPutraName(name)){ hit = it; break; }
+    }
+    if(!hit) return { active:false, source:"overview.missing" };
+
+    var onBreak = hit.on_break===true || hit.on_break===1 || String(hit.status||"").toLowerCase()==="break";
+    var bn = hit.break_now || {};
+    var outAt = parseTs(bn.out_at) || parseTs(hit.out_at) || null;
+    return {
+      active: onBreak,
+      outAt: outAt,
+      limitMin: Number(bn.limit_min||SERVER_LIMIT_MIN)||SERVER_LIMIT_MIN,
+      source: "overview",
+      status: hit.status,
+      on_break: hit.on_break,
+      name: hit.user_name||hit.name
+    };
+  }
+
+
+  var popupShownFor = null; // outAt key when popup was auto-opened
+
+  function openIzinPopup(){
+    var m = $("permissionModal");
+    if(!m) return;
+    m.classList.add("show");
+    m.setAttribute("aria-hidden", "false");
+  }
+  function closeIzinPopup(){
+    var m = $("permissionModal");
+    if(!m) return;
+    m.classList.remove("show");
+    m.setAttribute("aria-hidden", "true");
+    if(track) popupShownFor = track.outAt;
+  }
+  function updateIzinPopup(now){
+    now = now || nowMs();
+    if(!track){
+      // reset display when idle
+      if($("izinPopupElapsed")) $("izinPopupElapsed").textContent = "15:00";
+      if($("izinPopupRemaining")) $("izinPopupRemaining").textContent = "15:00";
+      if($("izinPopupProgress")) $("izinPopupProgress").style.width = "100%";
+      if($("izinPopupPercent")) $("izinPopupPercent").textContent = "100%";
+      if($("izinPopupElapsed")) $("izinPopupElapsed").className = "izin-timer";
+      if($("izinPopupMessage")){
+        $("izinPopupMessage").className = "izin-msg";
+        $("izinPopupMessage").textContent = "✓ Sistem siap. Menunggu izin keluar Putra di Team Stream.";
+      }
       return;
     }
-    var outAt=extractBreakStart(it);
-    var limitMin=extractLimitMin(it);
-    var usedSec=extractUsedSeconds(it,outAt,now);
-    if(!outAt&&usedSec>=0) outAt=now-usedSec*1000;
-    if(!outAt) outAt=now;
-    if(!track){
-      track={outAt:outAt,limitMin:limitMin,limitMs:limitMin*60*1000,notified:{},name:TARGET_NAME,source:"api",tz:"WIB"};
-      saveTrack(); toast("Izin keluar dimulai · PUTRA · "+fmtTimeWib(outAt)+" WIB"); beepSoft();
-      notify("Izin keluar dimulai","PUTRA · "+fmtTimeWib(outAt)+" WIB · max "+limitMin+" mnt");
-    } else {
-      if(Math.abs(track.outAt-outAt)>3000) track.outAt=outAt;
-      track.limitMin=limitMin; track.limitMs=limitMin*60*1000; track.source="api"; saveTrack();
+    var limitMs = track.limitMs || LIMIT;
+    var elapsed = usedMs(now);
+    var rem = remainingMs(now);
+    var remShow = Math.max(0, rem);
+    var pctLeft = Math.max(0, Math.min(100, (remShow / limitMs) * 100));
+    var st = statusKey(now);
+
+    if($("izinPopupStaff")) $("izinPopupStaff").textContent = "PUTRA ANUGRAH RIZKI";
+    if($("izinPopupElapsed")){
+      $("izinPopupElapsed").textContent = formatTime(remShow);
+      $("izinPopupElapsed").className = "izin-timer" + (st==="warn"?" warn":"") + ((st==="danger"||st==="alarm"||st==="over")?" danger":"");
+    }
+    if($("izinPopupRemaining")) $("izinPopupRemaining").textContent = formatTime(remShow);
+    if($("izinPopupProgress")) $("izinPopupProgress").style.width = pctLeft.toFixed(1) + "%";
+    if($("izinPopupPercent")) $("izinPopupPercent").textContent = Math.ceil(pctLeft) + "%";
+
+    var msg = $("izinPopupMessage");
+    if(msg){
+      if(st==="over"){
+        msg.className = "izin-msg finished";
+        msg.textContent = "⚠ BATAS WAKTU HABIS! Putra telah mencapai batas maksimal izin keluar 15 menit.";
+      } else if(st==="alarm"){
+        msg.className = "izin-msg warning";
+        msg.textContent = "⚠ ALARM 14 MENIT! Segera kembali sebelum batas 15 menit habis. Mulai "+fmtTimeWib(track.outAt)+" WIB.";
+      } else if(remShow <= 2*60*1000){
+        msg.className = "izin-msg warning";
+        msg.textContent = "⚠ PERINGATAN! Sisa waktu izin keluar menipis. Segera kembali. Mulai "+fmtTimeWib(track.outAt)+" WIB.";
+      } else {
+        msg.className = "izin-msg";
+        msg.textContent = "✓ Izin keluar aktif sejak "+fmtTimeWib(track.outAt)+" WIB. Mohon kembali sebelum batas 15 menit.";
+      }
     }
   }
+
+    function applyBreakState(info, now){
+    if(manualMode) return;
+    if(!info || !info.active){
+      if(track && track.source!=="manual"){
+        track=null; saveTrack();
+        popupShownFor = null;
+        toast("Putra kembali bertugas · "+fmtTimeWib(now)+" WIB");
+        updateIzinPopup(now);
+      }
+      return;
+    }
+    var outAt = info.outAt || now;
+    var limitMin = info.limitMin || SERVER_LIMIT_MIN;
+    var limitMs = limitMin * 60 * 1000;
+    var justStarted = false;
+
+    if(!track){
+      justStarted = true;
+      track = {
+        outAt: outAt,
+        limitMin: limitMin,
+        limitMs: limitMs,
+        notified: {},
+        name: TARGET_NAME,
+        source: info.source || "api",
+        reason: info.reason || "",
+        tz: "WIB"
+      };
+      saveTrack();
+      toast("Izin keluar · PUTRA · mulai "+fmtTimeWib(outAt)+" WIB · max "+limitMin+" mnt");
+      beepSoft();
+      notify("Izin keluar dimulai","PUTRA · "+fmtTimeWib(outAt)+" WIB · max "+limitMin+" menit");
+    } else {
+      if(info.outAt && Math.abs(track.outAt - info.outAt) > 2000){
+        track.outAt = info.outAt;
+        outAt = info.outAt;
+      }
+      // deteksi sesi izin baru (out_at berbeda)
+      if(info.outAt && popupShownFor != null && Math.abs(popupShownFor - info.outAt) > 5000){
+        justStarted = true;
+        track.notified = {};
+        track.outAt = info.outAt;
+      }
+      track.limitMin = limitMin;
+      track.limitMs = limitMs;
+      track.source = info.source || track.source;
+      saveTrack();
+    }
+
+    // OTOMATIS tampilkan popup saat mulai izin keluar di Team Stream
+    if(justStarted || popupShownFor === null){
+      popupShownFor = track.outAt;
+      openIzinPopup();
+      updateIzinPopup(now);
+    } else {
+      updateIzinPopup(now);
+    }
+  }
+
   async function tick(){
     try{
-      var items=await fetchLive();
-      liveItem=items[0]||null;
-      var now=nowMs();
-      syncFromApi(liveItem, now);
+      var now = nowMs();
+      var info = null;
+      var errDuty = null;
+      // 1) duty/me — paling akurat untuk jam izin
+      try {
+        info = await fetchDutyBreak();
+      } catch(e){
+        errDuty = e.message||String(e);
+      }
+      // 2) jika duty tidak aktif, cek overview
+      if(!info || !info.active){
+        try {
+          var ov = await fetchOverviewBreak();
+          if(ov.active){
+            // overview sering tanpa out_at → jika track sudah ada, pertahankan
+            if(!ov.outAt && track && track.source!=="manual"){
+              ov.outAt = track.outAt;
+            }
+            if(!ov.outAt) ov.outAt = now;
+            info = ov;
+          } else if(!info){
+            info = ov;
+          }
+        } catch(e2){
+          if(!info) throw (errDuty ? new Error(errDuty) : e2);
+        }
+      }
+
+      liveItem = info;
+      applyBreakState(info, now);
+
       if($("upApiStatus")) $("upApiStatus").textContent="● ONLINE";
-      if($("upServerInfo")) $("upServerInfo").textContent="Team Stream";
-      if($("izSync")) $("izSync").textContent="Sinkron (WIB): "+fmtDateWib(now)+" "+fmtTimeWib(now)+(liveItem?(isOnBreak(liveItem)?" · PUTRA izin keluar aktif":" · PUTRA live"):" · PUTRA tidak live");
+      if($("upServerInfo")) $("upServerInfo").textContent = info && info.active ? "Izin aktif · "+(info.source||"") : "Team Stream";
+
+      var detail;
+      if(info && info.active){
+        detail = " · IZIN AKTIF mulai "+fmtTimeWib(info.outAt|| (track&&track.outAt))+" · sumber "+(info.source||"-");
+      } else {
+        detail = " · tidak sedang izin"+(info && info.outNowCount!=null ? " · out_now:"+info.outNowCount : "");
+      }
+      lastInfo = "Sinkron (WIB): "+fmtDateWib(now)+" "+fmtTimeWib(now)+detail;
+      if($("izSync")) $("izSync").textContent = lastInfo;
+      if(info && info.active && track && popupShownFor === null){
+        popupShownFor = track.outAt;
+        openIzinPopup();
+        updateIzinPopup(now);
+      }
       renderUI(now);
     }catch(e){
       if($("upApiStatus")) $("upApiStatus").textContent="● ERROR";
       if($("izSync")) $("izSync").textContent="Gagal sync ("+fmtTimeWib(nowMs())+"): "+(e.message||e);
     }
   }
+
   function stopPoll(){
     if(pollTimer){ clearInterval(pollTimer); pollTimer=null; }
     if(uiTimer){ clearInterval(uiTimer); uiTimer=null; }
@@ -21187,7 +21543,7 @@ break;
     uiTimer=setInterval(function(){ renderUI(nowMs()); }, 250);
   }
   function startManual(){
-    if(track&&track.source==="api"){ toast("Sedang sinkron API — reset dulu untuk mode manual"); return; }
+    if(track&&track.source!=="manual"){ toast("Sedang sinkron API — reset dulu untuk mode manual"); return; }
     if(track) return;
     manualMode=true;
     track={outAt:nowMs(),limitMin:SERVER_LIMIT_MIN,limitMs:LIMIT,notified:{},name:TARGET_NAME,source:"manual",tz:"WIB"};
@@ -21224,7 +21580,7 @@ break;
       if(!cfg.token){ toast("Token kosong"); return; }
       try{localStorage.setItem(CFG_KEY,JSON.stringify(cfg));}catch(e){}
       manualMode=false;
-      toast("Menghubungkan Team Stream (WIB)…");
+      toast("Menghubungkan Team Stream…");
       startPoll();
     };
     if($("izDisconnect")) $("izDisconnect").onclick=function(){
@@ -21254,6 +21610,13 @@ break;
     if($("izAlarmDismiss")) $("izAlarmDismiss").onclick=function(){
       var b=$("izAlarmBanner"); if(b) b.classList.remove("show");
     };
+    if($("izinPopupClose")) $("izinPopupClose").onclick = closeIzinPopup;
+    if($("izinPopupOk")) $("izinPopupOk").onclick = closeIzinPopup;
+    // klik backdrop tutup popup (timer tetap jalan)
+    if($("permissionModal")) $("permissionModal").onclick = function(e){
+      if(e.target === $("permissionModal")) closeIzinPopup();
+    };
+
 
     updateClockUI();
     if(clockTimer) clearInterval(clockTimer);
@@ -21265,6 +21628,10 @@ break;
       else if(track) uiTimer=setInterval(function(){ renderUI(nowMs()); },250);
     }catch(e){}
     renderUI(nowMs());
+    if(track && track.source !== "manual"){
+      openIzinPopup();
+      updateIzinPopup(nowMs());
+    }
   };
 
   function tryBackgroundStart(){
@@ -21276,9 +21643,53 @@ break;
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){ setTimeout(tryBackgroundStart,1500); });
   else setTimeout(tryBackgroundStart,1500);
 
-  window.__izinPutra={start:startPoll,stop:stopPoll,tick:tick,getTrack:function(){return track;}};
+  window.__izinPutra={start:startPoll,stop:stopPoll,tick:tick,getTrack:function(){return track;},lastInfo:function(){return lastInfo;}};
 })();
 </script>
+
+
+<!-- POPUP IZIN KELUAR PREMIUM (PUTRA) -->
+<div class="izin-modal-overlay" id="permissionModal" aria-hidden="true">
+  <div class="izin-popup" role="dialog" aria-modal="true" aria-label="Izin Keluar">
+    <div class="izin-popup-header">
+      <div class="izin-header-title">
+        <div class="izin-header-icon">↗</div>
+        <div>
+          <h2>IZIN KELUAR</h2>
+          <p>STAFF ACTIVITY MONITORING</p>
+        </div>
+      </div>
+      <button type="button" class="izin-close-btn" id="izinPopupClose" aria-label="Tutup">×</button>
+    </div>
+    <div class="izin-staff-card">
+      <div class="izin-staff-avatar">♙</div>
+      <div>
+        <small>NAMA STAF</small>
+        <h3 id="izinPopupStaff">PUTRA ANUGRAH RIZKI</h3>
+      </div>
+    </div>
+    <div class="izin-time-box">
+      <div class="izin-time-label">◷ WAKTU IZIN KELUAR (SISA)</div>
+      <div class="izin-timer" id="izinPopupElapsed">15:00</div>
+      <div class="izin-time-unit">MENIT : DETIK · max 15 menit · alarm 14:00</div>
+    </div>
+    <div class="izin-remaining">
+      ⌛ Sisa Waktu: <strong id="izinPopupRemaining">15:00</strong> Menit
+    </div>
+    <div class="izin-progress-row">
+      <div class="izin-progress-track">
+        <div class="izin-progress-fill" id="izinPopupProgress"></div>
+      </div>
+      <div class="izin-percent" id="izinPopupPercent">100%</div>
+    </div>
+    <div class="izin-msg" id="izinPopupMessage">
+      ✓ Izin keluar berhasil dicatat. Mohon kembali sesuai batas waktu yang ditentukan.
+    </div>
+    <div class="izin-popup-footer">
+      <button type="button" class="izin-btn-ok" id="izinPopupOk">✓ OK, MENGERTI</button>
+    </div>
+  </div>
+</div>
 
 </body>
 </html>
